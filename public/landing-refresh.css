@@ -205,3 +205,17 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .masonry .demo-button{background:#252722;color:#fff}
 #ukazky .masonry .demo-title{font-weight:780}
 #ukazky .masonry .demo-services{background:white}
+
+/* Match the photographic masonry hero without imposing a fixed preview height. */
+#ukazky .masonry .preview-link{background:#e8e1d8}
+#ukazky .masonry .demo-page{background:#292923;color:#fff}
+#ukazky .masonry .demo-nav{background:#fff;color:#252722}
+#ukazky .masonry .demo-top{display:grid;grid-template-columns:1fr;position:relative;isolation:isolate;overflow:hidden;min-height:180px}
+#ukazky .masonry .demo-top img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:70% 48%;z-index:-2}
+#ukazky .masonry .demo-top:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#292923f5 0%,#292923bb 53%,#29292324 100%);z-index:-1}
+#ukazky .masonry .demo-copy{min-height:180px;max-width:83%;padding:16px}
+#ukazky .masonry .demo-title{font-size:clamp(18px,2vw,26px);font-weight:760;text-wrap:balance}
+#ukazky .masonry .demo-kicker{color:#f3c9b2}
+#ukazky .masonry .demo-button{background:white;color:#292923}
+#ukazky .masonry .demo-services{background:#fff;color:#252722}
+@media(max-width:580px){#ukazky .masonry .demo-title{font-size:24px}}
