@@ -8,11 +8,13 @@
 - [x] Obnova domény na zákazníkovi; volitelně 499 Kč ročně za obnovu a zajištění provozu; obsahové úpravy zvlášť.
 - [x] Doplňky: Google firemní profil, Firmy.cz / Mapy.com, další relevantní katalogy, bez cen do konce projektu.
 
+- [x] Nezávazná poptávka → individuální nabídka e-mailem → výslovné potvrzení zákazníkem → zálohová faktura → úhrada → tvorba. Nabídka obsahuje rozsah, celkovou cenu, zálohu, termín a případné doplňky. Fakturu vystavit až po potvrzení.
+
 ## Před spuštěním placeného provozu
 - [ ] Připojit repo k Cloudflare Pages (main, build npm run build, output dist), přidat webodai.cz a www, ověřit DNS/HTTPS, poté vypnout původní GitHub Pages deployment.
 - [ ] Založit Resend, ověřit odesílací doménu, nastavit MAIL_FROM a RESEND_API_KEY; Turnstile widget pro obě domény, nastavit TURNSTILE_SITE_KEY a TURNSTILE_SECRET_KEY. Otestovat funkci /api/poptavka, email info@tomys.cz, přílohy a chybové stavy.
 - [ ] Zvážit R2 pro velké podklady, časově omezený soukromý přístup a automatické mazání. Zatím přílohy max 6 MB / 6 obrázků, případně odkaz.
-- [ ] Doplnit a právně zkontrolovat obchodní podmínky a informace o zpracování osobních údajů, zodpovědnost za obnovu domény, termíny, připomínky, zrušení, ceny a vlastnictví.
+- [ ] Doplnit a právně zkontrolovat obchodní podmínky (včetně způsobu potvrzení nabídky a vzniku objednávky) a informace o zpracování osobních údajů, zodpovědnost za obnovu domény, termíny, připomínky, zrušení, ceny a vlastnictví.
 - [ ] Ověřit stránku na reálných mobilech/tabletech, odeslání poptávky, DNS a HTTPS.
 - [ ] Přidat ukázky skutečných realizací pouze se souhlasem; nepublikovat smyšlené reference.
 - [ ] Google Search Console: ověřit doménu, odeslat sitemap, kontrolovat indexaci a Core Web Vitals. Analyzovat klíčová slova, připravit titulky, články a interní prolinkování.
