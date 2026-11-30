@@ -1,0 +1,56 @@
+import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import sharp from 'sharp';
+
+// Self-host optimized copies of the existing illustrative photos in the deployed output.
+// A temporary source outage must not prevent deployment; keep the original URL in that case.
+const photos = {
+  '1756736668275-ac5d9171763b': 'truhlarstvi',
+  '1781450090585-1a511b7066d9': 'kadernictvi',
+  '1740813626378-b690093fcbe6': 'kavarna'
+};
+const directory = 'dist/media';
+await mkdir(directory, { recursive: true });
+const available = new Map();
+for (const [id, name] of Object.entries(photos)) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const url = 'https://images.unsplash.com/photo-' + id + '?fit=crop&w=1400&q=83&fm=webp';
+      const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const input = Buffer.from(await response.arrayBuffer());
+      await sharp(input).resize({width:1400,withoutEnlargement:true}).webp({quality:79}).toFile(join(directory,name+'.webp'));
+      await sharp(input).resize({width:720,withoutEnlargement:true}).webp({quality:76}).toFile(join(directory,name+'-720.webp'));
+      available.set(id,name);
+      break;
+    } catch (error) {
+      console.warn('Photo '+name+': '+error.message);
+    }
+  }
+}
+async function rewrite(dir) {
+  for (const entry of await readdir(dir,{withFileTypes:true})) {
+    const path=join(dir,entry.name);
+    if(entry.isDirectory()) await rewrite(path);
+    else if(entry.name.endsWith('.html')) {
+      let html=await readFile(path,'utf8');
+      for(const [id,name] of available) {
+        const pattern=new RegExp('src="https://images\\.unsplash\\.com/photo-'+id+'[^"]*"','g');
+        html=html.replace(pattern, 'src="/media/'+name+'.webp" srcset="/media/'+name+'-720.webp 720w, /media/'+name+'.webp 1400w" sizes="(max-width: 700px) 100vw, 650px"');
+      }
+      await writeFile(path,html);
+    }
+  }
+}
+await rewrite('dist');
+
+// Social preview: real PNG (1200 × 630), suitable for social sharing.
+const card=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#fff5ee"/><rect x="895" width="305" height="630" fill="#c43a0d"/>
+<g fill="#191a1b" font-family="DejaVu Sans, sans-serif"><text x="70" y="106" font-size="40" font-weight="bold">webodai<tspan fill="#c43a0d">.cz</tspan></text>
+<text x="70" y="224" font-size="57" font-weight="bold">Web od umělé</text><text x="70" y="292" font-size="57" font-weight="bold">inteligence.</text>
+<text x="70" y="366" font-size="43" font-weight="bold" fill="#c43a0d">Bez práce pro vás.</text>
+<text x="70" y="472" font-size="70" font-weight="bold">2 000 Kč</text><text x="73" y="522" font-size="26">Web na klíč • .cz doména • hosting</text></g>
+<rect x="915" y="155" width="248" height="288" rx="14" fill="#fff"/><path d="M915 193h248" stroke="#dedbd7"/><g fill="#c9c4bf"><circle cx="934" cy="174" r="4"/><circle cx="947" cy="174" r="4"/><circle cx="960" cy="174" r="4"/></g>
+<rect x="934" y="212" width="210" height="103" rx="4" fill="#f3d9c8"/><rect x="945" y="230" width="104" height="13" rx="3" fill="#292522"/><rect x="945" y="253" width="77" height="8" rx="3" fill="#74665c"/><rect x="945" y="279" width="66" height="19" rx="4" fill="#c43a0d"/><rect x="1060" y="224" width="72" height="80" rx="4" fill="#bba08a"/><rect x="934" y="332" width="61" height="78" rx="4" fill="#eeeae5"/><rect x="1008" y="332" width="61" height="78" rx="4" fill="#eeeae5"/><rect x="1082" y="332" width="61" height="78" rx="4" fill="#eeeae5"/></svg>`);
+await sharp(card).png().toFile(join(directory,'social-preview.png'));
