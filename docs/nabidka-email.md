@@ -9,7 +9,7 @@ děkuji za zaslané podklady. Pro [název firmy] připravím jednoduchý firemn�
 **Cena celkem:** 2 000 Kč [upravit podle sjednaných doplňků a uvést konečnou cenu]
 **Záloha:** 1 000 Kč [50 % konečné ceny]
 **Doplatek:** 1 000 Kč [zbývající část před spuštěním]
-**Termín:** první návrh do 48 hodin od úhrady zálohy a dodání kompletních podkladů.
+**Termín:** první návrh do 48 hodin v pracovních dnech (2 pracovní dny) od úhrady zálohy a dodání kompletních podkladů. Víkendy, svátky ani čerpaná dovolená se nezapočítávají. Termíny dovolené najdete na https://tomys.cz/.
 
 V ceně je jedno kolo drobných připomínek, registrace dostupné .cz domény na první rok, hosting, SSL a kompletní nasazení. [Upřesnit doménu, doplňkové služby, případné výjimky a chybějící podklady.]
 
