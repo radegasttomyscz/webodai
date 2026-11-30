@@ -14,7 +14,10 @@ const photos = {
   '1763485956292-6fb531f01b0c': 'koupelna',
   '1758063800058-473d9071937a': 'masaze',
   '1745327883290-1e9c6447b938': 'masazni-studio',
-  '1757689314932-bec6e9c39e51': 'masaz-detail'
+  '1757689314932-bec6e9c39e51': 'masaz-detail',
+  '1757695099881-c890996d9e39': 'hostinec',
+  '1723623121806-7a31e9a7b28e': 'hostinec-pivo',
+  '1678684279246-96e6afb970f2': 'hostinec-jidlo'
 };
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
