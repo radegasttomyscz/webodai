@@ -224,3 +224,17 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .masonry .demo-nav .masonry-wordmark{font-size:11px;font-weight:850;letter-spacing:-.05em}
 #ukazky .masonry .demo-nav .masonry-wordmark span{font-size:inherit;color:#9e3f26;font-weight:inherit}
 #ukazky .masonry .demo-button{background:#a7452c;color:#fff}
+
+/* Massage studio preview: warm paper, sage and serif wordmark. */
+#ukazky .massage .preview-link{background:#dce4d9}
+#ukazky .massage .demo-page{background:#f7f5ef;color:#293b32}
+#ukazky .massage .demo-nav .massage-wordmark{font:400 21px/.9 Georgia,serif;letter-spacing:-.08em}
+#ukazky .massage .demo-top{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;padding:8px 10px 12px 0}
+#ukazky .massage .demo-copy{min-height:180px;padding:12px}
+#ukazky .massage .demo-title{font-family:Georgia,serif;font-weight:400;font-size:clamp(20px,2.1vw,27px);line-height:1.04}
+#ukazky .massage .demo-title em{color:#64775e}
+#ukazky .massage .demo-kicker{color:#556b59}
+#ukazky .massage .massage-photo{min-width:0}
+#ukazky .massage .massage-photo img{width:100%;height:174px;min-height:174px;border-radius:48% 48% 4px 4px;object-fit:cover}
+#ukazky .massage .demo-button{background:#3a5145;color:#fff;border-radius:30px}
+#ukazky .massage .demo-services{background:#fff;color:#293b32}
