@@ -177,3 +177,13 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #cena .care .info p{margin:8px 0 0}
 #o-nas .person-copy{max-width:790px}
 @media(max-width:580px){header nav{min-height:66px}header .logo{font-size:27px}header .navlinks .button{min-height:40px;padding:9px 13px}#ukazky .intro{margin-bottom:24px}#cena .payment-split .balance-title{font-size:18px}}
+
+/* Annual care help is separate from the checkbox, so opening it never selects the service. */
+#poptavka .care-option{max-width:100%;min-width:0}
+#poptavka .care-option .check{display:inline-flex;vertical-align:middle}
+#poptavka .care-option .info{vertical-align:middle;margin-left:5px}
+#poptavka .care-option .info summary{color:var(--accent);border-color:#b8a296;width:22px;height:22px}
+#poptavka .care-option .info[open]{display:block;margin:4px 0 0}
+#poptavka .care-option .info p{max-width:460px;margin:9px 0 0;padding:12px;background:#fff0e8;border-radius:6px;color:var(--muted);font-size:13px;line-height:1.6}
+@media(max-width:580px){header .navlinks>a[href="/"]{display:inline-block;font-size:12px}header .navlinks{gap:10px}}
+@media(max-width:350px){header .navlinks{gap:6px}header .logo{font-size:24px}header .navlinks .button{padding-inline:9px}}
