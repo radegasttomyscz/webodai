@@ -198,3 +198,10 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .masonry .demo-services{background:#f5f2ea;color:#202421}
 #ukazky .masonry .demo-copy{min-height:180px}
 #ukazky .masonry .demo-top img{min-height:180px;max-height:250px;object-fit:cover}
+
+/* Match redesigned masonry sample. */
+#ukazky .masonry .demo-page{background:#f6f4ee;color:#252722}
+#ukazky .masonry .demo-kicker{color:#6b5c3c}
+#ukazky .masonry .demo-button{background:#252722;color:#fff}
+#ukazky .masonry .demo-title{font-weight:780}
+#ukazky .masonry .demo-services{background:white}
