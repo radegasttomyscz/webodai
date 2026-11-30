@@ -238,3 +238,19 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .massage .massage-photo img{width:100%;height:174px;min-height:174px;border-radius:48% 48% 4px 4px;object-fit:cover}
 #ukazky .massage .demo-button{background:#3a5145;color:#fff;border-radius:30px}
 #ukazky .massage .demo-services{background:#fff;color:#293b32}
+
+/* Inn preview: centered traditional wordmark and photographic hero. */
+#ukazky .pub .preview-link{background:#e8dfd1}
+#ukazky .pub .demo-page{background:#4a2025;color:#f8f2e7}
+#ukazky .pub .demo-nav{background:#4a2025;color:#f8f2e7;justify-content:space-between}
+#ukazky .pub .demo-nav .pub-wordmark{font:600 19px/1 Georgia,serif;letter-spacing:-.04em;color:#e5bd74}
+#ukazky .pub .demo-top{display:grid;grid-template-columns:1fr;position:relative;isolation:isolate;overflow:hidden;min-height:180px}
+#ukazky .pub .demo-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#ukazky .pub .demo-top:after{content:"";position:absolute;inset:0;background:#21171099;z-index:-1}
+#ukazky .pub .demo-copy{min-height:180px;padding:15px;align-items:center;text-align:center;justify-content:center}
+#ukazky .pub .demo-title{font:600 clamp(21px,2.4vw,30px)/1.07 Georgia,serif;max-width:230px}
+#ukazky .pub .demo-kicker{color:#f7d99e}
+#ukazky .pub .demo-button{background:#e5bd74;color:#37181d}
+#ukazky .pub .demo-services{background:#4a2025;color:#f8f2e7}
+#ukazky .pub .demo-services div{border-top-color:#ffffff30}
+#ukazky .pub .demo-services small{color:#f3e7d6}
