@@ -154,3 +154,26 @@ header nav{min-height:78px}
 @media(max-width:1050px){.hero .hero-grid{gap:28px}.hero .hero-visual .demo-top,.hero .hero-visual .demo-top img:not(.hero-photo){min-height:190px}}
 @media(max-width:850px){.hero .hero-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(44px,7vw,66px)}.hero .hero-visual .demo-top,.hero .hero-visual .demo-top img:not(.hero-photo){min-height:230px}#o-nas .person-row{align-items:flex-start;flex-direction:column;gap:18px}}
 @media(max-width:580px){.hero h1{font-size:clamp(37px,9vw,50px)}.hero .hero-offer{gap:13px}.hero .hero-delivery strong{font-size:17px}.hero .hero-price span,.hero .hero-delivery small{font-size:11px}.hero .hero-terms{font-size:12px}.hero .hero-visual .demo-top,.hero .hero-visual .demo-top img:not(.hero-photo){min-height:155px;height:auto}.hero .hero-visual .demo-copy{padding:10px}.hero .hero-visual .demo-title{font-size:22px}.hero .hero-visual .visual-label{font-size:9px}.hero .hero-visual .demo-nav span:last-child{white-space:normal;text-align:right}#ukazky .example .demo-title{font-size:22px}#vyhody .features{grid-template-columns:1fr;gap:0}#vyhody .feature{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:13px;padding:17px 0;border-bottom:1px solid var(--line)}#vyhody .feature-icon{grid-row:span 2;margin:2px 0 0}#vyhody .feature h3{margin:0 0 5px;font-size:18px}#vyhody .feature p{font-size:15px;grid-column:2}#vyhody .feature:last-child{border-bottom:0}#o-nas{padding-block:38px}}
+
+/* Brand navigation and final copy refinements; approved hero stays unchanged. */
+header{background:#242224;border-bottom:0}
+header nav{min-height:78px}
+header .logo{color:#fff;font-size:32px;letter-spacing:-.065em}
+header .logo span{color:#ff895c}
+header .navlinks a:not(.button){color:#f2efed;font-size:14px;font-weight:650}
+header .navlinks a:not(.button):hover{color:#ffab87}
+header .navlinks .button{background:#ff895c;border-color:#ff895c;color:#24160e;font-weight:800;min-height:44px}
+header .navlinks .button:hover{background:#ffab87;color:#24160e}
+#ukazky .intro{display:block;max-width:760px;margin-bottom:32px}
+#ukazky .intro h2{max-width:none;margin-bottom:12px}
+#ukazky .intro .lead{max-width:650px;justify-self:start;margin:0}
+#cena .pricing-header .no-subscription{display:inline-block;color:var(--ink);font-weight:800;background:#ffeadc;padding:3px 8px;border-radius:4px}
+#cena .payment-split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+#cena .payment-split .balance-title{font-size:20px;line-height:1.35}
+#cena .price-scope .care{font-size:14px;line-height:1.65}
+#cena .care .info{vertical-align:baseline}
+#cena .care .info summary{width:21px;height:21px;color:var(--accent);border-color:#b8a296}
+#cena .care .info[open]{margin:8px 0}
+#cena .care .info p{margin:8px 0 0}
+#o-nas .person-copy{max-width:790px}
+@media(max-width:580px){header nav{min-height:66px}header .logo{font-size:27px}header .navlinks .button{min-height:40px;padding:9px 13px}#ukazky .intro{margin-bottom:24px}#cena .payment-split .balance-title{font-size:18px}}
