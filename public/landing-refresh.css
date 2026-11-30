@@ -254,3 +254,21 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .pub .demo-services{background:#4a2025;color:#f8f2e7}
 #ukazky .pub .demo-services div{border-top-color:#ffffff30}
 #ukazky .pub .demo-services small{color:#f3e7d6}
+
+/* SHIFT detailing preview. Four examples use a balanced two-by-two grid. */
+@media(min-width:581px){#ukazky .examples:has(> .example:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+#ukazky .detailing .preview-link{background:#dce1dc}
+#ukazky .detailing .demo-page{background:#141619;color:#f7f8f6}
+#ukazky .detailing .demo-nav{background:#141619;color:#f7f8f6;border-bottom:1px solid #393d42}
+#ukazky .detailing .shift-wordmark{font:900 italic 19px/1 system-ui,sans-serif;letter-spacing:-.08em}
+#ukazky .detailing .shift-wordmark span{font-size:inherit;color:#d8ff53;font-style:normal}
+#ukazky .detailing .demo-top{display:grid;grid-template-columns:1fr;position:relative;isolation:isolate;overflow:hidden;min-height:180px}
+#ukazky .detailing .demo-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2}
+#ukazky .detailing .demo-top:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141619f0,#141619ad 42%,#14161910);z-index:-1}
+#ukazky .detailing .demo-copy{min-height:180px;padding:15px;max-width:83%}
+#ukazky .detailing .demo-title{font:800 clamp(23px,3vw,34px)/1.01 system-ui,sans-serif;letter-spacing:-.055em}
+#ukazky .detailing .demo-title em{color:#d8ff53;font-style:normal}
+#ukazky .detailing .demo-kicker{color:#d8ff53}
+#ukazky .detailing .demo-button{background:#d8ff53;color:#141619;border-radius:3px}
+#ukazky .detailing .demo-services{background:#22262a;color:#f7f8f6}
+#ukazky .detailing .demo-services small{color:#b6bcc0}
