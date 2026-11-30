@@ -26,3 +26,12 @@
 
 ## Poznámka
 Původní React generátor zůstává archivně ve src, veřejná stránka je statické HTML přes Vite. Při nedostupnosti Pages Function je možné otevřít předvyplněný e-mail v klientovi; není to automatické doručení. Po dokončení přechodu odstranit starý nepoužívaný AI endpoint a ověřit, že žádný klíč není veřejný.
+
+## Kontrola všech ukázkových a klientských webů
+- [ ] Šest ukázek: zednictví, masáže, hospoda, autodetailing, zahradnictví, psí salon. Každá vlastní vizuální identita, ne kopie homepage.
+- [ ] Doprovodné texty pod nadpisy sekcí, ne v pravém sloupci vedle nadpisu. Vlastní čitelné logo nebo wordmark.
+- [ ] Ověřit skutečné vykreslení na 320, 390, 768, 1024 a 1440 px, bez překrývání, přetékání nebo ořezaných textů. Ověřit navigaci, CTA, formuláře, ovládání klávesnicí, kontrast, zvětšení fotografií a omezení animací při prefers-reduced-motion.
+- [ ] Základní technické SEO: sémantické statické HTML, jeden H1, hierarchie nadpisů, title, description, alt texty, optimalizované obrázky; pro skutečné klientské weby doplnit canonical, sitemap, robots, OG metadata a pravdivá strukturovaná data, ověřit indexovatelnost. Fiktivní ukázky ponechat noindex a mimo sitemap, bez smyšlených referencí či firemních strukturovaných dat.
+- [ ] Ověřit rychlost, HTTPS, registraci domény na zákazníka, hosting a nasazení u skutečných klientských webů. Ukázky běží na webodai.cz; nejde o samostatně registrované domény.
+- [ ] Jasně uvést veřejné kontakty klienta a podle zadání funkční formulář, mapu či jiné dohodnuté prvky. U fiktivních ukázek formuláře jen simulují odeslání, žádné skutečné kontakty ani údaje neposílat či ukládat.
+- [ ] Před každým předáním zkontrolovat finální obsah, pravdivost údajů, souhlasy s použitím podkladů, právní informace dle potřeb klienta a dohodnuté připomínky.
