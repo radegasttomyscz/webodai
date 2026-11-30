@@ -1,9 +1,9 @@
 # Webodai.cz — nový obchodní model
 
 ## Dohodnuto
-- [x] 2 000 Kč za jednoduchý web na klíč; 50 % záloha, 50 % před spuštěním.
+- [x] 2 000 Kč za jednoduchý web na klíč; pevná záloha 1 000 Kč bez ohledu na doplňky, doplatek do celkové schválené ceny před spuštěním.
 - [x] .cz doména první rok a nasazení v ceně; jiná koncovka dohodou.
-- [x] První návrh do 2 pracovních dnů od přijetí zálohy a kompletních podkladů. Víkendy, svátky a čerpaná dovolená se nezapočítávají; dovolená je uvedena na https://tomys.cz/. Pracovní doba individuálně, obvykle 8–17 h; jedno kolo drobných připomínek.
+- [x] První návrh do 2 pracovních dnů od přijetí zálohy a kompletních podkladů. Víkendy, svátky a čerpaná dovolená se nezapočítávají; výjimky uvést v obchodních podmínkách a předem sdělit v případě známé dovolené; její termíny jsou na https://tomys.cz/. Pracovní doba individuálně, obvykle 8–17 h; jedno kolo drobných připomínek.
 - [x] Hosting Cloudflare Pages, GitHub jako zdroj; doména na zákazníka.
 - [x] Obnova domény na zákazníkovi; volitelně 499 Kč ročně za obnovu a zajištění provozu; obsahové úpravy zvlášť.
 - [x] Doplňky: Google firemní profil, Firmy.cz / Mapy.com, další relevantní katalogy, bez cen do konce projektu.
@@ -16,7 +16,7 @@
 - [ ] Připojit repo k Cloudflare Pages (main, build npm run build, output dist), přidat webodai.cz a www, ověřit DNS/HTTPS, poté vypnout původní GitHub Pages deployment.
 - [ ] Založit Resend, ověřit odesílací doménu, nastavit MAIL_FROM a RESEND_API_KEY; Turnstile widget pro obě domény, nastavit TURNSTILE_SITE_KEY a TURNSTILE_SECRET_KEY. Otestovat funkci /api/poptavka, email info@tomys.cz, přílohy a chybové stavy.
 - [ ] Zvážit R2 pro velké podklady, časově omezený soukromý přístup a automatické mazání. Zatím přílohy max 6 MB / 6 obrázků, případně odkaz.
-- [ ] Doplnit a právně zkontrolovat obchodní podmínky (včetně způsobu potvrzení nabídky a vzniku objednávky) a informace o zpracování osobních údajů, zodpovědnost za obnovu domény, termíny, připomínky, zrušení, ceny a vlastnictví.
+- [ ] Dokončit a právně zkontrolovat pracovní návrh v docs/pravni-podklady.md, poté publikovat obchodní podmínky, zásady ochrany osobních údajů a odkazy v patičce. Doplnit a právně zkontrolovat obchodní podmínky (včetně způsobu potvrzení nabídky a vzniku objednávky) a informace o zpracování osobních údajů, zodpovědnost za obnovu domény, termíny, připomínky, zrušení, ceny a vlastnictví.
 - [ ] Ověřit stránku na reálných mobilech/tabletech, odeslání poptávky, DNS a HTTPS.
 - [ ] Přidat ukázky skutečných realizací pouze se souhlasem; nepublikovat smyšlené reference.
 - [ ] Google Search Console: ověřit doménu, odeslat sitemap, kontrolovat indexaci a Core Web Vitals. Analyzovat klíčová slova, připravit titulky, články a interní prolinkování.
