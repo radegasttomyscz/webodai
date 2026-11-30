@@ -22,7 +22,12 @@ const photos = {
   '1780558852669-1bd1ae615506': 'detailing-lak',
   '1652453822981-653a9a522a5b': 'detailing-interier',
   '1686178827149-6d55c72d81df': 'uklid-calouneni',
-  '1642505172378-a6f5e5b15580': 'uklid-kuchyne'
+  '1642505172378-a6f5e5b15580': 'uklid-kuchyne',
+  'pexels-9462746': 'uklid-hero',
+  'pexels-5591900': 'uklid-domacnosti',
+  'pexels-10567271': 'uklid-kancelare',
+  'pexels-9462313': 'uklid-generalni',
+  'pexels-9462734': 'uklid-okna'
 };
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
@@ -30,7 +35,8 @@ const available = new Map();
 for (const [id, name] of Object.entries(photos)) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const url = 'https://images.unsplash.com/photo-' + id + '?fit=crop&w=1400&q=83&fm=webp';
+      const pid = id.startsWith('pexels-') ? id.slice(7) : null;
+      const url = pid ? 'https://images.pexels.com/photos/'+pid+'/pexels-photo-'+pid+'.jpeg?auto=compress&cs=tinysrgb&w=1400' : 'https://images.unsplash.com/photo-' + id + '?fit=crop&w=1400&q=83&fm=webp';
       const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const input = Buffer.from(await response.arrayBuffer());
@@ -50,7 +56,8 @@ async function rewrite(dir) {
     else if(entry.name.endsWith('.html')) {
       let html=await readFile(path,'utf8');
       for(const [id,name] of available) {
-        const pattern=new RegExp('src="https://images\\.unsplash\\.com/photo-'+id+'[^"]*"','g');
+        const pid=id.startsWith('pexels-')?id.slice(7):null;
+        const pattern=pid?new RegExp('src="https://images\\.pexels\\.com/photos/'+pid+'/pexels-photo-'+pid+'\\.jpeg[^"]*"','g'):new RegExp('src="https://images\\.unsplash\\.com/photo-'+id+'[^"]*"','g');
         html=html.replace(pattern, 'src="/media/'+name+'.webp" srcset="/media/'+name+'-720.webp 720w, /media/'+name+'.webp 1400w" sizes="(max-width: 700px) 100vw, 650px"');
       }
       await writeFile(path,html);
