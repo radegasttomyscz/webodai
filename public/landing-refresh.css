@@ -219,3 +219,8 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .masonry .demo-button{background:white;color:#292923}
 #ukazky .masonry .demo-services{background:#fff;color:#252722}
 @media(max-width:580px){#ukazky .masonry .demo-title{font-size:24px}}
+
+/* Match the approved masonry wordmark and CTA. */
+#ukazky .masonry .demo-nav .masonry-wordmark{font-size:11px;font-weight:850;letter-spacing:-.05em}
+#ukazky .masonry .demo-nav .masonry-wordmark span{font-size:inherit;color:#9e3f26;font-weight:inherit}
+#ukazky .masonry .demo-button{background:#a7452c;color:#fff}
