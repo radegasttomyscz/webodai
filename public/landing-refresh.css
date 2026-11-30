@@ -303,3 +303,21 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .cleaning .clean-caption{position:absolute;left:0;bottom:0;padding:7px 9px;background:#f2d760;color:#202f28;font-size:10px;font-weight:700;line-height:1.15}
 #ukazky .cleaning .demo-services{background:#fbfaf5;color:#202f28;border-top:1px solid #d5d8ca}
 #ukazky .cleaning .demo-services small{color:#545b54}
+
+/* Framed graphic cleaning preview */
+#ukazky .cleaning .preview-link{background:#e8e4d8}
+#ukazky .cleaning .demo-page{background:#f8f5ee;color:#24252c;padding-bottom:9px}
+#ukazky .cleaning .demo-nav{background:#f8f5ee;color:#24252c}
+#ukazky .cleaning .demo-nav .clean-wordmark{font:850 16px/1 system-ui,sans-serif;letter-spacing:-.08em}
+#ukazky .cleaning .clean-wordmark span{font-weight:450}
+#ukazky .cleaning .clean-wordmark b{color:#2d43cf}
+#ukazky .cleaning .demo-top{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin:0 10px;padding:0;border:1.5px solid #24252c;box-shadow:3px 3px 0 #24252c;min-height:180px}
+#ukazky .cleaning .demo-copy{background:#f9dd79;padding:10px 0 0;min-height:180px;border-right:1.5px solid #24252c}
+#ukazky .cleaning .demo-copy>p,#ukazky .cleaning .demo-title{padding-inline:10px}
+#ukazky .cleaning .demo-title{font:800 clamp(20px,2.4vw,31px)/.98 system-ui,sans-serif;letter-spacing:-.075em}
+#ukazky .cleaning .demo-button{display:block;width:100%;margin-top:auto;padding:8px 10px;background:#2d43cf;color:white;border-top:1.5px solid #24252c;border-radius:0}
+#ukazky .cleaning .clean-photo{position:relative;min-width:0}
+#ukazky .cleaning .clean-photo img{width:100%;height:100%;min-height:180px;object-fit:cover}
+#ukazky .cleaning .clean-caption{position:absolute;bottom:0;left:0;right:0;background:#fffefa;color:#24252c;border-top:1px solid #24252c;font-size:9px;padding:6px}
+#ukazky .cleaning .demo-services{grid-template-columns:1fr 1fr;margin:0 10px;background:#fffefa;color:#24252c;border:1.5px solid #24252c;border-top:0;box-shadow:3px 3px 0 #24252c}
+#ukazky .cleaning .demo-services small{color:#585960}
