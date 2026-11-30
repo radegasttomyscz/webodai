@@ -11,7 +11,10 @@ const photos = {
   '1788330936999-21624e87edb4': 'zednictvi',
   '1768321918210-a775e4c88f08': 'rekonstrukce',
   '1793286528958-f11858e55856': 'dlazba',
-  '1763485956292-6fb531f01b0c': 'koupelna'
+  '1763485956292-6fb531f01b0c': 'koupelna',
+  '1758063800058-473d9071937a': 'masaze',
+  '1745327883290-1e9c6447b938': 'masazni-studio',
+  '1757689314932-bec6e9c39e51': 'masaz-detail'
 };
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
