@@ -187,3 +187,14 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #poptavka .care-option .info p{max-width:460px;margin:9px 0 0;padding:12px;background:#fff0e8;border-radius:6px;color:var(--muted);font-size:13px;line-height:1.6}
 @media(max-width:580px){header .navlinks>a[href="/"]{display:inline-block;font-size:12px}header .navlinks{gap:10px}}
 @media(max-width:350px){header .navlinks{gap:6px}header .logo{font-size:24px}header .navlinks .button{padding-inline:9px}}
+
+/* Preview of the masonry demo, matching its standalone visual identity. */
+#ukazky .masonry .preview-link{background:#e8e4d8}
+#ukazky .masonry .demo-page{background:#202421;color:white}
+#ukazky .masonry .demo-nav{background:#fff;color:#202421}
+#ukazky .masonry .demo-title{font-family:system-ui,sans-serif;font-weight:850;font-size:clamp(17px,1.8vw,25px);letter-spacing:-.05em}
+#ukazky .masonry .demo-kicker{color:#f4c54b}
+#ukazky .masonry .demo-button{background:#f4c54b;color:#202421;font-weight:750}
+#ukazky .masonry .demo-services{background:#f5f2ea;color:#202421}
+#ukazky .masonry .demo-copy{min-height:180px}
+#ukazky .masonry .demo-top img{min-height:180px;max-height:250px;object-fit:cover}
