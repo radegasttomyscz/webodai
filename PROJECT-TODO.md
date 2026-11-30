@@ -1,0 +1,24 @@
+# Webodai.cz — nový obchodní model
+
+## Dohodnuto
+- [x] 2 000 Kč za jednoduchý web na klíč; 50 % záloha, 50 % před spuštěním.
+- [x] .cz doména první rok a nasazení v ceně; jiná koncovka dohodou.
+- [x] První návrh do 48 hodin od přijetí zálohy a kompletních podkladů; jedno kolo drobných připomínek.
+- [x] Hosting Cloudflare Pages, GitHub jako zdroj; doména na zákazníka.
+- [x] Obnova domény na zákazníkovi; volitelně 499 Kč ročně za obnovu a zajištění provozu; obsahové úpravy zvlášť.
+- [x] Doplňky: Google firemní profil, Firmy.cz / Mapy.com, další relevantní katalogy, bez cen do konce projektu.
+
+## Před spuštěním placeného provozu
+- [ ] Připojit repo k Cloudflare Pages (main, build npm run build, output dist), přidat webodai.cz a www, ověřit DNS/HTTPS, poté vypnout původní GitHub Pages deployment.
+- [ ] Založit Resend, ověřit odesílací doménu, nastavit MAIL_FROM a RESEND_API_KEY; Turnstile widget pro obě domény, nastavit TURNSTILE_SITE_KEY a TURNSTILE_SECRET_KEY. Otestovat funkci /api/poptavka, email info@tomys.cz, přílohy a chybové stavy.
+- [ ] Zvážit R2 pro velké podklady, časově omezený soukromý přístup a automatické mazání. Zatím přílohy max 6 MB / 6 obrázků, případně odkaz.
+- [ ] Doplnit a právně zkontrolovat obchodní podmínky a informace o zpracování osobních údajů, zodpovědnost za obnovu domény, termíny, připomínky, zrušení, ceny a vlastnictví.
+- [ ] Ověřit stránku na reálných mobilech/tabletech, odeslání poptávky, DNS a HTTPS.
+- [ ] Přidat ukázky skutečných realizací pouze se souhlasem; nepublikovat smyšlené reference.
+- [ ] Google Search Console: ověřit doménu, odeslat sitemap, kontrolovat indexaci a Core Web Vitals. Analyzovat klíčová slova, připravit titulky, články a interní prolinkování.
+- [ ] Přidat 8 dodaných DOCX článků: AI tvorba webu, cena, výhody/nevýhody, AI vs. vývojář, levný web pro živnostníka, web bez programování, podklady pro firemní web, doména a hosting. Po publikaci blog indexovat a přidat do sitemap.
+- [ ] Na konci projektu nastavit MailerLite: oddělený dobrovolný souhlas, datum skutečného spuštění, e-mail po 6 měsících, poté vždy po 12 měsících od spuštění; snadné odhlášení. Ověřit plán a testovací kontakt, nezasílat poptávajícím bez souhlasu.
+- [ ] Doplnit ceny doplňkových služeb na konci projektu.
+
+## Poznámka
+Původní React generátor zůstává archivně ve src, veřejná stránka je statické HTML přes Vite. Při nedostupnosti Pages Function je možné otevřít předvyplněný e-mail v klientovi; není to automatické doručení. Po dokončení přechodu odstranit starý nepoužívaný AI endpoint a ověřit, že žádný klíč není veřejný.
