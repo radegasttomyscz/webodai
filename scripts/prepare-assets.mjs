@@ -21,9 +21,8 @@ const photos = {
   '1716738703767-e277c57b2a90': 'detailing-auto',
   '1780558852669-1bd1ae615506': 'detailing-lak',
   '1652453822981-653a9a522a5b': 'detailing-interier',
-  '1765970101624-31e3a737d90e': 'uklid-domacnosti',
-  '1585417238790-f6d290d6490c': 'uklid-povrchy',
-  '1775178120132-f0ff7fd5cb40': 'uklid-okna'
+  '1686178827149-6d55c72d81df': 'uklid-calouneni',
+  '1642505172378-a6f5e5b15580': 'uklid-kuchyne'
 };
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
