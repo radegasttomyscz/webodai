@@ -3,7 +3,7 @@
 ## Dohodnuto
 - [x] 2 000 Kč za jednoduchý web na klíč; 50 % záloha, 50 % před spuštěním.
 - [x] .cz doména první rok a nasazení v ceně; jiná koncovka dohodou.
-- [x] První návrh do 48 hodin od přijetí zálohy a kompletních podkladů; jedno kolo drobných připomínek.
+- [x] První návrh do 48 hodin v pracovních dnech (2 pracovní dny) od přijetí zálohy a kompletních podkladů. Víkendy, svátky a čerpaná dovolená se nezapočítávají; dovolená je uvedena na https://tomys.cz/. Pracovní doba individuálně, obvykle 8–17 h; jedno kolo drobných připomínek.
 - [x] Hosting Cloudflare Pages, GitHub jako zdroj; doména na zákazníka.
 - [x] Obnova domény na zákazníkovi; volitelně 499 Kč ročně za obnovu a zajištění provozu; obsahové úpravy zvlášť.
 - [x] Doplňky: Google firemní profil, Firmy.cz / Mapy.com, další relevantní katalogy, bez cen do konce projektu.
