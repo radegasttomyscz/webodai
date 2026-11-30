@@ -287,3 +287,19 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .cleaning .demo-button{background:#25453a;color:#fff;border-radius:0}
 #ukazky .cleaning .demo-services{background:#25453a;color:#fff}
 #ukazky .cleaning .demo-services small{color:#e2e8de}
+
+/* Clean day image-led redesign. */
+#ukazky .cleaning .preview-link{background:#e8e9df}
+#ukazky .cleaning .demo-page{background:#fbfaf5;color:#202f28}
+#ukazky .cleaning .demo-nav .clean-wordmark{font:900 15px/1 system-ui,sans-serif;letter-spacing:-.08em}
+#ukazky .cleaning .clean-wordmark span{font-size:inherit;font-weight:500;margin-left:.1em;color:inherit}
+#ukazky .cleaning .demo-top{display:grid;grid-template-columns:1fr;padding:0 12px 10px;gap:0}
+#ukazky .cleaning .demo-copy{padding:10px 0;min-height:0}
+#ukazky .cleaning .demo-title{font:720 clamp(19px,2.1vw,27px)/1.02 system-ui,sans-serif;letter-spacing:-.06em;max-width:290px}
+#ukazky .cleaning .demo-title em{color:inherit;font-weight:430;font-style:normal}
+#ukazky .cleaning .demo-button{background:#25372e;color:#fff}
+#ukazky .cleaning .clean-photo{position:relative}
+#ukazky .cleaning .clean-photo img{width:100%;height:100px;min-height:100px;object-fit:cover}
+#ukazky .cleaning .clean-caption{position:absolute;left:0;bottom:0;padding:7px 9px;background:#f2d760;color:#202f28;font-size:10px;font-weight:700;line-height:1.15}
+#ukazky .cleaning .demo-services{background:#fbfaf5;color:#202f28;border-top:1px solid #d5d8ca}
+#ukazky .cleaning .demo-services small{color:#545b54}
