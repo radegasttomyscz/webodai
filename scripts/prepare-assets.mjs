@@ -10,7 +10,8 @@ const photos = {
   '1740813626378-b690093fcbe6': 'kavarna',
   '1788330936999-21624e87edb4': 'zednictvi',
   '1768321918210-a775e4c88f08': 'rekonstrukce',
-  '1793286528958-f11858e55856': 'dlazba'
+  '1793286528958-f11858e55856': 'dlazba',
+  '1763485956292-6fb531f01b0c': 'koupelna'
 };
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
