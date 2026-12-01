@@ -13,8 +13,10 @@
 ## Před spuštěním placeného provozu
 - [ ] Doplnit dodanou fotografii Tomáše a ověřené reference; odkázat na konkrétní skutečné realizace na tomys.cz.
 - [ ] Po nasazení zkontrolovat nový Manrope, náhledy na desktopu i mobilu, kontrast, OG PNG a lokální WebP. Build při nedostupnosti Unsplash ponechá původní adresu fotografie; případný problém řešit uložením stálých kopií do repozitáře.
-- [ ] Připojit repo k Cloudflare Pages (main, build npm run build, output dist), přidat webodai.cz a www, ověřit DNS/HTTPS, poté vypnout původní GitHub Pages deployment.
-- [ ] Založit Resend, ověřit odesílací doménu, nastavit MAIL_FROM a RESEND_API_KEY; Turnstile widget pro obě domény, nastavit TURNSTILE_SITE_KEY a TURNSTILE_SECRET_KEY. Otestovat funkci /api/poptavka, email info@tomys.cz, přílohy a chybové stavy.
+- [x] Cloudflare Pages: repo main, npm run build, dist; DNS přes Cloudflare, webodai.cz a www, HTTPS a přesměrování www → bez www. Dne 1. 12. 2026 uživatel potvrdil funkčnost a vypnutí GitHub Pages; automatický legacy workflow změněn na ruční.
+- [ ] DNSSEC: aktivace zahájena 1. 12. 2026, naposledy Pending; ověřit zveřejnění DS a stav Active. Automatická správa .cz může trvat nejméně osm dní.
+- [x] Resend a Turnstile: nastaveny čtyři produkční proměnné MAIL_FROM, RESEND_API_KEY, TURNSTILE_SITE_KEY a TURNSTILE_SECRET_KEY; odesílací subdoména mail.webodai.cz (Ireland). Uživatel 1. 12. 2026 potvrdil funkčnost po nasazení.
+- [ ] Finální akceptační test poptávky: samostatně zaznamenat doručení na info@tomys.cz, přílohu, Reply-To, ověřený stav Resend domény a chybové stavy (neplatné údaje, velikost souborů, nedostupnost API).
 - [ ] Zvážit R2 pro velké podklady, časově omezený soukromý přístup a automatické mazání. Zatím přílohy max 6 MB / 6 obrázků, případně odkaz.
 - [ ] Dokončit a právně zkontrolovat pracovní návrh v docs/pravni-podklady.md, poté publikovat obchodní podmínky, zásady ochrany osobních údajů a odkazy v patičce. Doplnit a právně zkontrolovat obchodní podmínky (včetně způsobu potvrzení nabídky a vzniku objednávky) a informace o zpracování osobních údajů, zodpovědnost za obnovu domény, termíny, připomínky, zrušení, ceny a vlastnictví.
 - [ ] Ověřit stránku na reálných mobilech/tabletech, odeslání poptávky, DNS a HTTPS.
@@ -28,7 +30,8 @@
 Původní React generátor zůstává archivně ve src, veřejná stránka je statické HTML přes Vite. Při nedostupnosti Pages Function je možné otevřít předvyplněný e-mail v klientovi; není to automatické doručení. Po dokončení přechodu odstranit starý nepoužívaný AI endpoint a ověřit, že žádný klíč není veřejný.
 
 ## Kontrola všech ukázkových a klientských webů
-- [ ] Šest ukázek: zednictví, masáže, hospoda, úklidové služby, zahradnictví, psí salon. Autodetailing ponechán jako doplňková ukázka mimo hlavní portfolio. Každá vlastní vizuální identita, ne kopie homepage.
+- [x] Vytvořeno šest ukázek a zařazeny do hlavního portfolia: zednictví, masáže, hospoda, úklidové služby, zahradnictví, psí salon. Autodetailing ponechán jako doplňková ukázka mimo hlavní portfolio.
+- [ ] Finální individuální designová kontrola a doladění všech šesti ukázek.
 - [ ] Doprovodné texty pod nadpisy sekcí, ne v pravém sloupci vedle nadpisu. Vlastní čitelné logo nebo wordmark.
 - [ ] Ověřit skutečné vykreslení na 320, 390, 768, 1024 a 1440 px, bez překrývání, přetékání nebo ořezaných textů. Ověřit navigaci, CTA, formuláře, ovládání klávesnicí, kontrast, zvětšení fotografií a omezení animací při prefers-reduced-motion.
 - [ ] Základní technické SEO: sémantické statické HTML, jeden H1, hierarchie nadpisů, title, description, alt texty, optimalizované obrázky; pro skutečné klientské weby doplnit canonical, sitemap, robots, OG metadata a pravdivá strukturovaná data, ověřit indexovatelnost. Fiktivní ukázky ponechat noindex a mimo sitemap, bez smyšlených referencí či firemních strukturovaných dat.
