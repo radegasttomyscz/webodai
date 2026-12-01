@@ -6,7 +6,7 @@ const $=s=>form.querySelector(s),all=s=>[...form.querySelectorAll(s)];
 const brief=form.elements.kind?.value==="brief";
 const status=$("#form-status"),submit=$("#submit-request"),fallback=$("#email-fallback"),challenge=$("#challenge"),files=form.elements.photos,attachmentStatus=$("#attachment-status"),clearPhotos=$("#clear-photos");
 const sendLabel=brief?"Odeslat podrobné zadání →":"Odeslat nezávaznou poptávku →",sendingLabel=brief?"Odesílám zadání…":"Odesílám poptávku…";
-let mode="loading",widgetId=null,sending=false,loadTimer,requestId=0,step=0,completed=false,objectUrls=[];
+let mode="loading",widgetId=null,sending=false,loadTimer,requestId=0,step=0,completed=false,objectUrls=[],initialized=false;
 const labels={reference:"Číslo zakázky / faktury",company:"Fakturační název firmy",ico:"IČO",contact:"Kontaktní osoba",email:"E-mail pro komunikaci",address:"Fakturační adresa",publicName:"Veřejný název firmy",publicLegal:"Identifikační údaje ke zveřejnění",industry:"Obor",services:"Služby a nabídka",description:"O firmě",audience:"Cíloví zákazníci a oblast",cta:"Hlavní cíl webu",publicEmail:"Veřejný e-mail",publicPhone:"Veřejný telefon",hours:"Otevírací doba",websiteContact:"Další veřejné kontakty",features:"Požadované funkce",formEmail:"Interní e-mail pro doručování",formOptions:"Volby formuláře",formFields:"Další pole formuláře",mapAddress:"Veřejná adresa provozovny",mapLink:"Odkaz na mapu",publicPrices:"Veřejný ceník",reviews:"Reference",socials:"Sociální sítě",galleryNotes:"Fotogalerie",style:"Vzhled / barvy",examples:"Inspirace",domainStatus:"Stav domény",domain:"Doména",photoLink:"Odkaz na podklady",extras:"Doplňkové služby",mailboxes:"Požadované schránky",reviewUrl:"Odkaz na Google recenze",qrUrl:"Cíl QR kódu",logoText:"Text loga",logoStyle:"Představa o logu",profileDetails:"Firemní profily a sociální sítě",notes:"Další požadavky",assetsRights:"Oprávnění k podkladům",business:"Podnikatelská činnost",phone:"Telefon"};
 const steps=brief?all("fieldset"):[],titles=["Firma","Obsah a nabídka","Kontakty a funkce","Vzhled a fotografie","Doména a doplňky","Kontrola a odeslání"];
 const draftKey="webodai.brief.v2",draftLife=7*24*60*60*1000;
@@ -78,7 +78,7 @@ function showStep(i,focus=false){
  $("#wizard-count").textContent="Krok "+(step+1)+" z "+steps.length;
  $("#wizard-name").textContent=titles[step];$("#wizard-progress").value=step+1;$("#wizard-progress").max=steps.length;
  $("#wizard-back").hidden=step===0;$("#wizard-next").hidden=step===steps.length-1;
- if(step===steps.length-1)review();
+ if(step===steps.length-1){review();if(!initialized){initialized=true;init()}}
  if(focus){const legend=steps[step].querySelector("legend");legend.tabIndex=-1;legend.focus({preventScroll:true});form.scrollIntoView({block:"start",behavior:"auto"})}
 }
 function validIn(section){
@@ -102,7 +102,8 @@ function saveDraft(){
 }
 function restoreDraft(){
  const d=getDraft();if(!d){draftControls();draftMessage("Uložené zadání již není dostupné.");return}
- if(!window.confirm("Obnovit uložené textové údaje? Dosavadní rozpracované údaje se nahradí."))return;
+ if(!window.confirm("Obnovit uložené textové údaje? Dosavadní rozpracované údaje, přílohy a potvrzení se vymažou."))return;
+ if(files)files.value="";if(form.elements.photoLink)form.elements.photoLink.value="";if(form.elements.business)form.elements.business.checked=false;if(form.elements.assetsRights)form.elements.assetsRights.checked=false;validatePhotos();renderPhotos();
  const map=new Map();for(const [k,v] of d.values){if(!Object.hasOwn(labels,k)||draftExcluded.has(k)||typeof v!=="string")continue;if(!map.has(k))map.set(k,[]);map.get(k).push(v)}
  for(const el of all("input[name],textarea[name],select[name]")){
   if(!Object.hasOwn(labels,el.name)||draftExcluded.has(el.name)||el.type==="file")continue;
@@ -174,7 +175,7 @@ form.addEventListener("submit",async e=>{
  }catch(err){message((err instanceof SyntaxError?"Odeslání se nepodařilo potvrdit.":err.message)+" Údaje zůstaly ve formuláři. Zkuste to znovu nebo použijte e-mail.","error");fallback.hidden=false}
  finally{sending=false;controls.forEach(el=>el.disabled=false);syncConditional();submit.disabled=completed;submit.textContent=sendLabel;fallback.disabled=false;form.removeAttribute("aria-busy");if(!completed)try{window.turnstile?.reset(widgetId)}catch{offline("Ověření proti spamu je nedostupné.")}}
 });
-init();
+if(!brief){initialized=true;init()}
 })();
 
 /* Back to top is independent of the enquiry form and Turnstile. */
