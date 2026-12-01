@@ -56,4 +56,5 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 - [ ] Ověřit sjednocenou sticky hlavičku na homepage, blogu, článcích, právních stránkách, podkladech a 404; samostatné ukázky mají vlastní navigaci.
 
 - [x] Odstraněna hodinová sazba z homepage a OP. Pozdější úpravy vlastních realizací po individuální nabídce a odsouhlasení e-mailem. ARES nepřidávat.
+- [x] Implementován šestikrokový průvodce s deseti podmíněnými bloky, kalkulace poptávky, explicitní 7denní lokální koncept (bez souborů, odkazů na podklady a potvrzení), jednotlivé náhledy příloh, souhrn, Markdown pro AI a transakční potvrzení. 9 simulovaných serverových testů prošlo; žádné skutečné e-maily při testu neodeslány. Turnstile v podkladech až v posledním kroku. ARES nepoužíván.
 - [ ] Ověřit nový průvodce podklady (6 kroků, podmíněná pole, souhrn, lokální koncept, náhledy příloh), cenový souhrn poptávky, Markdown přílohu a potvrzovací e-maily při reálném odeslání. Potvrzovací e-mail nezaručuje doručení nabídky; nezopakovat odeslání jen při selhání potvrzení.
