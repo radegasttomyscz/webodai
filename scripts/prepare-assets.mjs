@@ -102,13 +102,14 @@ await sharp(card).png().toFile(join(directory,'social-preview.png'));
 // Publish homepage assets under content-addressed paths so browsers/CDN cannot
 // pair a new HTML page with cached CSS/JS from an older deployment.
 // Keep original public paths available for other pages.
-let home = await readFile('dist/index.html', 'utf8');
+const pages = ['dist/index.html', 'dist/podklady/index.html'];
+const htmlPages = await Promise.all(pages.map(path=>readFile(path,'utf8')));
 for (const name of ['site.css', 'landing-refresh.css', 'site.js']) {
   const bytes = await readFile(join('dist', name));
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
   const dot = name.lastIndexOf('.');
   const versioned = name.slice(0, dot) + '-' + hash + name.slice(dot);
   await writeFile(join('dist', versioned), bytes);
-  home = home.replaceAll('="/' + name + '"', '="/' + versioned + '"');
+  for(let i=0;i<htmlPages.length;i++)htmlPages[i]=htmlPages[i].replaceAll('="/' + name + '"', '="/' + versioned + '"');
 }
-await writeFile('dist/index.html', home);
+await Promise.all(pages.map((path,i)=>writeFile(path,htmlPages[i])));
