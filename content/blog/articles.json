@@ -70,8 +70,13 @@
           "text": "Stručně"
         },
         {
-          "type": "p",
-          "text": "Nejrychlejší cesta: AI editor webů. Popíšete firmu a za pár minut máte návrh. Platíte ale měsíční předplatné. Nejlevnější provoz: AI chat + statický hosting. Bez předplatného, ale potřebujete trochu technické odvahy. Nejméně práce: služba typu webodai.cz. Vyplníte formulář, web dostanete hotový."
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Nejrychlejší cesta k prvnímu návrhu: AI editor webů. Za plný provoz na vlastní doméně zpravidla platíte předplatné.",
+            "Nízké provozní náklady: AI chat a statický hosting; počítejte s vlastním časem a technickou kontrolou.",
+            "Nejméně technické práce: služba typu webodai.cz. Dodáte podklady, schválíte návrh, my řešíme spuštění."
+          ]
         },
         {
           "type": "h2",
@@ -234,8 +239,8 @@
           "text": "Vzor zadání (promptu) pro AI"
         },
         {
-          "type": "p",
-          "text": "Vytvoř jednostránkový web pro [obor] [název firmy] z [město]. Cílem webu je, aby návštěvník zavolal nebo poslal poptávku. Sekce: úvod s hlavní nabídkou a tlačítkem „Zavolat“, služby s cenami od, proč my (3 důvody), ukázky práce, reference, kontakt s mapou, patička s IČO a adresou. Služby: [seznam]. Čím se lišíme: [2–3 věty]. Kontakty: [telefon, e-mail, adresa]. Styl: [např. čistý, řemeslný, teplé barvy]. Piš česky, srozumitelně, bez frází. Web musí dobře fungovat na mobilu a rychle se načítat."
+          "type": "prompt",
+          "text": "Vytvoř jednostránkový web pro [obor] [název firmy] z [město]. Cílem webu je, aby návštěvník zavolal nebo poslal poptávku. Sekce: úvod s hlavní nabídkou a tlačítkem „Zavolat“, služby s cenami od, proč my (3 důvody), ukázky práce, reference, kontakt s mapou, patička s IČO a adresou. Služby: [seznam]. Čím se lišíme: [2–3 věty]. Kontakty: [telefon, e-mail, adresa]. Styl: [např. čistý, řemeslný, teplé barvy]. Piš česky, srozumitelně, bez frází. Web musí dobře fungovat na mobilu a rychle se načítat. Nevymýšlej reference, ceny, certifikáty ani jiné údaje. Pokud informace chybí, označ je k doplnění."
         },
         {
           "type": "h3",
@@ -329,7 +334,7 @@
         },
         {
           "type": "p",
-          "text": "Google nepenalizuje obsah jen proto, že vznikl s pomocí AI. Hodnotí, jestli je užitečný a důvěryhodný. Proto je důležité doplnit konkrétní informace o vaší firmě a nenechat na webu obecné fráze."
+          "text": "Google nepenalizuje obsah jen proto, že vznikl s pomocí AI. Hromadně vytvářený obsah bez přidané hodnoty za účelem manipulace výsledků může porušovat jeho pravidla. Proto je důležité doplnit konkrétní informace o vaší firmě a nenechat na webu obecné fráze."
         },
         {
           "type": "h3",
@@ -349,14 +354,13 @@
         }
       ],
       "related": [
-        "kolik-stoji-web-od-ai",
-        "tvorba-webu-pomoci-ai-vyhody-nevyhody",
-        "ai-web-vs-web-od-vyvojare",
-        "levny-web-pro-zivnostnika",
         "jak-vytvorit-web-bez-programovani",
         "co-potrebujete-k-vytvoreni-firemniho-webu",
+        "kolik-stoji-web-od-ai",
+        "tvorba-webu-pomoci-ai-vyhody-nevyhody",
         "domena-a-hosting-pro-firemni-web"
-      ]
+      ],
+      "readMinutes": 7
     },
     {
       "slug": "kolik-stoji-web-od-ai",
@@ -390,15 +394,21 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Jednoduchý web vytvořený pomocí AI vás vyjde na pár stovek až několik tisíc korun ročně. Záleží na cestě: AI editory webů stojí přibližně 2 000 až 5 000 Kč ročně formou předplatného, vlastní web z AI chatu na statickém hostingu stojí v podstatě jen doménu (zhruba 160–440 Kč ročně) a služby, které web s AI připraví za vás, začínají na jednorázových 2 000 Kč."
+          "text": "Kolik stojí jednoduchý web vytvořený pomocí AI, závisí na způsobu tvorby a provozu. U editoru si rozpočítejte předplatné a případnou doménu, u vlastního kódu čas, doménu a případný AI tarif. Webodai.cz nabízí jednoduchý web pro podnikatele za 2 000 Kč jednorázově. Níže porovnáváme modelové náklady, nikoli garantované ceny konkurenčních tarifů."
         },
         {
           "type": "h2",
           "text": "Orientační modely nákladů v roce 2026"
         },
         {
-          "type": "p",
-          "text": "AI editor webů: cca 2 000–5 000 Kč/rok (předplatné) AI chat + statický hosting: cca 160–440 Kč/rok za doménu + váš čas Služba s AI (např. webodai.cz): 2 000 Kč jednorázově, od 2. roku jen doména Freelancer, jednoduchý web: zhruba 4 000–25 000 Kč + hosting Web na míru od studia: desítky tisíc korun a více"
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "AI editor: modelově několik tisíc Kč ročně (předplatné).",
+            "AI chat a statický hosting: stovky Kč ročně za doménu, váš čas a případný placený tarif AI.",
+            "webodai.cz: 2 000 Kč jednorázově; od druhého roku obnova domény nebo volitelná péče za 499 Kč ročně.",
+            "Freelancer a studio: individuální cena dle rozsahu, hostingu a funkcí."
+          ]
         },
         {
           "type": "p",
@@ -436,7 +446,7 @@
         },
         {
           "type": "p",
-          "text": "Editory jako Webnode nebo Wix mají AI generátor v ceně a hosting zahrnují v předplatném. Pro orientační výpočet používáme model ročního předplatného 2 018 Kč pro Webnode Mini a 5 082 Kč pro Wix Light, převzatý z dodaného srovnání z července 2026. Nejde o ověřenou současnou nabídku. Cenu, DPH, reklamy, doménu i další období ověřte přímo v ceníku a košíku. Rezervace nebo e-shop znamenají dražší tarif."
+          "text": "Editory jako Webnode nebo Wix mají AI generátor v ceně a hosting zahrnují v předplatném. Pro orientační výpočet používáme model ročního předplatného 2 018 Kč pro Webnode Mini a 5 082 Kč pro Wix Light, převzatý z dodaného srovnání z července 2026. Nejde o ověřenou současnou nabídku. Před objednáním ověřte cenu, DPH, označení platformy (Webnode Mini jej nemusí odstranit), cenu domény i další fakturační období přímo v ceníku a košíku. Rezervace nebo e-shop znamenají dražší tarif."
         },
         {
           "type": "p",
@@ -448,7 +458,7 @@
         },
         {
           "type": "p",
-          "text": "Nástroje jako Lovable, Bolt nebo v0 umí z textového zadání vytvořit celou webovou aplikaci. Placené tarify začínají zhruba na 20–25 USD měsíčně a fungují na kreditech: čím víc úprav, tím víc kreditů spotřebujete. Na jednoduchý firemní web jsou to zbytečně silné a zbytečně drahé nástroje."
+          "text": "Nástroje jako Lovable, Bolt nebo v0 umí z textového zadání vytvořit celou webovou aplikaci. Jako orientační model placeného tarifu počítejte s 20–25 USD měsíčně a fungují na kreditech: čím víc úprav, tím víc kreditů spotřebujete. Na jednoduchý firemní web jsou to zbytečně silné a zbytečně drahé nástroje."
         },
         {
           "type": "h3",
@@ -456,7 +466,7 @@
         },
         {
           "type": "p",
-          "text": "Pokud web necháte vygenerovat v AI chatu a nahrajete na statický hosting, může být provoz téměř zdarma. Například Cloudflare Pages poskytuje statické požadavky zdarma; serverové funkce a další zdroje mají vlastní limity. Platíte tak hlavně doménu. Běžné předplatné AI chatu stojí kolem 20 USD měsíčně, na jeden web ale často stačí i bezplatná verze."
+          "text": "Pokud web necháte vygenerovat v AI chatu a nahrajete na statický hosting, může být provoz téměř zdarma. Například Cloudflare Pages poskytuje statické požadavky zdarma; serverové funkce a další zdroje mají vlastní limity. Platíte tak hlavně doménu. Modelový placený tarif AI chatu může stát kolem 20 USD měsíčně, na jeden web ale často stačí i bezplatná verze."
         },
         {
           "type": "p",
@@ -484,7 +494,7 @@
         },
         {
           "type": "p",
-          "text": "Modelová situace: jednostránkový web pro živnostníka s doménou .cz, bez e-shopu a rezervací. Částky jsou orientační a vycházejí z veřejných ceníků a srovnání z roku 2026."
+          "text": "Modelová situace: jednostránkový web pro živnostníka s doménou .cz, bez e-shopu a rezervací. Částky jsou ilustrativní výpočty z modelových cen a srovnání z roku 2026, nikoli nabídky konkurence ověřené v okamžiku publikace."
         },
         {
           "type": "table",
@@ -582,7 +592,7 @@
         },
         {
           "type": "p",
-          "text": "Jednoduchý web vytvořený s pomocí AI vyjde od zhruba 2 000 Kč jednorázově (služba) nebo od zhruba 2 000 Kč ročně (AI editor). Web od freelancera stojí obvykle od 4 000 Kč výše."
+          "text": "Jednoduchý web vytvořený s pomocí AI vyjde od zhruba 2 000 Kč jednorázově (služba) nebo od zhruba 2 000 Kč ročně (AI editor). Ceny freelancerů jsou individuální; v modelu počítáme od 4 000 Kč."
         },
         {
           "type": "h3",
@@ -590,7 +600,7 @@
         },
         {
           "type": "p",
-          "text": "Ano, výrazně. AI zkrátí čas na návrh, texty i kód. Úspora se ale týká hlavně jednoduchých webů. U složitých projektů tvoří většinu ceny analýza, návrh na míru a ladění, které AI nenahradí."
+          "text": "Může být. AI dokáže zkrátit čas na návrh, texty i kód. Úspora se ale týká hlavně jednoduchých webů. U složitých projektů tvoří většinu ceny analýza, návrh na míru a ladění, které AI nenahradí."
         },
         {
           "type": "h3",
@@ -618,14 +628,12 @@
         }
       ],
       "related": [
-        "jak-vytvorit-web-pomoci-ai",
-        "tvorba-webu-pomoci-ai-vyhody-nevyhody",
-        "ai-web-vs-web-od-vyvojare",
         "levny-web-pro-zivnostnika",
-        "jak-vytvorit-web-bez-programovani",
-        "co-potrebujete-k-vytvoreni-firemniho-webu",
-        "domena-a-hosting-pro-firemni-web"
-      ]
+        "domena-a-hosting-pro-firemni-web",
+        "ai-web-vs-web-od-vyvojare",
+        "jak-vytvorit-web-pomoci-ai"
+      ],
+      "readMinutes": 6
     },
     {
       "slug": "tvorba-webu-pomoci-ai-vyhody-nevyhody",
@@ -654,8 +662,13 @@
           "text": "Ve zkratce"
         },
         {
-          "type": "p",
-          "text": "AI web se hodí, když potřebujete jednoduchou prezentaci firmy rychle a za nízkou cenu. AI web se nehodí, když potřebujete e-shop, složité funkce, silnou značku nebo web jako hlavní zdroj zakázek. Nejlepší výsledek dává kombinace: AI připraví základ, člověk zkontroluje a doladí."
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Jednoduchý AI web se hodí, když potřebujete prezentaci rychle a s omezeným rozpočtem.",
+            "U e-shopu, složitých funkcí nebo náročné značky má smysl individuální návrh a důkladnější vývoj.",
+            "AI pomáhá připravit základ, člověk kontroluje a odpovídá za výsledek."
+          ]
         },
         {
           "type": "h2",
@@ -735,7 +748,7 @@
         },
         {
           "type": "p",
-          "text": "AI může s kódem a nastavením pomoci, ale sama nezaručí správnou registraci domény, DNS, skutečné doručování formuláře ani právní soulad. Tady většina lidí, kteří zkoušejí AI web udělat sami, uvízne."
+          "text": "AI může s kódem a nastavením pomoci, ale sama nezaručí správnou registraci domény, DNS, skutečné doručování formuláře ani právní soulad. Tady mohou lidé při samostatné tvorbě narazit."
         },
         {
           "type": "h3",
@@ -803,32 +816,22 @@
         },
         {
           "type": "p",
-          "text": "Většině nevýhod se dá předejít jednoduchým pravidlem: AI je nástroj, ne autor. V praxi to znamená:"
-        },
-        {
-          "type": "h3",
-          "text": "1. Dodejte AI konkrétní podklady: služby, ceny, čím se lišíte, skutečné fotky. Co budete"
-        },
-        {
-          "type": "p",
-          "text": "potřebovat, najdete v článku Co potřebujete k vytvoření firemního webu."
+          "text": "Většině nevýhod se dá předejít jednoduchým pravidlem: AI je pomocný nástroj; za výsledek odpovídá člověk. V praxi to znamená:"
         },
         {
           "type": "list",
           "ordered": true,
           "items": [
+            "Dodejte AI konkrétní podklady: služby, ceny, čím se lišíte, skutečné fotky. Co budete potřebovat, najdete v článku Co potřebujete k vytvoření firemního webu.",
             "Každý údaj na webu zkontrolujte, hlavně kontakty, ceny a cokoli, co zní příliš dobře.",
             "Doménu registrujte na sebe.",
-            "Vyzkoušejte web na mobilu, odešlete si testovací poptávku a zavolejte na číslo z webu."
+            "Vyzkoušejte web na mobilu, odešlete si testovací poptávku a otestujte zvolené kontaktní kanály.",
+            "Pokud na to nemáte čas, nechte to udělat někoho, kdo AI používá a výsledek za vás zkontroluje."
           ]
         },
         {
-          "type": "h3",
-          "text": "5. Pokud na to nemáte čas, nechte to udělat někoho, kdo AI používá a výsledek za vás"
-        },
-        {
           "type": "p",
-          "text": "zkontroluje. Na tomhle principu stojí webodai.cz: AI používáme na to, v čem je dobrá, a všechno ostatní, tedy kontrolu, doménu, nastavení a spuštění, děláme sami."
+          "text": "Na tomhle principu stojí webodai.cz: AI používáme tam, kde pomáhá šetřit čas, a kontrolu, doménu, nastavení a spuštění zajišťujeme sami."
         },
         {
           "type": "h2",
@@ -889,7 +892,7 @@
         },
         {
           "type": "p",
-          "text": "Google hodnotí kvalitu a užitečnost obsahu, ne to, jakým nástrojem vznikl. Problém nastává u obecného, opakovaného nebo nepravdivého obsahu, ať ho napsal kdokoli."
+          "text": "Google nepenalizuje obsah jen kvůli využití AI. Rozhoduje užitečnost a soulad s jeho pravidly, včetně zákazu hromadného vytváření obsahu za účelem manipulace výsledků. Problém nastává u obecného, opakovaného nebo nepravdivého obsahu, ať ho napsal kdokoli."
         },
         {
           "type": "h3",
@@ -910,13 +913,11 @@
       ],
       "related": [
         "jak-vytvorit-web-pomoci-ai",
-        "kolik-stoji-web-od-ai",
         "ai-web-vs-web-od-vyvojare",
-        "levny-web-pro-zivnostnika",
-        "jak-vytvorit-web-bez-programovani",
-        "co-potrebujete-k-vytvoreni-firemniho-webu",
-        "domena-a-hosting-pro-firemni-web"
-      ]
+        "kolik-stoji-web-od-ai",
+        "co-potrebujete-k-vytvoreni-firemniho-webu"
+      ],
+      "readMinutes": 5
     },
     {
       "slug": "ai-web-vs-web-od-vyvojare",
@@ -941,8 +942,13 @@
           "text": "Rychlé rozhodnutí"
         },
         {
-          "type": "p",
-          "text": "Potřebujete online vizitku, rozpočet do pár tisíc a hotovo do týdne? → AI web. Potřebujete e-shop, rezervace, výrazný design nebo web jako hlavní zdroj zakázek? → profesionální vývojář. Nejste si jistí? Začněte jednoduchým AI webem na vlastní doméně. Doménu později jen přesměrujete na nový web."
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Jednoduchá online vizitka s omezeným rozpočtem: zvažte web s AI a lidskou kontrolou.",
+            "E-shop, rezervace, integrace nebo individuální marketingová strategie: zvažte web na míru.",
+            "Nejste si jistí? Začněte na vlastní doméně a později web rozšiřte podle výsledků."
+          ]
         },
         {
           "type": "h2",
@@ -1168,7 +1174,7 @@
         },
         {
           "type": "p",
-          "text": "U jednoduchých webů výrazně mění trh, protože základní web lze vytvořit rychle a levně. U složitějších projektů AI spíš zrychluje práci vývojářů, než že by je nahrazovala. Strategie, porozumění zákazníkům a odpovědnost za výsledek zůstávají na lidech."
+          "text": "U jednoduchých webů výrazně mění trh, protože základní web lze často vytvořit rychle a levně. U složitějších projektů AI spíš zrychluje práci vývojářů, než že by je nahrazovala. Strategie, porozumění zákazníkům a odpovědnost za výsledek zůstávají na lidech."
         },
         {
           "type": "h3",
@@ -1196,14 +1202,12 @@
         }
       ],
       "related": [
-        "jak-vytvorit-web-pomoci-ai",
-        "kolik-stoji-web-od-ai",
         "tvorba-webu-pomoci-ai-vyhody-nevyhody",
+        "kolik-stoji-web-od-ai",
         "levny-web-pro-zivnostnika",
-        "jak-vytvorit-web-bez-programovani",
-        "co-potrebujete-k-vytvoreni-firemniho-webu",
         "domena-a-hosting-pro-firemni-web"
-      ]
+      ],
+      "readMinutes": 5
     },
     {
       "slug": "levny-web-pro-zivnostnika",
@@ -1272,7 +1276,7 @@
         },
         {
           "type": "h3",
-          "text": "1. Za 0 Kč: Google firemní profil a katalogy"
+          "text": "1. Bezplatný první krok: Google firemní profil a katalogy"
         },
         {
           "type": "p",
@@ -1407,7 +1411,7 @@
         },
         {
           "type": "p",
-          "text": "Pokud web sbírá osobní údaje přes formulář, potřebujete informace o zpracování osobních údajů. Pokud používáte analytické nebo reklamní cookies, potřebujete souhlas návštěvníka. Úplný přehled najdete v článku Co potřebujete k vytvoření firemního webu."
+          "text": "Pokud zpracováváte osobní údaje, například přes formulář, potřebujete informace o zpracování osobních údajů. Pokud používáte analytické nebo reklamní cookies, potřebujete souhlas návštěvníka. Úplný přehled najdete v článku Co potřebujete k vytvoření firemního webu."
         },
         {
           "type": "h2",
@@ -1494,14 +1498,12 @@
         }
       ],
       "related": [
-        "jak-vytvorit-web-pomoci-ai",
         "kolik-stoji-web-od-ai",
-        "tvorba-webu-pomoci-ai-vyhody-nevyhody",
-        "ai-web-vs-web-od-vyvojare",
-        "jak-vytvorit-web-bez-programovani",
         "co-potrebujete-k-vytvoreni-firemniho-webu",
-        "domena-a-hosting-pro-firemni-web"
-      ]
+        "domena-a-hosting-pro-firemni-web",
+        "jak-vytvorit-web-pomoci-ai"
+      ],
+      "readMinutes": 6
     },
     {
       "slug": "jak-vytvorit-web-bez-programovani",
@@ -1534,8 +1536,14 @@
           "text": "Kterou cestu zvolit"
         },
         {
-          "type": "p",
-          "text": "Chci si web klikat sám a upravovat ho: editor webů. Chci velkou volnost a web, který poroste: WordPress (s větší křivkou učení). Chci rychlý návrh a nevadí mi trocha techniky: AI nástroje. Nechci nic řešit: hotová služba, například webodai.cz."
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Chci web upravovat sám: vizuální editor.",
+            "Chci volnost a rozšiřitelnost: WordPress s větší křivkou učení.",
+            "Chci rychlý návrh a nevadí mi technika: AI nástroje.",
+            "Nechci řešit technické nastavení: hotová služba."
+          ]
         },
         {
           "type": "h2",
@@ -1543,13 +1551,13 @@
         },
         {
           "type": "p",
-          "text": "Editor webů je online nástroj, ve kterém web skládáte z hotových bloků myší. Vyberete šablonu, přepíšete texty, vyměníte fotky a publikujete. Hosting i zabezpečení řeší platforma. Mezi nejznámější patří český Webnode, Wix nebo Squarespace. Většina z nich dnes umí i první návrh vygenerovat pomocí AI."
+          "text": "Editor webů je online nástroj, ve kterém web skládáte z hotových bloků myší. Vyberete šablonu, přepíšete texty, vyměníte fotky a publikujete. Hosting i zabezpečení řeší platforma. Mezi nejznámější patří český Webnode, Wix nebo Squarespace. Řada editorů dnes umí i první návrh vygenerovat pomocí AI."
         },
         {
           "type": "list",
           "ordered": false,
           "items": [
-            "Náročnost: nízká, zvládne ji každý, kdo umí pracovat s e-mailem.",
+            "Náročnost: nízká, ale i jednoduchý editor vyžaduje čas na osvojení.",
             "Cena: bezplatné verze s reklamou a adresou platformy, placené tarify zhruba od 2 000 Kč ročně.",
             "Omezení: web je vázaný na platformu a předplatné."
           ]
@@ -1712,18 +1720,48 @@
         },
         {
           "type": "p",
-          "text": "Ano. Pro jednoduchý firemní web programování nepotřebujete. Profesionalitu dělá hlavně obsah, fotky, přehlednost a správné údaje, ne kód. Co je nejjednodušší nástroj na tvorbu webu? Pro úplné začátečníky jsou nejjednodušší editory webů s AI generátorem. Nejméně technické práce je s hotovou službou, kde dodáte podklady a schválíte návrh. Je WordPress vhodný pro začátečníky? Zvládnout se dá, ale vyžaduje čas na učení a pravidelnou údržbu. Pro jednoduchou online vizitku bývá zbytečně složitý. Jak dlouho trvá vytvořit web bez programování? V editoru nebo s AI je jednoduchý web hotový za několik hodin až dní. Nejvíc času obvykle zabere příprava textů a fotek. Potřebuji k webu hosting? Ano, každý web musí někde běžet. U editorů je hosting součástí předplatného, u WordPressu a vlastních webů si ho zajišťujete zvlášť."
+          "text": "Ano. Pro jednoduchý firemní web programování nepotřebujete. Profesionalitu dělá hlavně obsah, fotky, přehlednost, správné údaje i technická funkčnost, ne to, zda jste kód psali sami."
+        },
+        {
+          "type": "h3",
+          "text": "Co je nejjednodušší nástroj na tvorbu webu?"
+        },
+        {
+          "type": "p",
+          "text": "Pro začátečníky jsou často nejjednodušší editory webů s AI generátorem. Nejméně technické práce je s hotovou službou, kde dodáte podklady a schválíte návrh."
+        },
+        {
+          "type": "h3",
+          "text": "Je WordPress vhodný pro začátečníky?"
+        },
+        {
+          "type": "p",
+          "text": "Zvládnout se dá, ale vyžaduje čas na učení a pravidelnou údržbu. Pro jednoduchou online vizitku může být zbytečně složitý."
+        },
+        {
+          "type": "h3",
+          "text": "Jak dlouho trvá vytvořit web bez programování?"
+        },
+        {
+          "type": "p",
+          "text": "V editoru nebo s AI může jednoduchý web vzniknout za několik hodin až dní. Nejvíc času často zabere příprava textů a fotek, kontrola a spuštění."
+        },
+        {
+          "type": "h3",
+          "text": "Potřebuji k webu hosting?"
+        },
+        {
+          "type": "p",
+          "text": "Ano, každý web musí někde běžet. U editorů je hosting součástí služby, u WordPressu a vlastního kódu si ho zpravidla zajišťujete zvlášť."
         }
       ],
       "related": [
         "jak-vytvorit-web-pomoci-ai",
-        "kolik-stoji-web-od-ai",
-        "tvorba-webu-pomoci-ai-vyhody-nevyhody",
-        "ai-web-vs-web-od-vyvojare",
-        "levny-web-pro-zivnostnika",
         "co-potrebujete-k-vytvoreni-firemniho-webu",
-        "domena-a-hosting-pro-firemni-web"
-      ]
+        "domena-a-hosting-pro-firemni-web",
+        "levny-web-pro-zivnostnika"
+      ],
+      "readMinutes": 5
     },
     {
       "slug": "co-potrebujete-k-vytvoreni-firemniho-webu",
@@ -1772,7 +1810,8 @@
             "Povinné údaje: jméno nebo firma, sídlo, IČO, zápis v rejstříku",
             "Informace o zpracování osobních údajů (pokud máte formulář)",
             "Google firemní profil a zápis na Firmy.cz"
-          ]
+          ],
+          "checklist": true
         },
         {
           "type": "h2",
@@ -1871,7 +1910,7 @@
         },
         {
           "type": "p",
-          "text": "Většině živnostníků a malých firem stačí jedna stránka s těmito sekcemi:"
+          "text": "Řadě živnostníků a malých firem stačí jedna stránka s těmito sekcemi:"
         },
         {
           "type": "table",
@@ -1967,7 +2006,7 @@
           "type": "list",
           "ordered": false,
           "items": [
-            "Google firemní profil: zdarma, zobrazí vás v mapách a místním vyhledávání.",
+            "Google firemní profil: bezplatný pro způsobilé firmy; po ověření vám může pomoci ve vyhledávání a mapách.",
             "Firmy.cz / Mapy.com: důležité pro uživatele Seznamu.",
             "Recenze: požádejte spokojené zákazníky o hodnocení.",
             "Odkazy: dejte web do e-mailového podpisu, na faktury a sociální sítě.",
@@ -1987,13 +2026,7 @@
           "ordered": true,
           "items": [
             "Kdo je můj typický zákazník a co hledá?",
-            "Co má návštěvník na webu udělat: zavolat, napsat, přijít?"
-          ]
-        },
-        {
-          "type": "list",
-          "ordered": true,
-          "items": [
+            "Co má návštěvník na webu udělat: zavolat, napsat, přijít?",
             "V jaké oblasti působím?",
             "Čím se liším od konkurence ve svém okolí?",
             "Na jaké otázky odpovídám zákazníkům pořád dokola?"
@@ -2057,14 +2090,12 @@
         }
       ],
       "related": [
+        "domena-a-hosting-pro-firemni-web",
         "jak-vytvorit-web-pomoci-ai",
-        "kolik-stoji-web-od-ai",
-        "tvorba-webu-pomoci-ai-vyhody-nevyhody",
-        "ai-web-vs-web-od-vyvojare",
-        "levny-web-pro-zivnostnika",
         "jak-vytvorit-web-bez-programovani",
-        "domena-a-hosting-pro-firemni-web"
-      ]
+        "levny-web-pro-zivnostnika"
+      ],
+      "readMinutes": 5
     },
     {
       "slug": "domena-a-hosting-pro-firemni-web",
@@ -2113,8 +2144,14 @@
           "text": "Nejdůležitější v kostce"
         },
         {
-          "type": "p",
-          "text": "Doména = adresa. Platí se každý rok. Držitelem musíte být vy. Hosting = místo, kde web běží. Jednoduchému webu stačí statický nebo levný sdílený hosting. SSL/TLS pro HTTPS dnes bývá zdarma; bezpečné připojení je pro firemní web zásadní. Firemní e-mail na doméně se často řeší zvlášť od webu."
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Doména = adresa. Platíte obvykle ročně a držitelem byste měli být vy.",
+            "Hosting = prostředí, kde web běží. Jednoduché stránce stačí statický nebo levný sdílený hosting.",
+            "HTTPS je zásadní a certifikát dnes často dostanete zdarma.",
+            "Firemní e-mail na vlastní doméně se často řeší zvlášť."
+          ]
         },
         {
           "type": "h2",
@@ -2137,13 +2174,7 @@
           "ordered": false,
           "items": [
             "Krátký a snadno zapamatovatelný. Ideálně název firmy, případně obor + město (truhlarstvi-brod.cz).",
-            "Bez diakritiky. U koncovky .cz nelze podle CZ.NIC registrovat názvy s českou diakritikou; používejte písmena bez háčků a čárek."
-          ]
-        },
-        {
-          "type": "list",
-          "ordered": false,
-          "items": [
+            "Bez diakritiky. U koncovky .cz nelze podle CZ.NIC registrovat názvy s českou diakritikou; používejte písmena bez háčků a čárek.",
             "Pomlčky jen výjimečně. Jedna pomlčka nevadí, víc působí nepřehledně.",
             "Snadno se diktuje do telefonu. Vyzkoušejte, jestli ho druhý napíše správně napoprvé.",
             "Bez cizích ochranných známek. Název známé značky v doméně vám může přinést spor."
@@ -2163,7 +2194,7 @@
         },
         {
           "type": "p",
-          "text": "Registr domén .cz spravuje sdružení CZ.NIC a domény prodávají akreditovaní registrátoři. Ceny se liší hlavně u prodloužení, protože registrace v prvním roce bývá akční. Podle srovnání Testado.cz (aktualizováno v červenci 2026) vypadaly ceny u velkých českých registrátorů takto:"
+          "text": "Registr domén .cz spravuje sdružení CZ.NIC a domény prodávají akreditovaní registrátoři. Ceny se liší hlavně u prodloužení, protože registrace v prvním roce bývá akční. Podle srovnání Testado.cz (aktualizováno v červenci 2026) vypadaly ceny u velkých českých registrátorů takto: Tabulka uvádí historické ceny včetně DPH. Odkazy na aktuální ceníky najdete ve zdrojích."
         },
         {
           "type": "table",
@@ -2353,14 +2384,12 @@
         }
       ],
       "related": [
-        "jak-vytvorit-web-pomoci-ai",
+        "co-potrebujete-k-vytvoreni-firemniho-webu",
         "kolik-stoji-web-od-ai",
-        "tvorba-webu-pomoci-ai-vyhody-nevyhody",
-        "ai-web-vs-web-od-vyvojare",
         "levny-web-pro-zivnostnika",
-        "jak-vytvorit-web-bez-programovani",
-        "co-potrebujete-k-vytvoreni-firemniho-webu"
-      ]
+        "jak-vytvorit-web-pomoci-ai"
+      ],
+      "readMinutes": 5
     }
   ]
 }
