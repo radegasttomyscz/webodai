@@ -5,10 +5,10 @@
 - [x] .cz doména první rok a nasazení v ceně; jiná koncovka dohodou.
 - [x] První návrh do 2 pracovních dnů od přijetí zálohy a kompletních podkladů. Víkendy, svátky a čerpaná dovolená se nezapočítávají; výjimky uvést v obchodních podmínkách a předem sdělit v případě známé dovolené; její termíny jsou na https://tomys.cz/. Pracovní doba individuálně, obvykle 8–17 h; jedno kolo drobných připomínek.
 - [x] Hosting Cloudflare Pages, GitHub jako zdroj; doména na zákazníka.
-- [x] Obnova domény na zákazníkovi; volitelně 499 Kč ročně za obnovu a zajištění provozu; obsahové úpravy zvlášť.
-- [x] Doplňky: Google firemní profil, Firmy.cz / Mapy.com, další relevantní katalogy, bez cen do konce projektu.
+- [x] Obnova domény na zákazníkovi; volitelně 599 Kč ročně za úhradu a prodloužení běžné .cz domény od druhého roku a pomoc při závažném výpadku ve stávajícím řešení. Bez monitoringu, SLA a úprav; úpravy 1 000 Kč/h nebo dohodnutá cena.
+- [x] Doplňky: dvě veřejné volby – roční péče 599 Kč/rok a firemní profily a katalogy (Google, Firmy.cz / Mapy.com, další katalogy), cena dohodou. Běžné prvky základního webu bez příplatku v dohodnutém rozsahu.
 
-- [x] Nezávazná poptávka → individuální nabídka e-mailem → výslovné potvrzení zákazníkem → zálohová faktura → úhrada → tvorba. Nabídka obsahuje rozsah, celkovou cenu, zálohu, termín a případné doplňky. Fakturu vystavit až po potvrzení.
+- [x] Nezávazná poptávka → individuální nabídka e-mailem → výslovné potvrzení zákazníkem → zálohová faktura + odkaz na podrobné zadání → úhrada a kompletní podklady → tvorba. Nabídka obsahuje rozsah, celkovou cenu, zálohu, termín a případné doplňky. Fakturu vystavit až po potvrzení.
 
 ## Před spuštěním placeného provozu
 - [ ] Zvážit samostatné ověřené reference z dosavadních realizací po doložení podkladů a souhlasů; nezaměňovat za zakázky webodai.cz. Sekci o Tomášovi ponechat beze změny, bez přidávání fotografie (rozhodnutí 1. 12. 2026).
@@ -32,7 +32,8 @@
 - [x] Zpracováno všech 8 dodaných článků, faktické korektury, zdroje, vlastní titulní ilustrace, statická šablona blogu, SEO metadata, interní odkazy a automatizace vydávání. Termíny 3., 7., 10., 14., 17., 21., 28. a 30. 12. 2026 v 08:15 Europe/Prague. Koncepty v content/blog mimo public, uvolnění přes published.json, automatická sitemap. Dokumentace docs/blog-publishing.md.
 - [ ] Ověřit produkční přehled blogu, 404 nevydaných článků, mobilní zobrazení a stav GitHub Actions. Po prvním plánovaném vydání ověřit skutečné nasazení na Cloudflare, datum, obrázky, odkazy a sitemap; případně zopakovat deploy. Sledovat indexaci v GSC. Cenové modely konkurence nejsou garantované aktuální nabídky.
 - [ ] Na konci projektu nastavit MailerLite: oddělený dobrovolný souhlas, datum skutečného spuštění, e-mail po 6 měsících, poté vždy po 12 měsících od spuštění; snadné odhlášení. Ověřit plán a testovací kontakt, nezasílat poptávajícím bez souhlasu.
-- [ ] Doplnit ceny doplňkových služeb na konci projektu.
+- [x] Cenotvorba doplňků dohodnuta 1. 12. 2026: roční péče 599 Kč/rok od druhého roku, firemní profily a katalogy cena dohodou, pozdější změny 1 000 Kč/h nebo pevná cena. Facebook a další služby zatím pouze návrhy.
+- [x] Rozdělení poptávky a podrobného zadání: první formulář jen kontakt, základ firmy, výběr prvků a dvou doplňků; podklady na /podklady/ zasílané až po schválení nabídky s fakturou. Bez veřejné navigace, noindex, Turnstile, reference zakázky; odkaz není přístupovým zabezpečením, neobsahuje předvyplněné klientské údaje. Ověřit oba formuláře v produkci včetně správného rozlišení e-mailů.
 
 ## Poznámka
 - [x] Produkční webodai.pages.dev přesměrován přes Bulk Redirects na webodai.cz; uživatel potvrdil funkčnost i cest.
