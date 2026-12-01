@@ -308,3 +308,23 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .garden .demo-services{background:#f5f3e9;color:#29352a}
 #ukazky .garden .demo-services small{color:#60665b}
 @media(min-width:900px){#ukazky .examples:has(> .example:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}#ukazky .examples:has(> .example:nth-child(5):last-child)> .example{grid-column:span 2}#ukazky .examples:has(> .example:nth-child(5):last-child)> .example:nth-child(4){grid-column:2/span 2}}
+
+/* Chlup & střih: lilac salon preview with portrait and original wordmark. */
+#ukazky .dog .preview-link{background:#e8e1eb}
+#ukazky .dog .demo-page{background:#fcfaf5;color:#392a44}
+#ukazky .dog .demo-nav{background:#fcfaf5;color:#392a44}
+#ukazky .dog .demo-nav .dog-wordmark{font:850 16px/1 system-ui,sans-serif;letter-spacing:-.08em}
+#ukazky .dog .dog-wordmark span{font:italic 400 16px/1 Georgia,serif;color:#8e648d;margin-inline:2px}
+#ukazky .dog .demo-top{display:grid;grid-template-columns:1.12fr .88fr;gap:0;align-items:stretch;background:#e5dcf2;border:1px solid #d5c7e4;border-radius:12px;overflow:hidden;margin:0 10px;padding:0;min-height:180px}
+#ukazky .dog .demo-copy{background:#e5dcf2;min-height:180px;padding:12px;justify-content:center;gap:6px}
+#ukazky .dog .demo-title{font:780 clamp(18px,2.4vw,27px)/1.04 system-ui,sans-serif;letter-spacing:-.06em}
+#ukazky .dog .demo-title em{font-family:Georgia,serif;font-weight:400;color:inherit}
+#ukazky .dog .demo-kicker{color:#513461}
+#ukazky .dog .demo-button{background:#513461;color:white;border-radius:5px}
+#ukazky .dog .dog-photo{position:relative;min-width:0}
+#ukazky .dog .dog-photo img{width:100%;height:100%;min-height:180px;object-fit:cover;object-position:center 40%}
+#ukazky .dog .dog-seal{position:absolute;top:10px;left:-13px;border:2px solid #e5dcf2;background:#f5e6bf;color:#392a44;border-radius:50%;width:48px;height:48px;display:grid;place-content:center;text-align:center;font-size:8px;font-weight:750;line-height:1.2;transform:rotate(-10deg)}
+#ukazky .dog .demo-services{background:#fcfaf5;color:#392a44}
+#ukazky .dog .demo-services small{color:#665d69}
+@media(min-width:900px){#ukazky .examples:has(> .example:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:581px) and (max-width:899px){#ukazky .examples:has(> .example:nth-child(6):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
