@@ -1,0 +1,18 @@
+/* One navigation system for all webodai.cz pages (not independent demos). */
+@font-face{font-family:WebodaiHeader;src:url('/media/manrope-latin-ext.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:WebodaiHeader;src:url('/media/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html{scroll-padding-top:98px}
+#site-header{position:sticky;top:0;z-index:30;background:#242224;color:#fff;border:0;width:100%;font:14px/1.35 WebodaiHeader,Manrope,Arial,sans-serif}
+#site-header .shared-nav{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:24px;width:100%;max-width:1240px;min-height:78px;margin:0 auto;padding:0 32px}
+#site-header .shared-brand{font-size:32px;font-weight:800;letter-spacing:-.065em;white-space:nowrap;line-height:1;color:#fff;text-decoration:none}
+#site-header .shared-brand span{color:#ff895c}
+#site-header .shared-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:27px}
+#site-header .shared-links a{font-size:14px;font-weight:650;line-height:1.35;white-space:nowrap;color:#f2efed;text-decoration:none}
+#site-header .shared-links a:hover{color:#ffab87}
+#site-header .shared-links .shared-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#ff895c;color:#24160e;border:1px solid #ff895c;border-radius:7px;padding:10px 20px;font-weight:800}
+#site-header .shared-links .shared-cta:hover{background:#ffab87;color:#24160e;border-color:#ffab87}
+#site-header a:focus-visible{outline:2px solid #ffab87;outline-offset:4px}
+@media(max-width:1000px){#site-header .shared-nav{padding-inline:24px;gap:15px}#site-header .shared-links{gap:16px}#site-header .shared-links a{font-size:13px}}
+@media(max-width:760px){#site-header .shared-secondary{display:none}#site-header .shared-nav{min-height:66px;padding-inline:18px;gap:10px}#site-header .shared-brand{font-size:27px}#site-header .shared-links{gap:12px}#site-header .shared-links a{font-size:12px}#site-header .shared-links .shared-cta{min-height:40px;padding:9px 13px}html{scroll-padding-top:82px}}
+@media(max-width:380px){#site-header .shared-nav{padding-inline:12px;gap:7px}#site-header .shared-brand{font-size:23px}#site-header .shared-links{gap:8px}#site-header .shared-links .shared-cta{padding-inline:8px;font-size:12px}}
+@media print{#site-header{display:none}}
