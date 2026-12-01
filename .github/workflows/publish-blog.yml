@@ -1,5 +1,13 @@
 name: Publish scheduled blog articles
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-blog.yml'
+      - 'content/blog/articles.json'
+      - 'scripts/blog-renderer.mjs'
+      - 'scripts/test-blog.mjs'
+      - 'scripts/publish-blog.mjs'
   schedule:
     - cron: '15 8 * * *'
       timezone: 'Europe/Prague'
@@ -22,9 +30,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test release boundaries and generated pages
+        run: node --test scripts/test-blog.mjs
       - name: Release due articles
+        if: github.event_name != 'push'
         run: node scripts/publish-blog.mjs
       - name: Commit only when articles are due
+        if: github.event_name != 'push'
         id: commit
         shell: bash
         run: |
@@ -40,5 +52,5 @@ jobs:
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Verify that the published sitemap reaches production
-        if: steps.commit.outputs.changed == 'true'
+        if: github.event_name != 'push'
         run: node scripts/verify-blog-live.mjs
