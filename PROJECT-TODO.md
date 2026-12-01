@@ -28,7 +28,8 @@
 - [ ] Přidat ukázky skutečných realizací pouze se souhlasem; nepublikovat smyšlené reference.
 - [x] Google Search Console: doména ověřena, živý test 1. 12. 2026 potvrzuje dostupnost a indexovatelnost homepage.
 - [ ] Google Search Console: ověřit stav odeslané sitemap, indexaci a Core Web Vitals; po dokončení obsahu požádat o indexaci. Analyzovat klíčová slova, připravit titulky, články a interní prolinkování.
-- [ ] Přidat 8 dodaných DOCX článků: AI tvorba webu, cena, výhody/nevýhody, AI vs. vývojář, levný web pro živnostníka, web bez programování, podklady pro firemní web, doména a hosting. Po publikaci blog indexovat a přidat do sitemap.
+- [x] Zpracováno všech 8 dodaných článků, faktické korektury, zdroje, vlastní titulní ilustrace, statická šablona blogu, SEO metadata, interní odkazy a automatizace vydávání. Termíny 3., 7., 10., 14., 17., 21., 28. a 30. 12. 2026 v 08:15 Europe/Prague. Koncepty v content/blog mimo public, uvolnění přes published.json, automatická sitemap. Dokumentace docs/blog-publishing.md.
+- [ ] Ověřit produkční přehled blogu, 404 nevydaných článků, mobilní zobrazení a stav GitHub Actions. Po prvním plánovaném vydání ověřit skutečné nasazení na Cloudflare, datum, obrázky, odkazy a sitemap; případně zopakovat deploy. Sledovat indexaci v GSC. Cenové modely konkurence nejsou garantované aktuální nabídky.
 - [ ] Na konci projektu nastavit MailerLite: oddělený dobrovolný souhlas, datum skutečného spuštění, e-mail po 6 měsících, poté vždy po 12 měsících od spuštění; snadné odhlášení. Ověřit plán a testovací kontakt, nezasílat poptávajícím bez souhlasu.
 - [ ] Doplnit ceny doplňkových služeb na konci projektu.
 
