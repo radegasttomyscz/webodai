@@ -81,51 +81,52 @@
   </div></div></section>
   <section class="section" id="o-nas"><div class="wrap person-row"><div class="person-copy"><p class="eyebrow">Kdo stojí za webodai.cz</p><h2>Za vaším webem stojí skutečný člověk.</h2><p>Jmenuji se Tomáš Čaňa a tvořím weby na míru. Ne každý ale potřebuje rozsáhlý web za vyšší cenu. Chtěl jsem, aby vlastní web byl dostupný i těm, kteří mají menší rozpočet. Proto vznikl webodai.cz. Za zlomek ceny webu na míru získáte jednoduchou, funkční webovou vizitku pro svou firmu nebo projekt. S tvorbou mi pomáhá AI, za výsledkem ale stojím osobně.</p></div><div class="person-links"><a class="button secondary" href="https://tomys.cz/">Více o mně na tomys.cz ↗</a></div></div></section>
   <section class="section contact" id="poptavka"><div class="wrap">
-    <div class="intro"><p class="eyebrow">Nezávazná poptávka</p><h2>Poptat vlastní web.</h2><p class="lead">Vyplňte základní informace. Pokud zatím nemáte fotky, logo nebo doménu, nevadí. E-mailem vám pošleme nabídku. Teprve po jejím schválení vystavíme zálohovou fakturu.</p></div>
+    <div class="intro"><p class="eyebrow">Nezávazná poptávka</p><h2>Poptat vlastní web.</h2><p class="lead">Stačí nám základní informace o vaší firmě. E-mailem vám pošleme konkrétní nabídku, kterou si v klidu projdete. Fotky, logo i doménu můžeme vyřešit později.</p></div>
     <div class="contact-layout"><form class="form" id="poptavka-form" method="post" action="/api/poptavka" enctype="multipart/form-data">
-      <fieldset><legend>1. Vaše firma</legend><div class="fields">
+      <div class="enquiry-start"><p><strong>Základní web za 2 000 Kč</strong><span>Doména .cz na první rok, hosting a spuštění v ceně.</span></p><span class="enquiry-free">Nezávazně</span></div><p class="form-required">Vyplňte šest základních údajů. Pole označená * jsou povinná.</p>
+      <fieldset><legend><span class="form-step" aria-hidden="true">1</span> Vaše firma</legend><div class="fields">
         <label class="field">Název firmy / jméno *<input name="company" required maxlength="160" autocomplete="organization"></label>
         <label class="field">IČO *<input name="ico" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="8 číslic"></label>
         <label class="field full">Obor podnikání *<input name="industry" required maxlength="160" placeholder="Např. truhlářství, kadeřnictví, účetnictví"></label>
         <label class="field full">Co děláte a jaké služby nabízíte? *<textarea name="services" required maxlength="4000" placeholder="Popište své podnikání a služby. Pokud chcete, přidejte ceny."></textarea><small>Stačí stručně, vlastními slovy.</small></label>
       </div></fieldset>
-      <fieldset><legend>2. Kontakt</legend><div class="fields">
+      <fieldset><legend><span class="form-step" aria-hidden="true">2</span> Kontakt pro zaslání nabídky</legend><div class="fields">
         <label class="field">Vaše jméno *<input name="contact" required maxlength="160" autocomplete="name"></label>
         <label class="field">E-mail *<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-        <label class="field">Telefon<input name="phone" type="tel" maxlength="60" autocomplete="tel"></label>
-        <label class="field">Adresa / oblast působnosti<input name="address" maxlength="300" autocomplete="street-address" placeholder="Město, okres nebo provozovna"></label>
       </div></fieldset>
-      <fieldset><legend>3. Co má web obsahovat?</legend><p class="fine">Vyberte, co budete potřebovat. Zbytek spolu můžeme doladit.</p><div class="options">
+      <div class="optional-heading"><h3>Máte už konkrétní představu?</h3><p>Vše níže je nepovinné. Podrobnosti můžete poslat i po obdržení nabídky.</p></div><details class="optional enquiry-optional"><summary><span>Obsah a funkce webu<small>Formulář, mapa, ceník, fotogalerie…</small></span></summary><p class="fine">Vyberte, co byste na webu chtěli. Rozsah potvrdíme v nabídce.</p><div class="options">
         <label class="check"><input type="checkbox" name="features" value="Kontaktní formulář">Kontaktní formulář</label>
         <label class="check"><input type="checkbox" name="features" value="Mapa">Mapa / provozovna</label>
         <label class="check"><input type="checkbox" name="features" value="Fotogalerie">Fotogalerie</label>
         <label class="check"><input type="checkbox" name="features" value="Ceník">Ceník</label>
         <label class="check"><input type="checkbox" name="features" value="Reference">Reference zákazníků</label>
         <label class="check"><input type="checkbox" name="features" value="Sociální sítě">Sociální sítě</label>
-      </div></fieldset>
-      <details class="optional"><summary>Volitelné podklady: doména, logo, fotografie a další detaily</summary><div class="fields">
+      </div></details>
+      <details class="optional enquiry-optional" id="enquiry-materials"><summary><span>Podklady a další informace<small>Doména, logo, fotografie, vzhled…</small></span></summary><div class="fields">
+        <label class="field">Váš telefon (pro SMS)<input name="phone" type="tel" maxlength="60" autocomplete="tel"><small>Nepovinné. Nabídku vždy posíláme e-mailem.</small></label>
+        <label class="field">Adresa / oblast působnosti<input name="address" maxlength="300" placeholder="Město, okres nebo provozovna"></label>
         <label class="field full">Více o vaší firmě (nepovinné)<textarea name="description" maxlength="3000" placeholder="Kde působíte, vaše zkušenosti a další zajímavosti."></textarea></label>
         <label class="field">Požadovaná nebo stávající doména<input name="domain" maxlength="250" placeholder="např. vasefirma.cz"></label>
         <label class="field">Představa o vzhledu / barvách<input name="style" maxlength="400" placeholder="např. světle zelená, jednoduchý vzhled"></label>
-        <label class="field full">Logo a fotografie<input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>Až 6 obrázků (JPG, PNG, WebP), dohromady do 6 MB. Větší podklady pošlete odkazem nebo až později.</small></label>
+        <div class="field full attachment-field"><label for="enquiry-photos">Logo a fotografie</label><input id="enquiry-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="attachment-hint attachment-status"><small id="attachment-hint">Nejvýše 6 obrázků (JPG, PNG, WebP), celkem do 6 MB. Větší podklady pošlete odkazem nebo později.</small><p id="attachment-status" class="attachment-status" role="status" aria-live="polite"></p><button id="clear-photos" class="clear-photos" type="button" hidden>Odebrat vybrané soubory</button></div>
         <label class="field full">Odkaz na podklady<input name="photoLink" type="url" maxlength="1000" placeholder="https://…"><small>Například sdílená složka s fotografiemi.</small></label>
         <label class="field full">Veřejné kontakty na web, otevírací doba<input name="websiteContact" maxlength="600" placeholder="Pokud se liší od údajů výše"></label>
         <label class="field full">Odkazy na sociální sítě<input name="socials" maxlength="1500"></label>
         <label class="field full">Reference zákazníků<textarea name="reviews" maxlength="3000" placeholder="Pouze skutečné reference, které smíte zveřejnit."></textarea></label>
         <label class="field full">Další přání<textarea name="notes" maxlength="3000"></textarea></label>
       </div></details>
-      <fieldset><legend>4. Volitelné služby</legend><div class="options">
+      <details class="optional enquiry-optional"><summary><span>Doplňkové služby<small>Firemní profily, katalogy a roční péče</small></span></summary><p class="fine">Výběr je nezávazný. Případnou cenu doplňků uvidíte v nabídce.</p><div class="options">
         <label class="check"><input type="checkbox" name="extras" value="Google firemní profil">Google firemní profil</label>
         <label class="check"><input type="checkbox" name="extras" value="Firmy.cz / Mapy.com">Firmy.cz / Mapy.com</label>
         <label class="check"><input type="checkbox" name="extras" value="Další firemní katalogy">Další katalogy</label>
         <div class="care-option"><label class="check"><input type="checkbox" name="extras" value="Roční péče o provoz za 499 Kč">Roční péče o provoz (499 Kč/rok)</label><details class="info"><summary aria-label="Co zahrnuje roční péče o provoz?">i</summary><p>První rok je .cz doména v ceně webu. Od druhého roku za vás za 499 Kč ročně zajistíme prodloužení běžné .cz domény a technický provoz webu. Služba je dobrovolná. Pokud ji nezvolíte, doménu si prodlužujete sami u registrátora. Úpravy obsahu a nové funkce se nacení samostatně.</p></details></div>
-      </div></fieldset>
+      </div></details>
       <div class="trap" aria-hidden="true"><label>Webová stránka<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="form-legal"><div class="business-confirm"><input id="business-confirm" name="business" type="checkbox" value="ano" required aria-describedby="business-terms"><div><label for="business-confirm">Poptávám jako podnikatel v rámci své podnikatelské činnosti. *</label> <span id="business-terms">Beru na vědomí, že případná smlouva se řídí <a href="/obchodni-podminky/" target="_blank" rel="noopener">obchodními podmínkami</a>.</span></div></div><p class="fine">Údaje zpracovává Tomáš Čaňa, IČO 14090759, za účelem vyřízení poptávky, přípravy nabídky a komunikace o zakázce. Poptávky bez zakázky uchováváme 1 rok. Při tvorbě můžeme využít dodané podklady v nástrojích AI. Podrobnosti o zpracování a předávání údajů najdete v <a href="/ochrana-osobnich-udaju/" target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>. Posílejte jen potřebné podklady, které smíte použít. Odesláním poptávky nevzniká povinnost platit.</p></div>
       <div id="challenge"></div>
-      <div class="actions"><button id="submit-request" class="button" type="submit">Připravit poptávku e-mailem</button><button type="button" class="button secondary" id="email-fallback" hidden>Použít e-mail</button></div>
-      <p id="form-status" role="status" aria-live="polite" class="form-status"></p>
-      <noscript><p>Pro vyplnění a odeslání použijte JavaScript nebo napište na <a href="mailto:info@tomys.cz">info@tomys.cz</a>.</p></noscript>
+      <p id="form-status" role="status" aria-live="polite" class="form-status">Připravujeme bezpečné odeslání formuláře…</p>
+      <div class="actions"><button id="submit-request" class="button" type="submit" disabled>Odeslat nezávaznou poptávku →</button><button type="button" class="button secondary" id="email-fallback" hidden>Připravit poptávku e-mailem</button></div><p class="submit-note">Odesláním nic neobjednáváte ani neplatíte.</p>
+      <noscript><p>Online formulář potřebuje JavaScript. Poptávku nám můžete poslat na <a href="mailto:info@tomys.cz">info@tomys.cz</a>.</p></noscript>
     </form><aside class="contact-help"><p class="eyebrow">Co bude následovat</p><h3>Od poptávky k hotovému webu.</h3><ol><li>Projdeme vaše zadání a pošleme konkrétní nabídku e-mailem.</li><li>Jakmile nabídku schválíte, vystavíme zálohovou fakturu na 1&nbsp;000 Kč.</li><li>Do 2 pracovních dnů od úhrady a dodání kompletních podkladů připravíme návrh.</li><li>Po schválení a doplacení zařídíme spuštění.</li></ol><p class="fine">Máte otázku? Napište na <a href="mailto:info@tomys.cz">info@tomys.cz</a>.<br>Pracovní doba individuálně, obvykle v pracovní dny 8–17 h.</p></aside></div>
   </div></section>
 </main>
