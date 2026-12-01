@@ -5,7 +5,7 @@
 - [x] .cz doména první rok a nasazení v ceně; jiná koncovka dohodou.
 - [x] První návrh do 2 pracovních dnů od přijetí zálohy a kompletních podkladů. Víkendy, svátky a čerpaná dovolená se nezapočítávají; výjimky uvést v obchodních podmínkách a předem sdělit v případě známé dovolené; její termíny jsou na https://tomys.cz/. Pracovní doba individuálně, obvykle 8–17 h; jedno kolo drobných připomínek.
 - [x] Hosting Cloudflare Pages, GitHub jako zdroj; doména na zákazníka.
-- [x] Obnova domény na zákazníkovi; volitelně 599 Kč ročně za úhradu a prodloužení běžné .cz domény od druhého roku a pomoc při závažném výpadku ve stávajícím řešení. Bez monitoringu, SLA a úprav; úpravy 1 000 Kč/h nebo dohodnutá cena.
+- [x] Obnova domény na zákazníkovi; volitelně 599 Kč ročně za úhradu a prodloužení běžné .cz domény od druhého roku a pomoc při závažném výpadku ve stávajícím řešení. Bez monitoringu, SLA a úprav; úpravy dle individuální cenové nabídky.
 - [x] Doplňky: roční péče 599 Kč/rok; firemní profily a katalogy, firemní e-mail na vlastní doméně, QR kód pro Google recenze, QR kód s odkazem na web (vše cena dohodou); návrh jednoduchého loga 400 Kč. Běžné prvky základního webu bez příplatku v dohodnutém rozsahu.
 
 - [x] Nezávazná poptávka → individuální nabídka e-mailem → výslovné potvrzení zákazníkem → zálohová faktura + odkaz na podrobné zadání → úhrada a kompletní podklady → tvorba. Nabídka obsahuje rozsah, celkovou cenu, zálohu, termín a případné doplňky. Fakturu vystavit až po potvrzení.
@@ -32,7 +32,7 @@
 - [x] Zpracováno všech 8 dodaných článků, faktické korektury, zdroje, vlastní titulní ilustrace, statická šablona blogu, SEO metadata, interní odkazy a automatizace vydávání. Termíny 3., 7., 10., 14., 17., 21., 28. a 30. 12. 2026 v 08:15 Europe/Prague. Koncepty v content/blog mimo public, uvolnění přes published.json, automatická sitemap. Dokumentace docs/blog-publishing.md.
 - [ ] Ověřit produkční přehled blogu, 404 nevydaných článků, mobilní zobrazení a stav GitHub Actions. Po prvním plánovaném vydání ověřit skutečné nasazení na Cloudflare, datum, obrázky, odkazy a sitemap; případně zopakovat deploy. Sledovat indexaci v GSC. Cenové modely konkurence nejsou garantované aktuální nabídky.
 - [ ] Na konci projektu nastavit MailerLite: oddělený dobrovolný souhlas, datum skutečného spuštění, e-mail po 6 měsících, poté vždy po 12 měsících od spuštění; snadné odhlášení. Ověřit plán a testovací kontakt, nezasílat poptávajícím bez souhlasu.
-- [x] Cenotvorba doplňků dohodnuta 1. 12. 2026: roční péče 599 Kč/rok od druhého roku, firemní profily a katalogy cena dohodou, pozdější změny 1 000 Kč/h nebo pevná cena. Doplněno: firemní e-mail a oba QR kódy cena dohodou, návrh jednoduchého loga 400 Kč. Facebook jako samostatná placená služba zatím neschválen.
+- [x] Cenotvorba doplňků dohodnuta 1. 12. 2026: roční péče 599 Kč/rok od druhého roku, firemní profily a katalogy cena dohodou, pozdější změny dle individuální nabídky. Doplněno: firemní e-mail a oba QR kódy cena dohodou, návrh jednoduchého loga 400 Kč. Facebook jako samostatná placená služba zatím neschválen.
 - [x] Rozdělení poptávky a podrobného zadání: první formulář jen kontakt, základ firmy, výběr prvků a volitelných doplňků; podklady na /podklady/ zasílané až po schválení nabídky s fakturou. Bez veřejné navigace, noindex, Turnstile, reference zakázky; odkaz není přístupovým zabezpečením, neobsahuje předvyplněné klientské údaje. Ověřit oba formuláře v produkci včetně správného rozlišení e-mailů.
 
 ## Poznámka
@@ -54,3 +54,6 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 
 - [x] Podrobné zadání: odkaz na CZ.NIC WHOIS, Úschovna.cz pro větší soubory, upřesnění sociálních sítí a sjednaných doplňků. Nové doplňky synchronizovány s ceníkem, poptávkou, OP a šablonou nabídky.
 - [ ] Ověřit sjednocenou sticky hlavičku na homepage, blogu, článcích, právních stránkách, podkladech a 404; samostatné ukázky mají vlastní navigaci.
+
+- [x] Odstraněna hodinová sazba z homepage a OP. Pozdější úpravy vlastních realizací po individuální nabídce a odsouhlasení e-mailem. ARES nepřidávat.
+- [ ] Ověřit nový průvodce podklady (6 kroků, podmíněná pole, souhrn, lokální koncept, náhledy příloh), cenový souhrn poptávky, Markdown přílohu a potvrzovací e-maily při reálném odeslání. Potvrzovací e-mail nezaručuje doručení nabídky; nezopakovat odeslání jen při selhání potvrzení.
