@@ -31,6 +31,16 @@ const photos = {
 };
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
+// Reuse the already installed, self-hosted variable font for the cleaning demo.
+for (const subset of ['latin', 'latin-ext']) {
+  try {
+    const font = await readFile('node_modules/@fontsource-variable/manrope/files/manrope-'+subset+'-wght-normal.woff2');
+    await writeFile(join(directory,'manrope-'+subset+'.woff2'),font);
+  } catch (error) {
+    console.warn('Manrope '+subset+': '+error.message);
+  }
+}
+
 const available = new Map();
 for (const [id, name] of Object.entries(photos)) {
   for (let attempt = 0; attempt < 2; attempt++) {
