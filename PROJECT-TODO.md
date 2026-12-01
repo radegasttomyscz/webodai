@@ -12,8 +12,10 @@
 
 ## Před spuštěním placeného provozu
 - [ ] Zvážit samostatné ověřené reference z dosavadních realizací po doložení podkladů a souhlasů; nezaměňovat za zakázky webodai.cz. Sekci o Tomášovi ponechat beze změny, bez přidávání fotografie (rozhodnutí 1. 12. 2026).
-- [x] Homepage: zachován design, původní H1 a sekce o autorovi; přidán proklik na ukázku hostince v hero, důvěryhodnostní argumenty, upraveny přínosy, rozšířeno FAQ, telefon u poptávky a tlačítko nahoru.
-- [ ] Vizuálně a funkčně ověřit nové změny homepage v produkčním nasazení na desktopu i mobilu.
+- [x] Homepage: zachován design, původní H1 a sekce o autorovi; přidán proklik na ukázku hostince v hero, důvěryhodnostní argumenty, upraveny přínosy, rozšířeno FAQ, tlačítko nahoru.
+- [x] Odstraněno veřejné telefonní číslo provozovatele z homepage včetně patičky a JSON-LD. Na homepage neuvádět telefon ani výzvu k volání; preferovat formulář a e-mail, SMS/WhatsApp pouze dle výslovného zadání. Pole pro nepovinný telefon zákazníka ve formuláři zatím ponecháno.
+- [x] Po screenshotu neostylovaného hero zjednodušen náhled na jediný obrázek, ztlumen odkaz na tomys.cz, upraven práh šipky a do buildu doplněny obsahově verzované CSS/JS soubory homepage.
+- [ ] Vizuálně a funkčně ověřit nové změny homepage v produkčním nasazení na desktopu i mobilu; následně doladit poptávkový formulář.
 - [ ] Po nasazení zkontrolovat nový Manrope, náhledy na desktopu i mobilu, kontrast, OG PNG a lokální WebP. Build při nedostupnosti Unsplash ponechá původní adresu fotografie; případný problém řešit uložením stálých kopií do repozitáře.
 - [x] Cloudflare Pages: repo main, npm run build, dist; DNS přes Cloudflare, webodai.cz a www, HTTPS a přesměrování www → bez www. Dne 1. 12. 2026 uživatel potvrdil funkčnost a vypnutí GitHub Pages; automatický legacy workflow změněn na ruční.
 - [ ] DNSSEC: aktivace zahájena 1. 12. 2026, naposledy Pending; ověřit zveřejnění DS a stav Active. Automatická správa .cz může trvat nejméně osm dní.
