@@ -395,3 +395,46 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 /* Keep the blog reachable from the homepage navigation on small screens. */
 @media(max-width:580px){header .navlinks>a[href="/blog/"]{display:inline-block;font-size:12px}header .navlinks{gap:9px}}
 @media(max-width:350px){header nav.wrap{padding-inline:12px}header .logo{font-size:23px}header .navlinks{gap:6px}header .navlinks .button{font-size:12px;padding-inline:8px}}
+
+/* Shorter enquiry form: the required core stays visible; optional detail is progressive. */
+#poptavka .form{padding:30px}
+#poptavka .enquiry-start{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 18px;background:#fff2e9;border:1px solid #f0dfd4;border-radius:8px;margin-bottom:16px}
+#poptavka .enquiry-start p{margin:0;min-width:0}
+#poptavka .enquiry-start strong,#poptavka .enquiry-start p span{display:block}
+#poptavka .enquiry-start strong{font-size:17px;line-height:1.35;letter-spacing:-.02em}
+#poptavka .enquiry-start p span{font-size:12px;color:#625b55;margin-top:3px}
+#poptavka .enquiry-free{font-size:11px;font-weight:750;color:#8e310d;padding-top:3px;white-space:nowrap}
+#poptavka .form-required{font-size:12px;color:var(--muted);margin:0 0 22px}
+#poptavka fieldset{margin-bottom:25px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+#poptavka legend{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:-.015em;margin-bottom:14px}
+#poptavka .form-step{display:inline-grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#f9e8dc;color:#a9350b;font-size:12px;font-weight:800}
+#poptavka .optional-heading{margin:4px 0 14px}
+#poptavka .optional-heading h3{margin:0 0 4px;font-size:17px;letter-spacing:-.015em}
+#poptavka .optional-heading p{margin:0;font-size:13px;color:var(--muted)}
+#poptavka .form .enquiry-optional{padding:0;margin:0 0 10px;background:#fff;border:1px solid #dedcda;border-radius:7px;min-width:0}
+#poptavka .enquiry-optional>summary{list-style:none;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;line-height:1.4;margin:0}
+#poptavka .enquiry-optional>summary::-webkit-details-marker{display:none}
+#poptavka .enquiry-optional>summary:after{content:"+";font-size:21px;font-weight:500;line-height:1;color:#a9350b;flex:none}
+#poptavka .enquiry-optional[open]>summary:after{content:"−"}
+#poptavka .enquiry-optional>summary small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:3px}
+#poptavka .enquiry-optional[open]>summary{border-bottom:1px solid var(--line);margin-bottom:14px}
+#poptavka .enquiry-optional>.fields,#poptavka .enquiry-optional>.options{padding:0 16px 16px}
+#poptavka .enquiry-optional>.fine{margin:0 16px 10px}
+#poptavka .enquiry-optional .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px}
+#poptavka .care-option{grid-column:1/-1}
+#poptavka .attachment-field input{max-width:100%;font-size:13px}
+#poptavka .attachment-status{margin:0;font-size:12px;font-weight:500;color:var(--muted)}
+#poptavka .attachment-status.error{color:#9e2929}
+#poptavka .attachment-status:empty{display:none}
+#poptavka .clear-photos{align-self:flex-start;border:0;background:none;color:#a9350b;padding:4px 0;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+#poptavka .clear-photos[hidden],#poptavka #submit-request[hidden]{display:none}
+#poptavka .form .form-legal{margin-top:25px}
+#poptavka .form .actions{margin:12px 0 5px}
+#poptavka .form .actions #submit-request{min-height:49px}
+#poptavka .form button:disabled{opacity:.6;cursor:not-allowed}
+#poptavka .form .form-status:not(:empty){padding:12px 14px;border:1px solid #e6e1dd;background:#f7f5f2;border-radius:6px;margin:12px 0}
+#poptavka .form .form-status.error{background:#fff3f1;border-color:#efcfca}
+#poptavka .form .form-status.ok{background:#edf5ed;border-color:#d4e4d4}
+#poptavka .submit-note{margin:6px 0 0;color:var(--muted);font-size:12px}
+#poptavka .field input:focus-visible,#poptavka .field textarea:focus-visible,#poptavka summary:focus-visible,#poptavka .form button:focus-visible{outline:2px solid #a9350b;outline-offset:3px}
+@media(max-width:580px){#poptavka .form{padding:19px 15px}#poptavka .enquiry-start{padding:13px;gap:7px}#poptavka .enquiry-start strong{font-size:15px}#poptavka .enquiry-start p span{font-size:11px}#poptavka .enquiry-free{font-size:10px}#poptavka .enquiry-optional .options{grid-template-columns:1fr}#poptavka .enquiry-optional>summary{padding:13px}#poptavka .enquiry-optional>.fields,#poptavka .enquiry-optional>.options{padding-inline:13px}#poptavka .field input:not([type=checkbox]),#poptavka .field textarea{font-size:16px}#poptavka legend{font-size:16px}#poptavka .form .actions .button{width:100%}}
