@@ -1,0 +1,15 @@
+// Read-only production smoke tests. No POST requests, no emails, no customer data.
+import assert from 'node:assert/strict';
+const origin='https://webodai.cz';
+async function get(path,options={}){return fetch(path.startsWith('http')?path:origin+path,{signal:AbortSignal.timeout(20000),cache:'no-store',...options})}
+const tests=[];
+async function test(name,fn){try{await fn();tests.push({name,ok:true});console.log('PASS',name)}catch(e){tests.push({name,ok:false});console.error('FAIL',name,e.message)}}
+await test('Homepage HTTP 200, canonical, H1, secure headers',async()=>{const r=await get('/');assert.equal(r.status,200);assert.equal(r.headers.get('x-content-type-options'),'nosniff');const h=await r.text();assert.ok(h.includes('href="https://webodai.cz/"'));assert.equal((h.match(/<h1(?:\s|>)/gi)||[]).length,1);assert.ok(h.includes('id="site-header"'));assert.ok(h.includes('href="/favicon.png"'));});
+await test('WWW redirects to apex, preserves query and path',async()=>{const r=await get('https://www.webodai.cz/podklady/?audit=1',{redirect:'manual'});assert.equal(r.status,301);assert.equal(new URL(r.headers.get('location'),'https://www.webodai.cz').href,origin+'/podklady/?audit=1')});
+await test('Pages.dev redirects to canonical',async()=>{const r=await get('https://webodai.pages.dev/',{redirect:'manual'});assert.equal(r.status,301);assert.equal(new URL(r.headers.get('location'),'https://webodai.pages.dev').href,origin+'/')});
+await test('Real 404',async()=>{const r=await get('/launch-check-not-existing-6fd8d7/');assert.equal(r.status,404);assert.ok((await r.text()).includes('Tuto stránku jsme nenašli'))});
+await test('API GET ready; no secret values',async()=>{const r=await get('/api/poptavka');assert.equal(r.status,200);const j=await r.json();assert.equal(j.ready,true);assert.ok(j.siteKey);assert.deepEqual(Object.keys(j).sort(),['ready','siteKey']);assert.ok(r.headers.get('cache-control')?.includes('no-store'))});
+await test('Brief noindex',async()=>{const r=await get('/podklady/');assert.equal(r.status,200);assert.ok((await r.text()).includes('noindex,follow'));assert.ok(r.headers.get('x-robots-tag')?.includes('noindex'))});
+await test('Legal pages, sitemap and robots',async()=>{for(const path of ['/obchodni-podminky/','/ochrana-osobnich-udaju/']){const r=await get(path);assert.equal(r.status,200);assert.ok((await r.text()).includes('href="'+origin+path+'"'))};const s=await get('/sitemap.xml');assert.equal(s.status,200);const xml=await s.text();assert.ok(xml.includes('<loc>'+origin+'/</loc>'));assert.ok(!/\/podklady\/|\/ukazky\//.test(xml));const r=await get('/robots.txt');assert.equal(r.status,200);assert.ok((await r.text()).includes('Sitemap: '+origin+'/sitemap.xml'))});
+await test('Favicon and OG image',async()=>{for(const path of ['/favicon.png','/media/social-preview.png']){const r=await get(path);assert.equal(r.status,200);assert.ok(r.headers.get('content-type')?.includes('image/png'))}});
+console.log(tests.filter(x=>x.ok).length+'/'+tests.length+' passed');if(tests.some(x=>!x.ok))process.exitCode=1;
