@@ -21,13 +21,18 @@
 - [ ] Dokončit a právně zkontrolovat pracovní návrh v docs/pravni-podklady.md, poté publikovat obchodní podmínky, zásady ochrany osobních údajů a odkazy v patičce. Doplnit a právně zkontrolovat obchodní podmínky (včetně způsobu potvrzení nabídky a vzniku objednávky) a informace o zpracování osobních údajů, zodpovědnost za obnovu domény, termíny, připomínky, zrušení, ceny a vlastnictví.
 - [ ] Ověřit stránku na reálných mobilech/tabletech, odeslání poptávky, DNS a HTTPS.
 - [ ] Přidat ukázky skutečných realizací pouze se souhlasem; nepublikovat smyšlené reference.
-- [ ] Google Search Console: ověřit doménu, odeslat sitemap, kontrolovat indexaci a Core Web Vitals. Analyzovat klíčová slova, připravit titulky, články a interní prolinkování.
+- [x] Google Search Console: doména ověřena, živý test 1. 12. 2026 potvrzuje dostupnost a indexovatelnost homepage.
+- [ ] Google Search Console: ověřit stav odeslané sitemap, indexaci a Core Web Vitals; po dokončení obsahu požádat o indexaci. Analyzovat klíčová slova, připravit titulky, články a interní prolinkování.
 - [ ] Přidat 8 dodaných DOCX článků: AI tvorba webu, cena, výhody/nevýhody, AI vs. vývojář, levný web pro živnostníka, web bez programování, podklady pro firemní web, doména a hosting. Po publikaci blog indexovat a přidat do sitemap.
 - [ ] Na konci projektu nastavit MailerLite: oddělený dobrovolný souhlas, datum skutečného spuštění, e-mail po 6 měsících, poté vždy po 12 měsících od spuštění; snadné odhlášení. Ověřit plán a testovací kontakt, nezasílat poptávajícím bez souhlasu.
 - [ ] Doplnit ceny doplňkových služeb na konci projektu.
 
 ## Poznámka
-Původní React generátor zůstává archivně ve src, veřejná stránka je statické HTML přes Vite. Při nedostupnosti Pages Function je možné otevřít předvyplněný e-mail v klientovi; není to automatické doručení. Po dokončení přechodu odstranit starý nepoužívaný AI endpoint a ověřit, že žádný klíč není veřejný.
+- [x] Produkční webodai.pages.dev přesměrován přes Bulk Redirects na webodai.cz; uživatel potvrdil funkčnost i cest.
+- [x] Starý AI Worker webodaii není v seznamu aplikací Cloudflare podle screenshotu 1. 12. 2026.
+- [ ] Zneplatnit původní Anthropic API klíč, pokud byl vyhrazen pouze generátoru; ověřit staré GitHub secrets a nepřítomnost veřejných klíčů.
+- [ ] Ověřit produkční HTTP 404 a funkčnost API po nasazení public/404.html a public/_routes.json.
+Původní React generátor zůstává archivně ve src, veřejná stránka je statické HTML přes Vite. Při nedostupnosti Pages Function je možné otevřít předvyplněný e-mail v klientovi; není to automatické doručení. Starý React kód ponechat archivně mimo produkční vstup; ověřit, že žádný klíč není veřejný.
 
 ## Kontrola všech ukázkových a klientských webů
 - [x] Vytvořeno šest ukázek a zařazeny do hlavního portfolia: zednictví, masáže, hospoda, úklidové služby, zahradnictví, psí salon. Autodetailing ponechán jako doplňková ukázka mimo hlavní portfolio.
