@@ -461,3 +461,52 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #cena .extra-price-row b{font-size:13px;color:var(--accent);white-space:nowrap}
 #poptavka .field small a{color:#a9350b;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:580px){#cena .extra-price-row{gap:8px}#cena .extra-price-row b{font-size:12px}}
+
+/* Form wizard and enquiry estimate. */
+#poptavka .enquiry-total{background:#fff1e7;border:1px solid #eddbce;border-radius:8px;padding:20px;margin:12px 0 22px}
+#poptavka .enquiry-total .eyebrow{margin-bottom:5px}
+#poptavka .estimate-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#poptavka .estimate-line strong{font-size:clamp(28px,4vw,36px);line-height:1.2;letter-spacing:-.04em;color:#a9350b}
+#poptavka .estimate-line span,#poptavka .enquiry-total p{font-size:13px;margin:7px 0;color:var(--muted)}
+#poptavka .enquiry-total .fine{margin-bottom:0}
+#poptavka .wizard-progress{margin-bottom:20px}
+#poptavka .wizard-progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;margin-bottom:8px}
+#poptavka .wizard-progress-head span{color:var(--muted);text-align:right}
+#poptavka .wizard-progress progress{width:100%;height:8px;display:block;border:0;border-radius:20px;overflow:hidden;background:#ece7e2;accent-color:var(--accent)}
+#poptavka .wizard-progress progress::-webkit-progress-bar{background:#ece7e2}
+#poptavka .wizard-progress progress::-webkit-progress-value{background:var(--accent);border-radius:20px}
+#poptavka .wizard-progress progress::-moz-progress-bar{background:var(--accent);border-radius:20px}
+#poptavka .wizard-progress .fine{margin:8px 0 0}
+#poptavka .draft-tools{padding:12px 14px;border:1px solid var(--line);border-radius:7px;margin-bottom:23px;background:#faf9f7}
+#poptavka .draft-tools .fine{margin:0 0 8px}
+#poptavka .draft-tools #draft-status{margin:8px 0 0}
+#poptavka .draft-tools #draft-status:empty{display:none}
+#poptavka .draft-actions{display:flex;gap:9px 16px;flex-wrap:wrap}
+#poptavka .draft-actions button,#poptavka .copy-public-email,#poptavka .review-heading button,#poptavka .photo-preview button{border:0;background:none;color:#a9350b;font:inherit;font-weight:650;font-size:12px;text-decoration:underline;text-underline-offset:2px;padding:5px 0;cursor:pointer}
+#poptavka .wizard-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0}
+#poptavka .wizard-nav #wizard-next{margin-left:auto}
+#poptavka .brief-page .form,#poptavka.brief-page .form{scroll-margin-top:15px}
+#poptavka.brief-page .form-required{margin-bottom:22px}
+#poptavka.brief-page fieldset{margin-bottom:0;border-bottom:0;padding-bottom:0}
+#poptavka .conditional-fields{padding:16px;margin:12px 0 16px;background:#f8f6f3;border:1px solid #e6e1dc;border-radius:7px;display:grid;gap:12px;min-width:0}
+#poptavka .conditional-fields h3{margin:0;font-size:16px;letter-spacing:-.02em}
+#poptavka .conditional-fields .copy-public-email{justify-self:start}
+#poptavka .conditional-fields small{font-size:12px;color:var(--muted)}
+#poptavka .photo-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#poptavka .photo-previews:empty{display:none}
+#poptavka .photo-preview{border:1px solid var(--line);border-radius:6px;min-width:0;padding:7px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#poptavka .photo-preview img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f3f0ed;border-radius:3px}
+#poptavka .photo-preview span{font-size:11px;overflow-wrap:anywhere;line-height:1.35}
+#poptavka .brief-review>p{font-size:13px;color:var(--muted)}
+#poptavka .review-section{padding:13px 0;border-bottom:1px solid var(--line)}
+#poptavka .review-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#poptavka .review-heading h3{font-size:16px;letter-spacing:-.02em;margin:0}
+#poptavka .review-section dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:7px 15px;margin:0;font-size:13px}
+#poptavka .review-section dt{color:var(--muted);font-weight:550;min-width:0;overflow-wrap:anywhere}
+#poptavka .review-section dd{margin:0;white-space:pre-wrap;min-width:0;overflow-wrap:anywhere}
+#poptavka .form-success{min-width:0;background:#fff;border:1px solid #e4e6e8;border-radius:10px;padding:40px 30px;align-self:start;scroll-margin-top:15px}
+#poptavka .success-mark{display:grid;place-items:center;width:52px;height:52px;font-weight:800;font-size:28px;color:#326344;background:#edf5ed;border-radius:50%;margin-bottom:20px}
+#poptavka .form-success h2{font-size:clamp(25px,3vw,34px);line-height:1.2;margin-bottom:15px}
+#poptavka .form-success p{color:var(--muted)}
+#poptavka .form-success .button{margin-top:10px}
+@media(max-width:580px){#poptavka .wizard-nav .button{min-height:44px;font-size:13px;padding:10px 12px}#poptavka .photo-previews{grid-template-columns:repeat(2,minmax(0,1fr))}#poptavka .review-section dl{grid-template-columns:1fr;gap:3px}#poptavka .review-section dd{margin-bottom:7px}#poptavka .form-success{padding:25px 19px}#poptavka .conditional-fields{padding:12px}}
