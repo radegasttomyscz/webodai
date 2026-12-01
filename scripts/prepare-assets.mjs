@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 
 // Self-host optimized copies of the existing illustrative photos in the deployed output.
@@ -97,3 +98,17 @@ const card=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" hei
 <rect x="915" y="155" width="248" height="288" rx="14" fill="#fff"/><path d="M915 193h248" stroke="#dedbd7"/><g fill="#c9c4bf"><circle cx="934" cy="174" r="4"/><circle cx="947" cy="174" r="4"/><circle cx="960" cy="174" r="4"/></g>
 <rect x="934" y="212" width="210" height="103" rx="4" fill="#f3d9c8"/><rect x="945" y="230" width="104" height="13" rx="3" fill="#292522"/><rect x="945" y="253" width="77" height="8" rx="3" fill="#74665c"/><rect x="945" y="279" width="66" height="19" rx="4" fill="#c43a0d"/><rect x="1060" y="224" width="72" height="80" rx="4" fill="#bba08a"/><rect x="934" y="332" width="61" height="78" rx="4" fill="#eeeae5"/><rect x="1008" y="332" width="61" height="78" rx="4" fill="#eeeae5"/><rect x="1082" y="332" width="61" height="78" rx="4" fill="#eeeae5"/></svg>`);
 await sharp(card).png().toFile(join(directory,'social-preview.png'));
+
+// Publish homepage assets under content-addressed paths so browsers/CDN cannot
+// pair a new HTML page with cached CSS/JS from an older deployment.
+// Keep original public paths available for other pages.
+let home = await readFile('dist/index.html', 'utf8');
+for (const name of ['site.css', 'landing-refresh.css', 'site.js']) {
+  const bytes = await readFile(join('dist', name));
+  const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+  const dot = name.lastIndexOf('.');
+  const versioned = name.slice(0, dot) + '-' + hash + name.slice(dot);
+  await writeFile(join('dist', versioned), bytes);
+  home = home.replaceAll('="/' + name + '"', '="/' + versioned + '"');
+}
+await writeFile('dist/index.html', home);
