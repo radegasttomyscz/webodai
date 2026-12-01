@@ -27,7 +27,13 @@ const photos = {
   'pexels-5591900': 'uklid-domacnosti',
   'pexels-10567271': 'uklid-kancelare',
   'pexels-9462313': 'uklid-generalni',
-  'pexels-9462734': 'uklid-okna'
+  'pexels-9462734': 'uklid-okna',
+  'pexels-7174109': 'zahrada-hero',
+  'pexels-7174106': 'zahrada-kvetiny',
+  'pexels-27176758': 'zahrada-vysadba',
+  'pexels-38936348': 'zahrada-udrzba',
+  'pexels-36684713': 'zahrada-cesta',
+  'pexels-6231854': 'zahrada-detail'
 };
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
