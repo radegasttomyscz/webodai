@@ -13,6 +13,6 @@ html{scroll-padding-top:98px}
 #site-header .shared-links .shared-cta:hover{background:#ffab87;color:#24160e;border-color:#ffab87}
 #site-header a:focus-visible{outline:2px solid #ffab87;outline-offset:4px}
 @media(max-width:1000px){#site-header .shared-nav{padding-inline:24px;gap:15px}#site-header .shared-links{gap:16px}#site-header .shared-links a{font-size:13px}}
-@media(max-width:760px){#site-header .shared-secondary{display:none}#site-header .shared-nav{min-height:66px;padding-inline:18px;gap:10px}#site-header .shared-brand{font-size:27px}#site-header .shared-links{gap:12px}#site-header .shared-links a{font-size:12px}#site-header .shared-links .shared-cta{min-height:40px;padding:9px 13px}html{scroll-padding-top:82px}}
+@media(max-width:850px){#site-header .shared-secondary{display:none}#site-header .shared-nav{min-height:66px;padding-inline:18px;gap:10px}#site-header .shared-brand{font-size:27px}#site-header .shared-links{gap:12px}#site-header .shared-links a{font-size:12px}#site-header .shared-links .shared-cta{min-height:40px;padding:9px 13px}html{scroll-padding-top:82px}}
 @media(max-width:380px){#site-header .shared-nav{padding-inline:12px;gap:7px}#site-header .shared-brand{font-size:23px}#site-header .shared-links{gap:8px}#site-header .shared-links .shared-cta{padding-inline:8px;font-size:12px}}
 @media print{#site-header{display:none}}
