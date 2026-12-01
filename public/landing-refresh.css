@@ -368,3 +368,18 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 @media(max-width:850px){.hero .hero-hostinec figure{padding:70px 24px 20px}}
 @media(max-width:580px){.hero .hero-hostinec figure{padding:48px 12px 12px}.hero .hero-hostinec .visual-label{max-width:calc(100% - 28px)}.hostinec-preview-hero{min-height:170px;padding:16px 8px}.hostinec-preview-copy strong{font-size:clamp(22px,6.8vw,31px)}.hostinec-preview-copy p{font-size:9px}.hostinec-preview-copy>span:first-child{font-size:7px}.hostinec-preview-nav{font-size:8px}.hostinec-preview-nav strong{font-size:19px}.hostinec-preview-nav>span:last-child{padding:4px;font-size:7px}.hero .hero-hostinec figcaption{font-size:10px}.trust-strip{grid-template-columns:1fr;gap:13px;margin-top:24px;padding-top:16px}.back-to-top{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.back-to-top,.hero .hero-hostinec .browser{transition:none}.back-to-top:hover{transform:none}}
+
+/* Compact single-photo hero preview; subdued secondary link. */
+.hero .hero-hostinec{background:#f2efeb;min-height:0;padding:24px;border:1px solid #e8e3dd}
+.hero .hero-hostinec:after{display:none}
+.hero .hero-hostinec .visual-label{position:static;max-width:none;display:block;padding:0;background:none;color:#655b51;text-shadow:none;margin:0 0 14px;letter-spacing:.045em;font-size:12px}
+.hero .hero-hostinec figure{padding:0}
+.hero .hero-hostinec .browser{border:1px solid #d6cec4;box-shadow:0 8px 26px #37281c18}
+.hero .hero-hostinec .hero-preview-link:hover .browser{box-shadow:0 11px 30px #37281c30}
+.hero .hero-hostinec .hero-preview-link:focus-visible,.hero .hero-hostinec figcaption a:focus-visible{outline:3px solid #b83b0a;outline-offset:3px}
+.hero .hero-hostinec figcaption{color:#625950;background:none;padding:0;margin:15px 0 0;gap:8px;font-size:11px}
+.hero .hero-hostinec figcaption a{color:#493027;font-weight:650}
+#vyhody .small-cta{border:0;margin:15px 0 0;padding:0;font-size:12px;line-height:1.55;color:#6b625b}
+#vyhody .small-cta a{color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+#vyhody .small-cta a:hover{color:var(--accent)}
+@media(max-width:580px){.hero .hero-hostinec{padding:13px}.hero .hero-hostinec .visual-label{font-size:10px;margin-bottom:10px}.hero .hero-hostinec figcaption{font-size:10px;margin-top:12px}}
