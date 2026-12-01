@@ -16,3 +16,6 @@ html{scroll-padding-top:98px}
 @media(max-width:850px){#site-header .shared-secondary{display:none}#site-header .shared-nav{min-height:66px;padding-inline:18px;gap:10px}#site-header .shared-brand{font-size:27px}#site-header .shared-links{gap:12px}#site-header .shared-links a{font-size:12px}#site-header .shared-links .shared-cta{min-height:40px;padding:9px 13px}html{scroll-padding-top:82px}}
 @media(max-width:380px){#site-header .shared-nav{padding-inline:12px;gap:7px}#site-header .shared-brand{font-size:23px}#site-header .shared-links{gap:8px}#site-header .shared-links .shared-cta{padding-inline:8px;font-size:12px}}
 @media print{#site-header{display:none}}
+
+/* Shared keyboard skip link also covers the standalone brief and 404. */
+body>.skip{position:absolute;top:-150px;left:8px;z-index:60;padding:12px;background:#fff;color:#242224}body>.skip:focus{top:8px;outline:3px solid #b83b0a;outline-offset:3px}
