@@ -391,3 +391,7 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 .business-confirm label{font-weight:650;cursor:pointer}
 .form-legal a{text-decoration:underline;text-underline-offset:2px;color:#a9350b}
 .form-legal .fine{font-size:12px;margin:0 0 14px;line-height:1.65}
+
+/* Keep the blog reachable from the homepage navigation on small screens. */
+@media(max-width:580px){header .navlinks>a[href="/blog/"]{display:inline-block;font-size:12px}header .navlinks{gap:9px}}
+@media(max-width:350px){header nav.wrap{padding-inline:12px}header .logo{font-size:23px}header .navlinks{gap:6px}header .navlinks .button{font-size:12px;padding-inline:8px}}
