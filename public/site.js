@@ -26,7 +26,8 @@ clearPhotos.addEventListener("click",()=>{files.value="";validatePhotos();files.
 form.addEventListener("invalid",event=>{let parent=event.target.parentElement;while(parent&&parent!==form){if(parent.tagName==="DETAILS")parent.open=true;parent=parent.parentElement;}},true);
 form.addEventListener("input",()=>{if(!sending&&status.classList.contains("ok"))message("")});
 function emailFallback(){
- if(sending||!validatePhotos()||!form.reportValidity())return;
+ if(sending)return;
+ validatePhotos();if(!form.reportValidity())return;
  const fd=new FormData(form),lines=["Dobrý den, mám zájem o web od AI za 2 000 Kč.",""];
  Object.entries(labels).forEach(([key,label])=>{const values=fd.getAll(key).map(v=>String(v).trim()).filter(Boolean);if(values.length)lines.push(label+": "+values.join(", "))});
  if(files.files.length)lines.push("Fotografie/logo: přiložím k tomuto e-mailu ručně.");
@@ -55,7 +56,8 @@ async function init(){
 }
 form.addEventListener("submit",async e=>{
  e.preventDefault();
- if(sending||mode!=="online"||!validatePhotos()||!form.reportValidity())return;
+ if(sending||mode!=="online")return;
+ validatePhotos();if(!form.reportValidity())return;
  const token=window.turnstile?.getResponse(widgetId);
  if(!token){message("Dokončete prosím kontrolu proti spamu.","error");return}
  const fd=new FormData(form);fd.set("cf-turnstile-response",token);
