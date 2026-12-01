@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prepare-assets.mjs && node scripts/build-blog.mjs",
+    "build": "vite build && node scripts/prepare-assets.mjs && node scripts/build-blog.mjs && node scripts/apply-site-header.mjs",
     "preview": "vite preview",
     "test:blog": "node --test scripts/test-blog.mjs"
   },
