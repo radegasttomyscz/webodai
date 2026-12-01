@@ -7,6 +7,7 @@ Dobrý den,
 děkuji za nezávaznou poptávku. Pro [název firmy] připravím jednoduchý firemní web, který bude obsahovat [stručný rozsah podle zadání].
 
 **Cena celkem:** 2 000 Kč [upravit podle sjednaných doplňků a uvést konečnou cenu]
+**Jednorázové doplňky:** [firemní profily / firemní e-mail / QR pro recenze / QR na web – individuálně nacenit; jednoduché logo 400 Kč; uvést pouze sjednané položky a případné opakované poplatky externích e-mailových služeb]
 **Záloha:** 1 000 Kč (pevná záloha)
 **Volitelná roční péče od druhého roku:** [nesjednána / 599 Kč ročně; nepočítá se do jednorázové ceny webu; úhrada a prodloužení běžné .cz domény, pomoc při závažném technickém výpadku; úpravy webu zvlášť]
 **Doplatek:** [celková schválená cena minus 1 000 Kč] před spuštěním
