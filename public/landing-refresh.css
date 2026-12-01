@@ -383,3 +383,11 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #vyhody .small-cta a{color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:2px}
 #vyhody .small-cta a:hover{color:var(--accent)}
 @media(max-width:580px){.hero .hero-hostinec{padding:13px}.hero .hero-hostinec .visual-label{font-size:10px;margin-bottom:10px}.hero .hero-hostinec figcaption{font-size:10px;margin-top:12px}}
+
+/* Legal information remains visible and separate from any marketing consent. */
+.form-legal{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.business-confirm{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px;font-size:14px;line-height:1.55;margin-bottom:12px}
+.business-confirm input{accent-color:var(--accent);width:18px;height:18px;margin:3px 0 0}
+.business-confirm label{font-weight:650;cursor:pointer}
+.form-legal a{text-decoration:underline;text-underline-offset:2px;color:#a9350b}
+.form-legal .fine{font-size:12px;margin:0 0 14px;line-height:1.65}
