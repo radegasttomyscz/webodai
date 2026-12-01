@@ -8,7 +8,7 @@ export function applyHeader(html,style){
  const matches=html.match(/<header(?:\s[^>]*)?>[\s\S]*?<\/header>/g)||[];
  if(matches.length!==1)throw Error('Expected exactly one page header, got '+matches.length);
  if(!html.includes('</head>'))throw Error('Missing head');
- return html.replace(matches[0],header).replace('</head>','<link rel="stylesheet" href="/'+style+'"></head>');
+ return html.replace(matches[0],header).replace(/<link\b[^>]*\brel=["'](?:shortcut )?icon["'][^>]*>/gi,'').replace('</head>','<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/'+style+'"></head>');
 }
 const bytes=await readFile('dist/site-header.css');
 const style='site-header-'+createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.css';
