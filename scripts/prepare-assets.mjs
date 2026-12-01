@@ -33,7 +33,12 @@ const photos = {
   'pexels-27176758': 'zahrada-vysadba',
   'pexels-38936348': 'zahrada-udrzba',
   'pexels-36684713': 'zahrada-cesta',
-  'pexels-6231854': 'zahrada-detail'
+  'pexels-6231854': 'zahrada-detail',
+  'pexels-18063895': 'psi-salon-hero',
+  'pexels-6816870': 'psi-salon-strih',
+  'pexels-19145881': 'psi-salon-koupani',
+  'pexels-8498534': 'psi-salon-srst',
+  'pexels-6131568': 'psi-salon-pece'
 };
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
