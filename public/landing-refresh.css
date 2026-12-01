@@ -438,3 +438,17 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #poptavka .submit-note{margin:6px 0 0;color:var(--muted);font-size:12px}
 #poptavka .field input:focus-visible,#poptavka .field textarea:focus-visible,#poptavka summary:focus-visible,#poptavka .form button:focus-visible{outline:2px solid #a9350b;outline-offset:3px}
 @media(max-width:580px){#poptavka .form{padding:19px 15px}#poptavka .enquiry-start{padding:13px;gap:7px}#poptavka .enquiry-start strong{font-size:15px}#poptavka .enquiry-start p span{font-size:11px}#poptavka .enquiry-free{font-size:10px}#poptavka .enquiry-optional .options{grid-template-columns:1fr}#poptavka .enquiry-optional>summary{padding:13px}#poptavka .enquiry-optional>.fields,#poptavka .enquiry-optional>.options{padding-inline:13px}#poptavka .field input:not([type=checkbox]),#poptavka .field textarea{font-size:16px}#poptavka legend{font-size:16px}#poptavka .form .actions .button{width:100%}}
+
+#poptavka .extra-choices{display:grid;gap:10px;margin-bottom:12px}
+#poptavka .extra-choice{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:start;padding:13px;border:1px solid #dedcda;border-radius:7px;cursor:pointer}
+#poptavka .extra-choice input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
+#poptavka .extra-choice strong,#poptavka .extra-choice small{display:block}
+#poptavka .extra-choice strong{font-size:14px}
+#poptavka .extra-choice small{color:var(--muted);font-size:12px;line-height:1.55;margin-top:3px}
+#poptavka .extra-choice b{font-size:13px;color:var(--accent);white-space:nowrap}
+#poptavka .extra-choice:has(input:checked){border-color:#b83b0a;background:#fff7f2}
+#poptavka [hidden]{display:none!important}
+#poptavka.brief-page h1{font-size:clamp(34px,5vw,56px);line-height:1.1;letter-spacing:-.05em;margin:0 0 14px}
+#poptavka.brief-page .options{margin:12px 0}
+#poptavka.brief-page fieldset>.fine{margin-top:14px}
+@media(max-width:580px){#poptavka .extra-choice{grid-template-columns:20px minmax(0,1fr);gap:7px 10px}#poptavka .extra-choice b{grid-column:2}}
