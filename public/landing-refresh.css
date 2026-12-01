@@ -452,3 +452,12 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #poptavka.brief-page .options{margin:12px 0}
 #poptavka.brief-page fieldset>.fine{margin-top:14px}
 @media(max-width:580px){#poptavka .extra-choice{grid-template-columns:20px minmax(0,1fr);gap:7px 10px}#poptavka .extra-choice b{grid-column:2}}
+
+#cena .extra-price-list{display:grid;gap:0}
+#cena .extra-price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:start;padding:13px 0;border-bottom:1px solid #dfdedb}
+#cena .extra-price-row:first-child{padding-top:0}
+#cena .extra-price-row strong{font-size:14px;line-height:1.4;display:block;margin-bottom:4px}
+#cena .extra-price-row p{font-size:13px;line-height:1.55}
+#cena .extra-price-row b{font-size:13px;color:var(--accent);white-space:nowrap}
+#poptavka .field small a{color:#a9350b;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:580px){#cena .extra-price-row{gap:8px}#cena .extra-price-row b{font-size:12px}}
