@@ -273,66 +273,22 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .detailing .demo-services{background:#22262a;color:#f7f8f6}
 #ukazky .detailing .demo-services small{color:#b6bcc0}
 
-/* Clean day editorial preview. */
-#ukazky .cleaning .preview-link{background:#e5e3d8}
-#ukazky .cleaning .demo-page{background:#f6f3eb;color:#28362f}
-#ukazky .cleaning .demo-nav{background:#fffdf8;color:#28362f}
-#ukazky .cleaning .demo-nav .clean-wordmark{font:400 20px/1 Georgia,serif;letter-spacing:-.07em}
-#ukazky .cleaning .demo-top{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch;padding:0}
-#ukazky .cleaning .demo-copy{min-height:180px;padding:15px;justify-content:center}
-#ukazky .cleaning .demo-title{font:400 clamp(22px,2.7vw,32px)/1.02 Georgia,serif;letter-spacing:-.05em}
-#ukazky .cleaning .demo-kicker{color:#5e6259}
-#ukazky .cleaning .clean-photo{min-width:0}
-#ukazky .cleaning .clean-photo img{width:100%;height:100%;min-height:180px;border-radius:0;object-fit:cover}
-#ukazky .cleaning .demo-button{background:#25453a;color:#fff;border-radius:0}
-#ukazky .cleaning .demo-services{background:#25453a;color:#fff}
-#ukazky .cleaning .demo-services small{color:#e2e8de}
 
-/* Clean day image-led redesign. */
-#ukazky .cleaning .preview-link{background:#e8e9df}
-#ukazky .cleaning .demo-page{background:#fbfaf5;color:#202f28}
-#ukazky .cleaning .demo-nav .clean-wordmark{font:900 15px/1 system-ui,sans-serif;letter-spacing:-.08em}
-#ukazky .cleaning .clean-wordmark span{font-size:inherit;font-weight:500;margin-left:.1em;color:inherit}
-#ukazky .cleaning .demo-top{display:grid;grid-template-columns:1fr;padding:0 12px 10px;gap:0}
-#ukazky .cleaning .demo-copy{padding:10px 0;min-height:0}
-#ukazky .cleaning .demo-title{font:720 clamp(19px,2.1vw,27px)/1.02 system-ui,sans-serif;letter-spacing:-.06em;max-width:290px}
-#ukazky .cleaning .demo-title em{color:inherit;font-weight:430;font-style:normal}
-#ukazky .cleaning .demo-button{background:#25372e;color:#fff}
-#ukazky .cleaning .clean-photo{position:relative}
-#ukazky .cleaning .clean-photo img{width:100%;height:100px;min-height:100px;object-fit:cover}
-#ukazky .cleaning .clean-caption{position:absolute;left:0;bottom:0;padding:7px 9px;background:#f2d760;color:#202f28;font-size:10px;font-weight:700;line-height:1.15}
-#ukazky .cleaning .demo-services{background:#fbfaf5;color:#202f28;border-top:1px solid #d5d8ca}
-#ukazky .cleaning .demo-services small{color:#545b54}
-
-/* Framed graphic cleaning preview */
-#ukazky .cleaning .preview-link{background:#e8e4d8}
-#ukazky .cleaning .demo-page{background:#f8f5ee;color:#24252c;padding-bottom:9px}
-#ukazky .cleaning .demo-nav{background:#f8f5ee;color:#24252c}
-#ukazky .cleaning .demo-nav .clean-wordmark{font:850 16px/1 system-ui,sans-serif;letter-spacing:-.08em}
-#ukazky .cleaning .clean-wordmark span{font-weight:450}
-#ukazky .cleaning .clean-wordmark b{color:#2d43cf}
-#ukazky .cleaning .demo-top{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin:0 10px;padding:0;border:1.5px solid #24252c;box-shadow:3px 3px 0 #24252c;min-height:180px}
-#ukazky .cleaning .demo-copy{background:#f9dd79;padding:10px 0 0;min-height:180px;border-right:1.5px solid #24252c}
-#ukazky .cleaning .demo-copy>p,#ukazky .cleaning .demo-title{padding-inline:10px}
-#ukazky .cleaning .demo-title{font:800 clamp(20px,2.4vw,31px)/.98 system-ui,sans-serif;letter-spacing:-.075em}
-#ukazky .cleaning .demo-button{display:block;width:100%;margin-top:auto;padding:8px 10px;background:#2d43cf;color:white;border-top:1.5px solid #24252c;border-radius:0}
-#ukazky .cleaning .clean-photo{position:relative;min-width:0}
-#ukazky .cleaning .clean-photo img{width:100%;height:100%;min-height:180px;object-fit:cover}
-#ukazky .cleaning .clean-caption{position:absolute;bottom:0;left:0;right:0;background:#fffefa;color:#24252c;border-top:1px solid #24252c;font-size:9px;padding:6px}
-#ukazky .cleaning .demo-services{grid-template-columns:1fr 1fr;margin:0 10px;background:#fffefa;color:#24252c;border:1.5px solid #24252c;border-top:0;box-shadow:3px 3px 0 #24252c}
-#ukazky .cleaning .demo-services small{color:#585960}
-
-/* Photo-first cleaning preview */
-#ukazky .cleaning .preview-link{background:#e8e3e1}
-#ukazky .cleaning .demo-page{background:#faf9f6;color:#302d31;padding-bottom:9px}
-#ukazky .cleaning .demo-nav{background:#faf9f6;color:#302d31}
-#ukazky .cleaning .demo-nav .clean-wordmark{font:730 16px/1 system-ui,sans-serif;letter-spacing:-.06em}
-#ukazky .cleaning .demo-top{display:grid;grid-template-columns:45% 55%;align-items:stretch;margin:0 10px;padding:0;gap:0;min-height:180px;border:1px solid #e9d4c8;border-radius:12px;box-shadow:none;overflow:hidden;background:#f5e3d8}
-#ukazky .cleaning .demo-copy{background:#f5e3d8;padding:12px 10px;min-height:180px;border:0;justify-content:center}
+/* Cleaning portfolio: centered composition with independent photography. */
+#ukazky .cleaning .preview-link{background:#e5edf0}
+#ukazky .cleaning .demo-page{background:#fff;color:#243e50;padding-bottom:0}
+#ukazky .cleaning .demo-nav{background:#fff;color:#243e50}
+#ukazky .cleaning .demo-nav .clean-wordmark{font:760 17px/1 system-ui,sans-serif;letter-spacing:-.06em}
+#ukazky .cleaning .clean-wordmark span{font-size:inherit;font-weight:500;letter-spacing:-.06em;color:inherit}
+#ukazky .cleaning .demo-top{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,2fr) minmax(0,.66fr);align-items:center;margin:0;padding:12px 10px 16px;gap:6px;min-height:180px;background:#fff;border:0;border-radius:0;box-shadow:none}
+#ukazky .cleaning .demo-copy{background:#fff;padding:6px 0;min-height:0;border:0;justify-content:center;align-items:center;text-align:center;max-width:none;gap:5px}
 #ukazky .cleaning .demo-copy>p,#ukazky .cleaning .demo-title{padding-inline:0}
-#ukazky .cleaning .demo-title{font:680 clamp(19px,2.4vw,31px)/1.01 system-ui,sans-serif;letter-spacing:-.06em}
-#ukazky .cleaning .demo-button{display:inline-block;width:auto;margin-top:8px;padding:7px 10px;background:#49384b;color:white;border:0;border-radius:5px}
-#ukazky .cleaning .clean-photo{position:relative;min-width:0}
-#ukazky .cleaning .clean-photo img{width:100%;height:100%;min-height:180px;object-fit:cover}
-#ukazky .cleaning .demo-services{grid-template-columns:1fr 1fr;margin:8px 10px 0;background:#fff;color:#302d31;border:1px solid #e1dad5;border-radius:8px;box-shadow:none}
-#ukazky .cleaning .demo-services small{color:#625b60}
+#ukazky .cleaning .demo-kicker{color:#a6442e}
+#ukazky .cleaning .demo-title{font:620 clamp(17px,2.2vw,28px)/1.07 system-ui,sans-serif;letter-spacing:-.055em;max-width:none}
+#ukazky .cleaning .demo-button{display:inline-block;width:auto;margin-top:3px;padding:7px 8px;background:#a6442e;color:white;border:0;border-radius:30px}
+#ukazky .cleaning .clean-photo{position:relative;min-width:0;padding:3px;border-radius:48% 48% 10px 10px;background:#f8e5d7}
+#ukazky .cleaning .clean-photo img{width:100%;height:100px;min-height:0;object-fit:cover;border-radius:48% 48% 8px 8px}
+#ukazky .cleaning .clean-left{transform:rotate(-4deg) translateY(-9px)}
+#ukazky .cleaning .clean-right{transform:rotate(4deg) translateY(9px);background:#edf3f5}
+#ukazky .cleaning .demo-services{grid-template-columns:repeat(3,minmax(0,1fr));margin:0;background:#edf3f5;color:#243e50;border:0;border-top:1px solid #dce4e7;border-radius:0;box-shadow:none}
+#ukazky .cleaning .demo-services small{color:#52636d}
