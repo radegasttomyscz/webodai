@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 const expected=Object.keys(JSON.parse(await readFile('content/blog/published.json','utf8')));
+if(expected.length===0){console.log('No released articles to verify.');process.exit(0)}
 for(let attempt=0;attempt<24;attempt++){
  try{
    const response=await fetch('https://webodai.cz/sitemap.xml?blog-check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
