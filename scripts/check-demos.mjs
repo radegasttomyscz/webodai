@@ -37,6 +37,14 @@ try{
    if(layout.h1!==1)entry.issues.push('Wrong H1 count');
    if(layout.brokenImages.length)entry.issues.push('Unavailable images: '+layout.brokenImages.length);
    if(slug==='home'){
+    const dogPreview=page.locator('#ukazky .example.dog .demo-top');
+    const dogLayout=await dogPreview.evaluate(el=>{
+      const copy=el.querySelector('.demo-copy'),photo=el.querySelector('.dog-photo'),c=copy.getBoundingClientRect(),p=photo.getBoundingClientRect();
+      const clipped=[...copy.children].some(child=>{const r=child.getBoundingClientRect();return r.left<c.left-1||r.right>c.right+1||r.top<c.top-1||r.bottom>c.bottom+1||child.scrollWidth>child.clientWidth+1;});
+      return {copyRight:c.right,photoLeft:p.left,clipped,photoWidth:p.width,photoHeight:p.height};
+    });
+    entry.dogPreview=dogLayout;
+    if(dogLayout.copyRight>dogLayout.photoLeft+1||dogLayout.clipped||dogLayout.photoWidth<65||dogLayout.photoHeight<150)entry.issues.push('Dog thumbnail copy overlaps photo or is clipped');
     if(await page.locator('.portfolio-card').count()!==2)entry.issues.push('Missing homepage portfolio cards');
     for(const card of await page.locator('.portfolio-card').all()){
       const box=await card.boundingBox();if(!box||box.x<0||box.x+box.width>width+2)entry.issues.push('Portfolio card overflows viewport');
