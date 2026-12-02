@@ -510,3 +510,10 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #poptavka .form-success p{color:var(--muted)}
 #poptavka .form-success .button{margin-top:10px}
 @media(max-width:580px){#poptavka .wizard-nav .button{min-height:44px;font-size:13px;padding:10px 12px}#poptavka .photo-previews{grid-template-columns:repeat(2,minmax(0,1fr))}#poptavka .review-section dl{grid-template-columns:1fr;gap:3px}#poptavka .review-section dd{margin-bottom:7px}#poptavka .form-success{padding:25px 19px}#poptavka .conditional-fields{padding:12px}}
+
+/* Match updated garden and dog portfolio previews. */
+#ukazky .garden .demo-top{margin:0;padding:12px}
+#ukazky .dog .demo-top{grid-template-columns:.94fr 1.06fr;gap:9px;background:transparent;border:0;border-radius:0;padding:0;margin:0 10px}
+#ukazky .dog .dog-photo{grid-column:1;grid-row:1;overflow:hidden;border-radius:3px}
+#ukazky .dog .demo-copy{grid-column:2;grid-row:1;background:transparent;padding:9px 0;min-width:0}
+#ukazky .dog .demo-title{font:400 clamp(18px,2.4vw,27px)/1.04 Georgia,serif;letter-spacing:-.045em}
