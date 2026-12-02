@@ -107,16 +107,61 @@ async function rewrite(dir) {
 }
 await rewrite('dist');
 
-// Social preview: real PNG (1200 × 630), suitable for social sharing.
-const card=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#fff5ee"/><rect x="895" width="305" height="630" fill="#c43a0d"/>
-<g fill="#191a1b" font-family="DejaVu Sans, sans-serif"><text x="70" y="106" font-size="40" font-weight="bold">webodai<tspan fill="#c43a0d">.cz</tspan></text>
-<text x="70" y="224" font-size="57" font-weight="bold">Web od umělé</text><text x="70" y="292" font-size="57" font-weight="bold">inteligence.</text>
-<text x="70" y="366" font-size="43" font-weight="bold" fill="#c43a0d">Bez práce pro vás.</text>
-<text x="70" y="472" font-size="70" font-weight="bold">2 000 Kč</text><text x="73" y="522" font-size="26">Web na klíč • .cz doména • hosting</text></g>
-<rect x="915" y="155" width="248" height="288" rx="14" fill="#fff"/><path d="M915 193h248" stroke="#dedbd7"/><g fill="#c9c4bf"><circle cx="934" cy="174" r="4"/><circle cx="947" cy="174" r="4"/><circle cx="960" cy="174" r="4"/></g>
-<rect x="934" y="212" width="210" height="103" rx="4" fill="#f3d9c8"/><rect x="945" y="230" width="104" height="13" rx="3" fill="#292522"/><rect x="945" y="253" width="77" height="8" rx="3" fill="#74665c"/><rect x="945" y="279" width="66" height="19" rx="4" fill="#c43a0d"/><rect x="1060" y="224" width="72" height="80" rx="4" fill="#bba08a"/><rect x="934" y="332" width="61" height="78" rx="4" fill="#eeeae5"/><rect x="1008" y="332" width="61" height="78" rx="4" fill="#eeeae5"/><rect x="1082" y="332" width="61" height="78" rx="4" fill="#eeeae5"/></svg>`);
-await sharp(card).png().toFile(join(directory,'social-preview.png'));
+// Social preview: use the same approved photographs as the homepage portfolio.
+// Both files already exist in dist/media before this step; no network dependency.
+const gardenPreview = await sharp(join(directory,'garden-hero-approved.webp'))
+  .resize(520,235,{fit:'cover',position:'centre'}).jpeg({quality:90}).toBuffer();
+const dogPreview = await sharp(join(directory,'salon-hero-approved.webp'))
+  .resize(215,166,{fit:'cover',position:'centre'}).jpeg({quality:90}).toBuffer();
+const card = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+  <linearGradient id="warm" x2="1" y2="1"><stop stop-color="#fff5ec"/><stop offset="1" stop-color="#f6dfcf"/></linearGradient>
+  <linearGradient id="shade"><stop stop-color="#152a1c" stop-opacity=".85"/><stop offset="1" stop-color="#152a1c" stop-opacity=".05"/></linearGradient>
+  <clipPath id="garden"><rect x="610" y="146" width="520" height="235" rx="3"/></clipPath>
+  <clipPath id="dog"><rect x="946" y="403" width="215" height="166" rx="3"/></clipPath>
+</defs>
+<rect width="1200" height="630" fill="#242224"/>
+<path d="M578 0H1200V630H578Z" fill="url(#warm)"/>
+<circle cx="1195" cy="10" r="195" fill="#eac4ad" opacity=".55"/>
+<g font-family="DejaVu Sans, sans-serif">
+  <text x="54" y="83" font-size="35" font-weight="700" fill="#fff">webodai<tspan fill="#ff895c">.cz</tspan></text>
+  <text x="56" y="146" font-size="17" font-weight="700" letter-spacing="1.6" fill="#ffb99c">PRO ŽIVNOSTNÍKY A MALÉ FIRMY</text>
+  <text x="51" y="226" font-size="62" font-weight="700" fill="#fff">Vlastní web.</text>
+  <text x="51" y="295" font-size="62" font-weight="700" fill="#fff">Na klíč.</text>
+  <rect x="53" y="324" width="450" height="114" rx="13" fill="#ff895c"/>
+  <text x="74" y="410" font-size="79" font-weight="700" fill="#242224">2 000 Kč</text>
+  <text x="56" y="483" font-size="23" fill="#fff">.cz doména na první rok v ceně</text>
+  <text x="56" y="518" font-size="23" fill="#fff">Hosting a SSL zdarma</text>
+  <text x="56" y="581" font-size="23" font-weight="700" fill="#ff895c">Prohlédněte si ukázky →</text>
+  <text x="611" y="66" font-size="17" font-weight="700" letter-spacing="1.4" fill="#70422d">UKÁZKY WEBOVÉHO DESIGNU</text>
+  <rect x="608" y="92" width="540" height="316" rx="15" fill="#382a22" opacity=".13"/>
+  <rect x="598" y="82" width="544" height="314" rx="13" fill="#fff"/>
+  <circle cx="621" cy="101" r="4" fill="#e8a68b"/><circle cx="635" cy="101" r="4" fill="#c6c5bd"/><circle cx="649" cy="101" r="4" fill="#c6c5bd"/>
+  <path d="M598 116H1142" stroke="#e8e4de"/>
+  <text x="613" y="138" font-size="18" font-family="Georgia, serif" font-weight="700" fill="#39533d">kořeny</text>
+  <text x="1001" y="136" font-size="10" fill="#39533d">Služby · Kontakt</text>
+  <image x="610" y="146" width="520" height="235" clip-path="url(#garden)" xlink:href="data:image/jpeg;base64,${gardenPreview.toString('base64')}"/>
+  <rect x="610" y="146" width="520" height="235" rx="3" fill="url(#shade)"/>
+  <text x="636" y="196" font-size="12" font-weight="700" fill="#f3edc8">NÁVRHY · REALIZACE · ÚDRŽBA</text>
+  <text x="635" y="245" font-size="34" font-family="Georgia, serif" fill="#fff">Zahrada, ve které</text>
+  <text x="635" y="282" font-size="34" font-family="Georgia, serif" font-style="italic" fill="#fff">je dobře.</text>
+  <rect x="635" y="307" width="171" height="31" rx="3" fill="#f5f0d9"/><text x="647" y="327" font-size="11" font-weight="700" fill="#38513b">Probrat vaši zahradu</text>
+  <rect x="733" y="370" width="446" height="221" rx="14" fill="#382a22" opacity=".16"/>
+  <rect x="723" y="361" width="450" height="220" rx="12" fill="#fff"/>
+  <text x="739" y="389" font-size="19" font-weight="700" fill="#42342d">chlup<tspan fill="#c45c45">&amp;</tspan>střih</text>
+  <text x="1092" y="389" font-size="10" font-weight="700" fill="#966b58">PSÍ SALON</text>
+  <rect x="735" y="403" width="211" height="166" rx="3" fill="#f8e6d9"/>
+  <image x="946" y="403" width="215" height="166" clip-path="url(#dog)" xlink:href="data:image/jpeg;base64,${dogPreview.toString('base64')}"/>
+  <text x="748" y="429" font-size="10" font-weight="700" fill="#9d5140">PÉČE O SRST</text>
+  <text x="748" y="457" font-size="19" font-weight="700" fill="#392f2b">Péče, po které</text>
+  <text x="748" y="480" font-size="19" font-weight="700" fill="#392f2b">je pejsek</text>
+  <text x="748" y="503" font-size="19" font-weight="700" fill="#9d5140">v pohodě.</text>
+  <rect x="748" y="524" width="142" height="26" rx="4" fill="#9d5140"/><text x="757" y="541" font-size="10" font-weight="700" fill="#fff">Domluvit termín →</text>
+  <text x="611" y="610" font-size="13" fill="#70422d">Ilustrační návrhy webů</text>
+</g></svg>`);
+const socialPng = await sharp(card).png().toBuffer();
+// New URL avoids stale social platform caches; preserve original for old shares.
+await Promise.all(['social-preview.png','social-preview-v2.png'].map(name=>writeFile(join(directory,name),socialPng)));
 // Stable square PNG favicon for search engines, generated from the existing brand mark.
 await sharp('dist/favicon.svg').resize(64,64).png().toFile('dist/favicon.png');
 
