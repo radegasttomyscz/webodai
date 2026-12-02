@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'public/ukazky/**'
+      - 'index.html'
+      - 'public/landing-refresh.css'
+      - 'public/demo-return.css'
       - 'scripts/prepare-assets.mjs'
       - 'scripts/check-demos.mjs'
       - '.github/workflows/check-demos.yml'

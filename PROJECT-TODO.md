@@ -84,3 +84,10 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 - [ ] Před placenou reklamou: právní/GDPR akceptace, ostré potvrzovací e-maily a přílohy, DNSSEC, produkční rychlost, GSC a případné měření konverzí dle souhlasů. Zatím žádná nová reklamní kampaň.
 
 - [x] Připraven zdrojový interní pilot SIM-001 v docs/pilot-sim-001/index.html, mimo veřejný build. Vizuální browser QA, klientská akceptace a měření celého toku stále otevřené; bez reálného kontaktu či nasazení.
+
+## 2. 12. 2026 – technická fáze, skutečná produkční měření
+- [x] Google Search Console: sc-domain:webodai.cz aktivována v GSC Wizard (po výslovném souhlasu skryta URL-prefix property hydroizolaceknizek.cz); homepage Submitted and indexed, poslední Googlebot mobile crawl 1. 12. 2026 18:20 CET, canonical shodný. Sitemap načtena 1. 12., 0 chyb/varování, Google tehdy evidoval 1 URL. Aktualizaci sitemap po vydání článku zkontrolovat přímo v GSC (integrace read-only).
+- [x] Lighthouse ostré homepage [46862403421](https://github.com/radegasttomyscz/webodai/actions/runs/46862403421): mobil 96/100/100/100, desktop 94/100/100/100 (výkon/přístupnost/best practices/SEO). LCP 2,6 s mobil, 1,3 s desktop; CLS 0 / 0,026; TBT 30 / 0 ms. Laboratorní měření, nikoliv CrUX (klíč nenastaven).
+- [x] On-page audit 5 živých URL: 0 kritických problémů, noindex podkladů a prázdného blogu záměrný. Právní stránky nemusí mít schema. Doplněna meta description podkladů, logo Organization a popisy hero fotografií; přidány menší responzivní varianty jen pro portfolio homepage. Originální velké demo fotografie a design nezměněny.
+- [ ] Po nasazení znovu změřit Lighthouse (ověřit marker optimalizované homepage v logu), prohlédnout reporty a ověřit browser QA. DNSSEC ověřit DS/DNSKEY a validační příznak AD; pending nemusí být chyba. Core Web Vitals skutečných návštěvníků zůstávají neověřeny.
+- [ ] Zbývající lidská akceptace: skutečné potvrzovací e-maily, přílohy a právní/GDPR kontrola, nastavení Cloudflare a zneplatnění nepotřebného starého klíče. Evidence zakázek na straně provozovatele; marketing samostatně.

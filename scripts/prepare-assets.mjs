@@ -44,7 +44,7 @@ const photos = {
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
 // Approved locally stored hero assets. Preserve full resolution; generate smaller responsive files.
-for (const [name,widths] of [['garden-hero-approved',[720,1100]],['salon-hero-approved',[720]]]) {
+for (const [name,widths] of [['garden-hero-approved',[360,540,720,1100]],['salon-hero-approved',[240,360,480,720]]]) {
   for (const width of widths) {
     await sharp(join(directory,name+'.webp')).resize({width,withoutEnlargement:true})
       .webp({quality:83,alphaQuality:100}).toFile(join(directory,name+'-'+width+'.webp'));
@@ -74,6 +74,10 @@ for (const [id, name] of Object.entries(photos)) {
       await sharp(input).resize({width:targetWidth,withoutEnlargement:true}).webp({quality:largeHero ? 90 : 79}).toFile(join(directory,name+'.webp'));
       if (largeHero) await sharp(input).resize({width:1400,withoutEnlargement:true}).webp({quality:86}).toFile(join(directory,name+'-1400.webp'));
       await sharp(input).resize({width:720,withoutEnlargement:true}).webp({quality:76}).toFile(join(directory,name+'-720.webp'));
+      // Smaller copies for homepage portfolio cards, without touching demo heroes.
+      if (['zednictvi','masaze','hostinec','uklid-hero','uklid-domacnosti'].includes(name)) {
+        for (const width of [240,480]) await sharp(input).resize({width,withoutEnlargement:true}).webp({quality:79}).toFile(join(directory,name+'-'+width+'.webp'));
+      }
       available.set(id,name);
       break;
     } catch (error) {
@@ -87,10 +91,13 @@ async function rewrite(dir) {
     if(entry.isDirectory()) await rewrite(path);
     else if(entry.name.endsWith('.html')) {
       let html=await readFile(path,'utf8');
+      const homepage=path===join('dist','index.html');
       for(const [id,name] of available) {
         const pid=id.startsWith('pexels-')?id.slice(7):null;
         const pattern=pid?new RegExp('src="https://images\\.pexels\\.com/photos/'+pid+'/pexels-photo-'+pid+'\\.jpeg[^"]*"','g'):new RegExp('src="https://images\\.unsplash\\.com/photo-'+id+'[^"]*"','g');
-        if (name === 'hostinec') {
+        if (homepage && ['zednictvi','masaze','hostinec','uklid-hero','uklid-domacnosti'].includes(name)) {
+          html=html.replace(pattern,'src="/media/'+name+'-480.webp" srcset="/media/'+name+'-240.webp 240w, /media/'+name+'-480.webp 480w, /media/'+name+'-720.webp 720w" sizes="(max-width: 580px) 42vw, (max-width: 899px) 22vw, 15vw"');
+        } else if (name === 'hostinec') {
           html=html.replace(/<img\b[^>]*>/gi, tag => {
             if (!pattern.test(tag)) { pattern.lastIndex=0; return tag; }
             pattern.lastIndex=0;
@@ -164,6 +171,7 @@ const socialPng = await sharp(card).png().toBuffer();
 await Promise.all(['social-preview.png','social-preview-v2.png'].map(name=>writeFile(join(directory,name),socialPng)));
 // Stable square PNG favicon for search engines, generated from the existing brand mark.
 await sharp('dist/favicon.svg').resize(64,64).png().toFile('dist/favicon.png');
+await sharp('dist/favicon.svg').resize(256,256).png().toFile(join(directory,'brand-logo.png'));
 
 // Publish homepage assets under content-addressed paths so browsers/CDN cannot
 // pair a new HTML page with cached CSS/JS from an older deployment.

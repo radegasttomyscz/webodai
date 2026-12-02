@@ -16,6 +16,19 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save lighthouse@12.8.2
+      - name: Inspect deployed optimization and DNSSEC
+        run: |
+          node --input-type=module <<'JS'
+          const html=await (await fetch('https://webodai.cz/',{signal:AbortSignal.timeout(20000)})).text();
+          console.log('Optimized homepage deployed:',html.includes('garden-hero-approved-360.webp')&&html.includes('brand-logo.png'));
+          for (const type of ['DS','DNSKEY','A']) {
+            try {
+              const r=await fetch('https://dns.google/resolve?name=webodai.cz&type='+type,{signal:AbortSignal.timeout(20000)});
+              const data=await r.json();
+              console.log('DNSSEC '+type,JSON.stringify({Status:data.Status,AD:data.AD,records:(data.Answer||[]).filter(a=>a.type==={DS:43,DNSKEY:48,A:1}[type]).length}));
+            } catch(e) {console.log('DNS check unavailable:',type,e.message)}
+          }
+          JS
       - name: Measure mobile and desktop on live domain
         run: |
           mkdir -p reports
