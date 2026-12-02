@@ -79,6 +79,8 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 - [x] Poslední designové úpravy homepage a log schváleny uživatelem prozatím; 35/35 automatických browser kontrol na 6 ukázkách + homepage, rozlišení 320/390/768/1024/1440, [běh 46851074655](https://github.com/radegasttomyscz/webodai/actions/runs/46851074655). Nejde o úplnou ruční vizuální akceptaci produkce.
 - [x] Opraven zastaralý README a označen původní TODO jako historický.
 - [x] Připraveny tři fiktivní scénáře a stolní průchod v docs/simulace-zakazek.md; bez skutečných klientských dat, plateb a faktur. Přidány regresní testy serverové poptávky a podkladů, s mockem Resend/Turnstile.
-- [ ] Ověřit výsledky nových regresních testů a read-only produkčního workflow. Přímý přístup z chatu nefungoval; nedokládá výpadek webu.
+- [x] 2. 12. 2026: 13/13 regresních serverových testů s mocky a 8/8 read-only produkčních kontrol skutečné domény prošlo ([Actions 46856575905](https://github.com/radegasttomyscz/webodai/actions/runs/46856575905)); HTTP 200, canonical, H1, bezpečnostní hlavičky, redirect www/pages.dev, 404, API readiness, noindex podkladů, právní stránky, sitemap, robots, favicon a OG. Nejde o reálný POST ani měření rychlosti.
 - [ ] Jeden kompletní pilotní web podle nového zadání s reálně změřenou dobou od poptávky po předání, bez veřejné publikace fiktivní firmy a bez skutečných transakcí. Cíl ověřit ekonomiku, ne další veřejnou ukázku.
 - [ ] Před placenou reklamou: právní/GDPR akceptace, ostré potvrzovací e-maily a přílohy, DNSSEC, produkční rychlost, GSC a případné měření konverzí dle souhlasů. Zatím žádná nová reklamní kampaň.
+
+- [x] Připraven zdrojový interní pilot SIM-001 v docs/pilot-sim-001/index.html, mimo veřejný build. Vizuální browser QA, klientská akceptace a měření celého toku stále otevřené; bez reálného kontaktu či nasazení.

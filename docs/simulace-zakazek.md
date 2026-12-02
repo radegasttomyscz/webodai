@@ -19,8 +19,8 @@ Nabídka 2 000 + 400 logo + 100 QR = 2 500 Kč. Samostatných 599 Kč ročně od
 Chybějící cílový e-mail formuláře blokuje podrobné zadání. Nejasný rozsah rezervací vyžaduje doplnění před nabídkou. Nepřijímat zákazníkovu představu komplexního rezervačního systému automaticky do základní ceny. Po schválení a zaplacení zálohy stále nezačínat lhůtu bez kompletních podkladů.
 
 ## Testy a evidence
-- scripts/test-enquiry.mjs: skutečný serverový handler s izolovanými náhradami Resend/Turnstile. Žádné vnější HTTP požadavky v testech. Stav potvrdit z GitHub Actions.
-- scripts/check-live.mjs: pouze GET na ostré doméně, žádné odeslání formuláře.
+- scripts/test-enquiry.mjs: skutečný serverový handler s izolovanými náhradami Resend/Turnstile. Žádné vnější HTTP požadavky v testech. 13/13 prošlo v GitHub Actions 46856575905 (2. 12. 2026).
+- scripts/check-live.mjs: pouze GET na ostré doméně, žádné odeslání formuláře; 8/8 prošlo ve stejném běhu.
 - Skutečné potvrzovací e-maily, doručitelnost a okrajové scénáře browser wizardu zůstávají produkční akceptací.
 - Před první placenou zakázkou vytvořit jeden kompletní neveřejný pilot s novým klientským zadáním, změřit čas po etapách a skutečné náklady. Žádné faktické měření zatím neproběhlo.
 
@@ -36,3 +36,6 @@ Chybějící cílový e-mail formuláře blokuje podrobné zadání. Nejasný ro
 | Celkem | 115 | |
 
 Modelové přímé náklady 250 Kč, zůstává 1 750 Kč před daněmi, režií a akvizicí. Při 60 min = 1 750 Kč/h; při 115 min ≈ 913 Kč/h; při 180 min ≈ 583 Kč/h. Doplnit skutečné náklady na doménu, AI, externí služby a získání zákazníka. Čas 60 minut je ambiciózní cíl, ne ověřená kapacita.
+
+## Interní pilot SIM-001
+První pracovní HTML návrh: [pilot-sim-001/index.html](pilot-sim-001/index.html). Záměrně bez fotografií skutečných realizací, bez skutečných kontaktů a bez formuláře; vlastní schematická ilustrace. Nejde o součást produkce. Doplnit kontakty a potvrdit pracovní oblast a proces podle skutečně schválených podkladů. Vizuální kontrola a čas celé zakázky nejsou zatím změřené.
