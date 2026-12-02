@@ -60,6 +60,18 @@ header .brand small:before,header .brand small:after{content:"";width:13px;heigh
 @media(max-width:340px){header .brand strong{font-size:25px}.nav .btn{font-size:11px;padding-inline:8px}.nav-actions{gap:5px}.quick strong{font-size:15px}}
 @media print{body{background:white;color:black}.demo,header,footer,.hero,.quick,.story,.visit,.skip,#listek .intro,.menu-tabs,.print-menu{display:none!important}#listek{padding:0}#listek .wrap{max-width:none;padding:0}.menu-board{border:0;outline:0;box-shadow:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 30px}.menu-column{gap:16px}.menu-group{break-inside:avoid}.menu-list li{padding:8px 0}.menu-list strong,.menu-list .price{font-size:12px}.menu-list small,.menu-bottom p{font-size:10px}.menu-masthead .menu-wordmark{font-size:32px}.menu-group h3{font-size:22px}.menu-bottom{padding-top:10px}}
 
+
+/* Final responsive and keyboard polish, independent of the site's visual theme. */
+.demo .wrap{flex-wrap:wrap;row-gap:3px}
+.demo a{white-space:nowrap}
+.mobile-menu a{min-height:40px;display:flex;align-items:center}
+.mobile-menu div{max-width:calc(100vw - 32px);z-index:20}
+.mobile-menu summary:focus-visible,.mobile-menu a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.field input,.field select,.field textarea{min-width:0;max-width:100%}
+/* The menu stays the main task; no visual redesign. */
+@media(max-width:440px){.hero h1{text-wrap:balance}.hero .hero-actions .btn{min-width:0}}
+
+@media(max-width:600px){.field input,.field select,.field textarea{font-size:16px}.field textarea{scroll-margin:20px}}
 </style></head>
 <body><a class="skip" href="#obsah">Přejít na obsah</a><div class="demo"><div class="wrap"><span>Ukázkový web · fiktivní hostinec</span><a href="/#ukazky">← Zpět na webodai.cz</a></div></div>
 <header><nav class="wrap nav" aria-label="Hlavní navigace"><div class="navlinks"><a href="#listek">Jídelní lístek</a><a href="#o-nas">O hostinci</a><a href="#navsteva">Kontakt</a></div><a class="brand" href="#obsah" aria-label="Hostinec U Dubu – úvod"><small>Hostinec</small><strong>U Dubu</strong></a><div class="nav-actions"><a class="btn gold" href="#rezervace">Rezervovat stůl</a><details class="mobile-menu"><summary aria-label="Navigace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div><a href="#obsah">Domů</a><a href="#listek">Jídelní lístek</a><a href="#o-nas">O hostinci</a><a href="#navsteva">Otevírací doba</a><a href="#rezervace">Rezervace</a></div></details></div></nav></header>
