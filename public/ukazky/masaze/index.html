@@ -28,6 +28,18 @@ footer{padding-block:32px;background:#283d31;color:#f0f3eb;font-size:13px}.foote
 @media(max-width:440px){.nav{min-height:68px;gap:8px}.nav .brand{font-size:37px}.nav .brand small{font-size:8px;letter-spacing:.11em}.header-actions{gap:8px}.header-actions .btn{font-size:12px;padding:9px 13px;min-height:44px}.mobile-menu summary{width:44px;height:44px}.contact-intro .reservation-cta{width:100%}}
 @media(max-width:340px){.nav .brand{font-size:32px}.nav .brand small{font-size:7px}.header-actions{gap:6px}.header-actions .btn{padding-inline:10px}}
 
+
+/* Final responsive and keyboard polish, independent of the site's visual theme. */
+.demo .wrap{flex-wrap:wrap;row-gap:3px}
+.demo a{white-space:nowrap}
+.mobile-menu a{min-height:40px;display:flex;align-items:center}
+.mobile-menu div{max-width:calc(100vw - 32px);z-index:20}
+.mobile-menu summary:focus-visible,.mobile-menu a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.field input,.field select,.field textarea{min-width:0;max-width:100%}
+/* Preserve the approved airy studio design. */
+@media(max-width:440px){.hero-figure img{height:clamp(245px,82vw,340px)}.hero h1{text-wrap:balance}}
+
+@media(max-width:600px){.field input,.field select,.field textarea{font-size:16px}.field textarea{scroll-margin:20px}}
 </style></head>
 <body><a class="skip" href="#obsah">Přejít na obsah</a><div class="demo"><div class="wrap"><span>Ukázkový web · fiktivní masážní studio</span><a href="/#ukazky">← Zpět na webodai.cz</a></div></div>
 <header><nav class="wrap nav" aria-label="Hlavní navigace"><a class="brand" href="#obsah" aria-label="tiše. – úvod">tiše.<small>masážní studio</small></a><div class="navlinks"><a href="#masaze">Masáže a ceník</a><a href="#studio">O studiu</a><a href="#dotazy">Časté dotazy</a><a href="#kontakt">Kontakt</a></div><div class="header-actions"><a class="btn booking-btn" href="/ukazky/masaze/rezervace/">Rezervovat <span aria-hidden="true">↗</span></a><details class="mobile-menu"><summary aria-label="Navigace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div><a href="#obsah">Domů</a><a href="#masaze">Masáže a ceník</a><a href="#studio">O studiu</a><a href="#dotazy">Časté dotazy</a><a href="#kontakt">Kontakt</a></div></details></div></nav></header>
