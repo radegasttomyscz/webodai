@@ -23,11 +23,16 @@ function syncConditional(){
   for(const el of block.querySelectorAll("input,textarea,select,button")){el.disabled=!enabled;if(el.hasAttribute("data-required"))el.required=enabled;}
  }
 }
+const fixedExtras={"Firemní profily a katalogy":400,"QR kód pro Google recenze":200,"QR kód s odkazem na web":100,"Návrh jednoduchého loga":400};
+function estimateExtras(extras){
+ const names=new Set(extras.map(x=>x.split(" – ")[0]));
+ return {total:2000+Object.entries(fixedExtras).reduce((sum,[name,price])=>sum+(names.has(name)?price:0),0),yearly:names.has("Roční péče o provoz"),custom:names.has("Firemní e-mail na vlastní doméně")?1:0};
+}
 function syncEstimate(){
  const panel=$("#enquiry-total");if(!panel)return;
- const extras=selected("extras");const logo=extras.some(x=>x.startsWith("Návrh jednoduchého loga")),yearly=extras.some(x=>x.startsWith("Roční péče")),custom=extras.filter(x=>x.endsWith("cena dohodou")).length;
- $("#estimate-price").textContent=(2000+(logo?400:0)).toLocaleString("cs-CZ")+" Kč";
- $("#estimate-custom").hidden=!custom;$("#estimate-custom").textContent="+ individuálně naceněné služby ("+custom+")";
+ const {total,yearly,custom}=estimateExtras(selected("extras"));
+ $("#estimate-price").textContent=total.toLocaleString("cs-CZ")+" Kč";
+ $("#estimate-custom").hidden=!custom;$("#estimate-custom").textContent="+ firemní e-mail – cena dohodou";
  $("#estimate-yearly").hidden=!yearly;panel.hidden=false;
 }
 function validatePhotos(){
