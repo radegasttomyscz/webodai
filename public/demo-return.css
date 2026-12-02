@@ -11,3 +11,15 @@ body>.demo .demo-return svg{width:18px;height:18px;flex:none;stroke:currentColor
 @media(max-width:540px){body>.demo .wrap{padding-block:8px;gap:8px}body>.demo .demo-label strong{font-size:12px}body>.demo .demo-label small{font-size:10px}body>.demo .demo-return{min-height:44px;padding:9px 12px;font-size:12px;gap:6px}body>.demo .demo-return svg{width:15px;height:15px}}
 @media(max-width:350px){body>.demo .wrap{justify-content:center;text-align:center}body>.demo .demo-label{flex:1 1 100%}body>.demo .demo-return{width:100%}}
 @media print{body>.demo{display:none!important}}
+
+@font-face{font-family:DemoManrope;src:url('/media/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
+body>.demo .demo-label{flex-direction:row;align-items:center;gap:17px}
+body>.demo .demo-brand{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 29px/1 DemoManrope,system-ui,sans-serif;letter-spacing:-.075em;white-space:nowrap;flex:none}
+body>.demo .demo-brand span{color:#ff895c}
+body>.demo .demo-brand:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body>.demo .demo-context{display:flex;flex-direction:column;gap:2px;padding-left:17px;border-left:1px solid #ffffff36;min-width:0}
+body>.demo .demo-context strong{font-size:12px}
+body>.demo .demo-context small{font-size:11px}
+@media(max-width:540px){body>.demo .demo-label{gap:10px}body>.demo .demo-brand{font-size:25px}body>.demo .demo-context{padding-left:10px}body>.demo .demo-context strong{font-size:11px}body>.demo .demo-context small{font-size:10px}body>.demo .wrap{justify-content:space-between}body>.demo .demo-return{font-size:11px;padding-inline:10px}}
+@media(max-width:460px){body>.demo .demo-context{display:none}body>.demo .demo-label{flex:0 1 auto}body>.demo .demo-return{width:auto}body>.demo .wrap{flex-wrap:nowrap}}
+@media(max-width:350px){body>.demo .demo-brand{font-size:22px}body>.demo .demo-return{gap:5px;padding-inline:8px}body>.demo .demo-return svg{width:13px}}
