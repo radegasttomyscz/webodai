@@ -98,3 +98,6 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 - [ ] Po prvním plánovaném vydání ověřit běh Publish scheduled blog articles a stav v GSC. Nelze potvrdit budoucí publikaci předem.
 - [ ] DNSSEC: v 11:51 CET; DS 0, DNSKEY 2, A AD=false. Chybí validovaný řetězec důvěry; ověřit registrátora/Cloudflare, bez svévolných DNS změn.
 - [ ] Provozovatel: skutečná potvrzení do vlastní schránky, obrázková příloha a Reply-To (dosavadní základní oba formuláře doručeny). Právní/GDPR akceptace právníkem a konfigurace účtů/retence/klíčů zůstávají na provozovateli. Žádné skutečné odeslání nebo transakce tímto auditem.
+
+- [x] Finální běh 46879059685 dne 2. 12. 2026 13:14 CET: 13/13 serverových mock testů, 11/11 blog testů, 10/10 produkčních HTTP kontrol. Ověřeno aktuální nasazení optimalizovaných obrázků a loga, všech šest ukázek a jejich noindex/návratové odkazy. Produkční blog: 0 vydaných, všech 8 nevydaných URL vrací 404. Samostatný publikační workflow 46879059732 při push úspěšně prošel testy bez publikace. DNSSEC znovu DS=0, DNSKEY=2, A AD=false; otevřeno.
+- [ ] Manuální závěrečná akceptace vlastníkem: viz docs/finalni-akceptace.md. Marketing a evidence zakázek mimo tento technický audit.
