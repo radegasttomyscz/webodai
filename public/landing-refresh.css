@@ -527,3 +527,13 @@ header .navlinks .button:hover{background:#ffab87;color:#24160e}
 #ukazky .dog .demo-title{font:700 clamp(16px,1.55vw,24px)/1.03 Georgia,serif;letter-spacing:-.055em;color:#201b20}
 #ukazky .dog .demo-title em{font-weight:700;color:#55265f}
 #ukazky .dog .demo-button{background:#4d285c;color:white}
+
+/* Miniatures aligned with the December demo identity refresh. */
+#ukazky .masonry .demo-title em{color:#e7a47e;font-style:normal}
+#ukazky .massage .demo-page{background:#edf0e6}
+#ukazky .massage .demo-title em{display:block;color:#546d53}
+#ukazky .pub .demo-copy{background:#4a2025ed;outline:1px solid #c39b65;outline-offset:-5px;margin:10px;max-width:72%;padding:12px}
+#ukazky .pub .demo-title em,.hostinec-preview-copy strong em{color:#edc886}
+.hostinec-preview-copy{background:#4a2025ed;outline:1px solid #c39b65;outline-offset:-5px}
+#ukazky .cleaning .demo-top{background:linear-gradient(110deg,#f9f4ed 0 52%,#e5eff1 52%)}
+#ukazky .cleaning .demo-title em{font-style:normal;color:#a6442e}
