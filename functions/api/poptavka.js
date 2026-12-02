@@ -3,7 +3,12 @@ const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:
 const configured=e=>Boolean(e.RESEND_API_KEY&&e.MAIL_FROM&&e.TURNSTILE_SECRET_KEY&&e.TURNSTILE_SITE_KEY);
 const fields={reference:"Číslo zakázky / faktury",company:"Fakturační název firmy",ico:"IČO",contact:"Kontaktní osoba",email:"E-mail pro komunikaci",phone:"Telefon zákazníka",address:"Fakturační adresa",publicName:"Veřejný název firmy",publicLegal:"Identifikační údaje ke zveřejnění",industry:"Obor",services:"Služby a nabídka",description:"O firmě",audience:"Cíloví zákazníci a oblast",cta:"Hlavní cíl webu",publicEmail:"Veřejný e-mail",publicPhone:"Veřejný telefon",hours:"Otevírací doba",websiteContact:"Další veřejné kontakty",features:"Požadované funkce",formEmail:"Interní e-mail pro doručování",formOptions:"Volby formuláře",formFields:"Další pole formuláře",mapAddress:"Veřejná adresa provozovny",mapLink:"Odkaz na mapu",publicPrices:"Veřejný ceník",reviews:"Reference",socials:"Sociální sítě",galleryNotes:"Fotogalerie",style:"Vzhled / barvy",examples:"Inspirace",domainStatus:"Stav domény",domain:"Doména",photoLink:"Odkaz na podklady",extras:"Doplňkové služby",mailboxes:"Požadované schránky",reviewUrl:"Odkaz na Google recenze",qrUrl:"Cíl QR kódu",logoText:"Text loga",logoStyle:"Představa o logu",profileDetails:"Firemní profily a sociální sítě",notes:"Další požadavky",assetsRights:"Oprávnění k podkladům",business:"Podnikatelská činnost"};
 const emailOK=s=>typeof s==="string"&&s.length<=254&&/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(s);
-const allowedFeatures=["Kontaktní formulář","Mapa","Fotogalerie","Ceník","Reference","Sociální sítě","Nechte si poradit"];
+const allowedFeatures=["Kontaktní formulář","Mapa","Fotogalerie","Ceník","Reference","Sociální sítě"];
+const fixedExtras={"Firemní profily a katalogy":400,"QR kód pro Google recenze":200,"QR kód s odkazem na web":100,"Návrh jednoduchého loga":400};
+function estimateExtras(extras){
+ const names=new Set(extras.map(x=>x.split(" – ")[0]));
+ return {total:2000+Object.entries(fixedExtras).reduce((sum,[name,price])=>sum+(names.has(name)?price:0),0),yearly:names.has("Roční péče o provoz"),custom:names.has("Firemní e-mail na vlastní doméně")?1:0};
+}
 const extraNames=["Firemní profily a katalogy","Firemní e-mail na vlastní doméně","QR kód pro Google recenze","QR kód s odkazem na web","Návrh jednoduchého loga","Roční péče o provoz"];
 const conditional=[
  ["features","Kontaktní formulář",["formEmail","formOptions","formFields"],["formEmail"]],
@@ -49,6 +54,8 @@ export async function onRequestPost({request,env}){
  const clean=v.map(x=>x.trim()).filter(Boolean);if(["features","extras","formOptions"].includes(k))data[k]=[...new Set(clean)];else{if(clean.length>1)return json({error:"Některý údaj je uveden vícekrát."},400);data[k]=clean[0]||""}
  }
  if(!data.company||!data.industry||!data.contact||!emailOK(data.email)||!/^\d{8}$/.test(data.ico))return json({error:"Zkontrolujte povinné údaje."},400);
+ // Ignore the retired advice checkbox only for cached older enquiry pages.
+ if(!brief)data.features=data.features.filter(x=>x!=="Nechte si poradit");
  if(data.features.some(x=>!allowedFeatures.includes(x)))return json({error:"Neplatná volba funkce webu."},400);
  if(brief){
  if(!data.reference||data.reference.length>100||!data.publicName||!data.services||data.assetsRights!=="ano")return json({error:"Doplňte číslo zakázky, název firmy, služby a potvrzení oprávnění k podkladům."},400);
@@ -59,6 +66,12 @@ export async function onRequestPost({request,env}){
  }
  if(data.features.includes("Kontaktní formulář")&&!emailOK(data.formEmail))return json({error:"Doplňte platný e-mail pro doručování zpráv z kontaktního formuláře."},400);
  if(data.publicEmail&&!emailOK(data.publicEmail))return json({error:"Zkontrolujte veřejný e-mail."},400);
+ }
+ if(!brief){
+ // Normalize old cached price labels against the current catalogue; quotes remain nonbinding.
+ const names=data.extras.map(x=>x.split(" – ")[0]);
+ if(names.some(x=>!extraNames.includes(x)))return json({error:"Neplatná volba doplňku."},400);
+ data.extras=[...new Set(names)].map(name=>name+" – "+(Object.hasOwn(fixedExtras,name)?fixedExtras[name]+" Kč":name==="Roční péče o provoz"?"599 Kč/rok":"cena dohodou"));
  }
  const token=fd.get("cf-turnstile-response");if(typeof token!=="string"||!token)return json({error:"Chybí ověření proti spamu."},400);
  const verification=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:token,remoteip:request.headers.get("CF-Connecting-IP")||""})});
@@ -73,8 +86,8 @@ export async function onRequestPost({request,env}){
  }
  if(brief){const md=markdown(data,attachments);attachments.push({filename:"zadani-webu.md",content:base64(new TextEncoder().encode(md))});lines.unshift("PODKLADY K POTVRZENÉ ZAKÁZCE – údaje zkontrolujte proti nabídce. Soubor zadani-webu.md obsahuje výběr podkladů pro AI bez interního kontaktu, fakturačních údajů a neveřejných odkazů. Nejde o automatickou autorizaci zveřejnění.")}
  else{
- const logo=data.extras.includes("Návrh jednoduchého loga – 400 Kč"),yearly=data.extras.includes("Roční péče o provoz – 599 Kč/rok"),custom=data.extras.filter(x=>x.endsWith("cena dohodou")).length;
- lines.unshift("Orientační jednorázová cena: "+(2000+(logo?400:0))+" Kč"+(custom?" + "+custom+" individuálně naceněné služby":"")+(yearly?"\nRoční péče: 599 Kč od druhého roku":"")+"\nZáloha 1 000 Kč až po schválení nabídky. Konečnou cenu ověřte před odesláním nabídky.");
+ const {total,yearly,custom}=estimateExtras(data.extras);
+ lines.unshift("Orientační jednorázová cena: "+total+" Kč"+(custom?" + firemní e-mail (cena dohodou)":"")+(yearly?"\nRoční péče: 599 Kč od druhého roku":"")+"\nZáloha 1 000 Kč až po schválení nabídky. Konečnou cenu ověřte před odesláním nabídky.");
  }
  const response=await send(env,{to:["info@tomys.cz"],reply_to:data.email,subject:brief?"Podrobné zadání webodai.cz – "+data.reference.replace(/[\r\n]/g," "):"Nová poptávka webodai.cz",text:lines.join("\n\n"),attachments});
  if(!response.ok)return json({error:"E-mail se nepodařilo předat k doručení."},502);
