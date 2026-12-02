@@ -67,3 +67,6 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 - [ ] Produkční ověření: ruční GitHub workflow Read-only production launch check (npm run check:live), PageSpeed mobil/desktop, DevTools cookies a network, skutečné doručení, Cloudflare bezpečnost a DNSSEC, GSC sitemap/indexace. Přístup k produkci se v auditu nepodařil, GSC Wizard pro webodai.cz neaktivní (read-only). Nevydávat za ověřené.
 
 - [x] 2. 12. 2026: odstraněna volba „Nevím, nechte si od nás poradit“, nové pevné ceny sjednoceny na homepage, kalkulaci, API, OP a nabídce. Starší cachované poptávky se přepočtou podle platného ceníku; závazná až schválená individuální nabídka.
+
+- [x] 2. 12. 2026: cílené doladění všech šesti ukázek bez kompletního redesignu. Zednictví: konkrétnější nadpisy a mobilní menu, lightbox používá skutečný načtený obrázek; psí salon: konkrétní služby místo sloganu, odstraněna dekorativní pečeť. Zahradnictví: srozumitelnější názvy sekcí. Masáže, hostinec a úklid: zachován schválený design, pouze drobné mobilní korekce. Aktualizovány náhledy homepage. Ukázky nadále noindex a fiktivní.
+- [ ] Vizuální akceptace šesti ukázek po nasazení; výsledky browser QA v Actions (nepovažovat za hotové, dokud workflow neproběhne).
