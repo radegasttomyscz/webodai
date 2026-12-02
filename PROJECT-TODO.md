@@ -70,3 +70,5 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 
 - [x] 2. 12. 2026: cílené doladění všech šesti ukázek bez kompletního redesignu. Zednictví: konkrétnější nadpisy a mobilní menu, lightbox používá skutečný načtený obrázek; psí salon: konkrétní služby místo sloganu, odstraněna dekorativní pečeť. Zahradnictví: srozumitelnější názvy sekcí. Masáže, hostinec a úklid: zachován schválený design, pouze drobné mobilní korekce. Aktualizovány náhledy homepage. Ukázky nadále noindex a fiktivní.
 - [ ] Vizuální akceptace šesti ukázek po nasazení; výsledky browser QA v Actions (nepovažovat za hotové, dokud workflow neproběhne).
+
+- [x] 2. 12. 2026: desktopový vzhled zednictví, masáží a hostince uživatel odsouhlasil. Všech šest ukázek: společná výrazná oranžová návratová CTA na homepage (/) v tmavé liště. Zahradnictví: full-bleed hero fotografie s původním krémovým textovým panelem. Psí salon: nový editorial hero s velkou fotografií a serifovým nadpisem bez barevného boxu. Náhledy homepage synchronizovány. Mobilní a produkční vizuální akceptace ještě nezávisle neověřena.
