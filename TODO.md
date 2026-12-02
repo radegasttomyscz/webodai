@@ -1,3 +1,5 @@
+> **Historický seznam původního samoobslužného generátoru.** Nejde o aktuální plán. Viz [PROJECT-TODO.md](PROJECT-TODO.md).
+
 # webodai.cz - To do list pro prodejní produkt
 
 ## Aktuální stav po testu 14. 6. 2026

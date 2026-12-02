@@ -1,6 +1,13 @@
 name: Read-only production launch check
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-live.yml'
+      - 'scripts/check-live.mjs'
+      - 'scripts/test-enquiry.mjs'
+      - 'functions/api/poptavka.js'
 permissions:
   contents: read
 jobs:
@@ -12,4 +19,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test scripts/test-enquiry.mjs
       - run: node scripts/check-live.mjs

@@ -7,7 +7,8 @@
     "build": "vite build && node scripts/prepare-assets.mjs && node scripts/build-blog.mjs && node scripts/apply-site-header.mjs",
     "preview": "vite preview",
     "test:blog": "node --test scripts/test-blog.mjs",
-    "check:live": "node scripts/check-live.mjs"
+    "check:live": "node scripts/check-live.mjs",
+    "test:enquiry": "node --test scripts/test-enquiry.mjs"
   },
   "dependencies": {
     "react": "^18.2.0",

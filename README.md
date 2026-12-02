@@ -1,58 +1,26 @@
 # webodai.cz
 
-Generátor jednoduchých one-page webů pro živnostníky a malé firmy.
+Služba tvorby jednoduchých firemních webů na klíč pro podnikatele. Aktuální obchodní a provozní plán: [PROJECT-TODO.md](PROJECT-TODO.md). [TODO.md](TODO.md) je historický seznam původního generátoru, nikoli požadavky současného produktu.
 
-## Architektura
+## Produkce
+- Statické HTML/CSS/JS, Vite build, Cloudflare Pages (main, npm run build, dist).
+- Poptávka a podrobné zadání: Pages Function /api/poptavka, Resend a Turnstile. Tajné proměnné pouze na serveru. Žádné skutečné podklady klientů, faktury nebo klíče v tomto veřejném repozitáři.
+- Individuální nabídka a pevná záloha 1 000 Kč, zbytek před spuštěním. Zákazník nekupuje automatické generování.
+- Původní React generátor a Worker jsou archivní, mimo aktuální produkční tok.
 
-- Frontend: React + Vite, staticky nasazený na GitHub Pages.
-- API: samostatný Cloudflare Worker v `cloudflare/worker.js`.
-- AI: Anthropic Messages API přes worker, nikdy přímo z prohlížeče.
-- Výstup: jeden HTML soubor, který si zákazník stáhne a nahraje na hosting.
-
-## Lokální spuštění
-
-```bash
+## Lokální ověření
+```sh
 npm install
 npm run dev
+npm run build
+npm run test:enquiry
+npm run test:blog
+npm run check:live
 ```
-
-Volitelně lze změnit endpoint workeru přes:
-
-```bash
-VITE_WORKER_URL=https://example.workers.dev npm run dev
-```
-
-## Cloudflare Worker
-
-Worker potřebuje secret:
-
-```bash
-ANTHROPIC_API_KEY=...
-```
-
-Volitelné proměnné:
-
-```bash
-ALLOWED_ORIGINS=https://webodai.cz,https://www.webodai.cz,http://localhost:5173
-```
-
-## Nasazení
-
-GitHub Actions buildí Vite aplikaci a publikuje `dist` na GitHub Pages s CNAME `webodai.cz`.
-
-## Zatím demo části
-
-- Platba přes SimpleShop ještě není napojená.
-- Limit 3 generování je zatím jen ve frontendu, ne serverově.
-- Odeslání hotového webu emailem zatím není napojené.
-- Obchodní podmínky a ochrana osobních údajů pro webodai.cz je potřeba doplnit před ostrým prodejem.
-
-## Testovací checklist před spuštěním
-
-- Vyplnit minimální formulář bez fotek a ověřit, že vznikne kompletní HTML.
-- Vyplnit formulář s hero fotkou, logem a galerií a ověřit velikost i náhled.
-- Ověřit, že worker vrací srozumitelnou chybu při špatném nebo chybějícím `ANTHROPIC_API_KEY`.
-- Ověřit CORS jen z povolených domén.
-- Ověřit stažení HTML a ruční nahrání na běžný hosting.
-- Otestovat výsledek na mobilu, tabletu a desktopu.
-- Před ostrým provozem napojit SimpleShop a serverově hlídat počet generování.
+Testy poptávky používají výhradně simulované externí služby. Produkční check jen GET. Browser QA v GitHub Actions. Nezaměňovat úspěšný build s ověřením ostrého nasazení.
+## Provoz
+- [Proces zakázky](docs/klientske-zakazky.md)
+- [Pracovní prompt](docs/prompt-klientsky-web.md)
+- [Nabídka](docs/nabidka-email.md)
+- [Simulace zakázek a akceptace](docs/simulace-zakazek.md)
+- [Předstartovní audit](docs/predstartovni-audit.md)

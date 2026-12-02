@@ -74,3 +74,11 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 - [x] 2. 12. 2026: desktopový vzhled zednictví, masáží a hostince uživatel odsouhlasil. Všech šest ukázek: společná výrazná oranžová návratová CTA na homepage (/) v tmavé liště. Zahradnictví: full-bleed hero fotografie s původním krémovým textovým panelem. Psí salon: nový editorial hero s velkou fotografií a serifovým nadpisem bez barevného boxu. Náhledy homepage synchronizovány. Mobilní a produkční vizuální akceptace ještě nezávisle neověřena.
 
 - [x] 2. 12. 2026: po schválení obrazových návrhů implementovány finální hero sekce Kořeny a Chlup & střih. Zahrada: nový samostatný AI ilustrační vizuál 1672 × 941, lokální WebP a varianty 720/1100. Salon: přesná fotografická část schváleného prvního návrhu, lokální WebP 1192 × 766 s průhledným okrajem, nadpis, podtržení, CTA a popis skutečné HTML/CSS, mobilní samostatné rozložení. Synchronizovány náhledy homepage. Ostatní ukázky nedotčeny. Produkční vizuální shodu ještě ověřit.
+
+## 2. 12. 2026 – předstartovní akceptace
+- [x] Poslední designové úpravy homepage a log schváleny uživatelem prozatím; 35/35 automatických browser kontrol na 6 ukázkách + homepage, rozlišení 320/390/768/1024/1440, [běh 46851074655](https://github.com/radegasttomyscz/webodai/actions/runs/46851074655). Nejde o úplnou ruční vizuální akceptaci produkce.
+- [x] Opraven zastaralý README a označen původní TODO jako historický.
+- [x] Připraveny tři fiktivní scénáře a stolní průchod v docs/simulace-zakazek.md; bez skutečných klientských dat, plateb a faktur. Přidány regresní testy serverové poptávky a podkladů, s mockem Resend/Turnstile.
+- [ ] Ověřit výsledky nových regresních testů a read-only produkčního workflow. Přímý přístup z chatu nefungoval; nedokládá výpadek webu.
+- [ ] Jeden kompletní pilotní web podle nového zadání s reálně změřenou dobou od poptávky po předání, bez veřejné publikace fiktivní firmy a bez skutečných transakcí. Cíl ověřit ekonomiku, ne další veřejnou ukázku.
+- [ ] Před placenou reklamou: právní/GDPR akceptace, ostré potvrzovací e-maily a přílohy, DNSSEC, produkční rychlost, GSC a případné měření konverzí dle souhlasů. Zatím žádná nová reklamní kampaň.
