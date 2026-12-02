@@ -1,0 +1,13 @@
+/* The portfolio return action belongs to webodai, not the fictional businesses. */
+body>.demo{background:#242224;color:#fff;font:14px/1.4 system-ui,-apple-system,sans-serif}
+body>.demo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+body>.demo .demo-label{display:flex;flex-direction:column;gap:2px;min-width:0}
+body>.demo .demo-label strong{font-size:14px;font-weight:750;color:#fff}
+body>.demo .demo-label small{font-size:11px;color:#ded6d1}
+body>.demo .demo-return{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 20px;background:#ff895c;border:1px solid #ff895c;border-radius:6px;color:#24160e;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;line-height:1.35}
+body>.demo .demo-return:hover{background:#ffb087;border-color:#ffb087;color:#24160e}
+body>.demo .demo-return:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body>.demo .demo-return svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:540px){body>.demo .wrap{padding-block:8px;gap:8px}body>.demo .demo-label strong{font-size:12px}body>.demo .demo-label small{font-size:10px}body>.demo .demo-return{min-height:44px;padding:9px 12px;font-size:12px;gap:6px}body>.demo .demo-return svg{width:15px;height:15px}}
+@media(max-width:350px){body>.demo .wrap{justify-content:center;text-align:center}body>.demo .demo-label{flex:1 1 100%}body>.demo .demo-return{width:100%}}
+@media print{body>.demo{display:none!important}}
