@@ -91,3 +91,10 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 - [x] On-page audit 5 živých URL: 0 kritických problémů, noindex podkladů a prázdného blogu záměrný. Právní stránky nemusí mít schema. Doplněna meta description podkladů, logo Organization a popisy hero fotografií; přidány menší responzivní varianty jen pro portfolio homepage. Originální velké demo fotografie a design nezměněny.
 - [ ] Po nasazení znovu změřit Lighthouse (ověřit marker optimalizované homepage v logu), prohlédnout reporty a ověřit browser QA. DNSSEC ověřit DS/DNSKEY a validační příznak AD; pending nemusí být chyba. Core Web Vitals skutečných návštěvníků zůstávají neověřeny.
 - [ ] Zbývající lidská akceptace: skutečné potvrzovací e-maily, přílohy a právní/GDPR kontrola, nastavení Cloudflare a zneplatnění nepotřebného starého klíče. Evidence zakázek na straně provozovatele; marketing samostatně.
+
+## Finální technická akceptace – 2. 12. 2026
+- [x] Druhý Lighthouse běh 46865260457: mobil 96/100/100/100, desktop 98/100/100/100; LCP 2,2 / 1,0 s. Marker nové homepage při startu měření false, nelze výsledek připsat optimalizaci. Následný živý GSC audit homepage bez upozornění (0 chyb alt, 0 schema issues). Browser QA 35/35 v 46865260562.
+- [x] Připraven finální read-only produkční check nasazených optimalizovaných obrázků, loga, šesti demo odkazů/noindex a aktuální DNSSEC diagnostiky. Přidán blog test i rozšířené ověření skutečného nasazení článků (HTTP, metadata, obrázky, sitemap, indexace přehledu, 404 nevydaných). Nemění datum vydání ani publikační manifest.
+- [ ] Po prvním plánovaném vydání ověřit běh Publish scheduled blog articles a stav v GSC. Nelze potvrdit budoucí publikaci předem.
+- [ ] DNSSEC: v 11:51 CET; DS 0, DNSKEY 2, A AD=false. Chybí validovaný řetězec důvěry; ověřit registrátora/Cloudflare, bez svévolných DNS změn.
+- [ ] Provozovatel: skutečná potvrzení do vlastní schránky, obrázková příloha a Reply-To (dosavadní základní oba formuláře doručeny). Právní/GDPR akceptace právníkem a konfigurace účtů/retence/klíčů zůstávají na provozovateli. Žádné skutečné odeslání nebo transakce tímto auditem.

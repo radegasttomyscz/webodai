@@ -7,6 +7,8 @@ on:
       - '.github/workflows/check-live.yml'
       - 'scripts/check-live.mjs'
       - 'scripts/test-enquiry.mjs'
+      - 'scripts/verify-blog-live.mjs'
+      - 'scripts/test-blog.mjs'
       - 'functions/api/poptavka.js'
 permissions:
   contents: read
@@ -20,4 +22,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --test scripts/test-enquiry.mjs
+      - run: node --test scripts/test-blog.mjs
       - run: node scripts/check-live.mjs
+      - run: node scripts/verify-blog-live.mjs

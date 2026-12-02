@@ -8,6 +8,7 @@ on:
       - 'scripts/blog-renderer.mjs'
       - 'scripts/test-blog.mjs'
       - 'scripts/publish-blog.mjs'
+      - 'scripts/verify-blog-live.mjs'
   schedule:
     - cron: '15 8 * * *'
       timezone: 'Europe/Prague'
