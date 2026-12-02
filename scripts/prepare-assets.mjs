@@ -65,11 +65,14 @@ for (const [id, name] of Object.entries(photos)) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const pid = id.startsWith('pexels-') ? id.slice(7) : null;
-      const url = pid ? 'https://images.pexels.com/photos/'+pid+'/pexels-photo-'+pid+'.jpeg?auto=compress&cs=tinysrgb&w=1400' : 'https://images.unsplash.com/photo-' + id + '?fit=crop&w=1400&q=83&fm=webp';
+      const largeHero = name === 'hostinec';
+      const targetWidth = largeHero ? 2560 : 1400;
+      const url = pid ? 'https://images.pexels.com/photos/'+pid+'/pexels-photo-'+pid+'.jpeg?auto=compress&cs=tinysrgb&w=1400' : 'https://images.unsplash.com/photo-' + id + '?fit=crop&w=' + targetWidth + '&q=' + (largeHero ? 95 : 83) + '&fm=webp';
       const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const input = Buffer.from(await response.arrayBuffer());
-      await sharp(input).resize({width:1400,withoutEnlargement:true}).webp({quality:79}).toFile(join(directory,name+'.webp'));
+      await sharp(input).resize({width:targetWidth,withoutEnlargement:true}).webp({quality:largeHero ? 90 : 79}).toFile(join(directory,name+'.webp'));
+      if (largeHero) await sharp(input).resize({width:1400,withoutEnlargement:true}).webp({quality:86}).toFile(join(directory,name+'-1400.webp'));
       await sharp(input).resize({width:720,withoutEnlargement:true}).webp({quality:76}).toFile(join(directory,name+'-720.webp'));
       available.set(id,name);
       break;
@@ -87,7 +90,16 @@ async function rewrite(dir) {
       for(const [id,name] of available) {
         const pid=id.startsWith('pexels-')?id.slice(7):null;
         const pattern=pid?new RegExp('src="https://images\\.pexels\\.com/photos/'+pid+'/pexels-photo-'+pid+'\\.jpeg[^"]*"','g'):new RegExp('src="https://images\\.unsplash\\.com/photo-'+id+'[^"]*"','g');
-        html=html.replace(pattern, 'src="/media/'+name+'.webp" srcset="/media/'+name+'-720.webp 720w, /media/'+name+'.webp 1400w" sizes="(max-width: 700px) 100vw, 650px"');
+        if (name === 'hostinec') {
+          html=html.replace(/<img\b[^>]*>/gi, tag => {
+            if (!pattern.test(tag)) { pattern.lastIndex=0; return tag; }
+            pattern.lastIndex=0;
+            const full=/\bclass="[^"]*\bhero-photo\b/.test(tag);
+            return tag.replace(pattern, 'src="/media/hostinec.webp" srcset="/media/hostinec-720.webp 720w, /media/hostinec-1400.webp 1400w, /media/hostinec.webp 2560w" sizes="'+(full?'100vw':'(max-width: 700px) 100vw, 650px')+'"');
+          });
+        } else {
+          html=html.replace(pattern, 'src="/media/'+name+'.webp" srcset="/media/'+name+'-720.webp 720w, /media/'+name+'.webp 1400w" sizes="(max-width: 700px) 100vw, 650px"');
+        }
       }
       await writeFile(path,html);
     }
