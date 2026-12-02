@@ -14,7 +14,7 @@ const server=createServer(async(req,res)=>{try{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true});
-const slugs=['zednictvi','masaze','hospoda','uklidove-sluzby','zahradnictvi','psi-salon'];
+const slugs=['zednictvi','masaze','hospoda','uklidove-sluzby','zahradnictvi','psi-salon','home'];
 const widths=[320,390,768,1024,1440];
 const results=[];
 await mkdir('demo-qa/screenshots',{recursive:true});
@@ -24,7 +24,7 @@ try{
   const errors=[];const network=[];page.on('pageerror',e=>errors.push(String(e)));page.on('requestfailed',r=>network.push(r.url()));
   const entry={slug,width,issues:[],network};
   try{
-   const response=await page.goto(origin+'/ukazky/'+slug+'/',{waitUntil:'domcontentloaded',timeout:30000});
+   const response=await page.goto(origin+(slug==='home'?'/':'/ukazky/'+slug+'/'),{waitUntil:'domcontentloaded',timeout:30000});
    if(response?.status()!==200)entry.issues.push('HTTP '+response?.status());
    await page.evaluate(async()=>{await document.fonts.ready;for(const img of document.images)if(img.loading==='lazy')img.loading='eager'});
    await page.waitForFunction(()=>[...document.images].filter(i=>i.hasAttribute('src')).every(i=>i.complete),{},{timeout:20000}).catch(()=>{});
@@ -36,13 +36,26 @@ try{
    entry.layout=layout;if(layout.scrollWidth>layout.viewport+2)entry.issues.push('Horizontal overflow '+(layout.scrollWidth-layout.viewport)+'px');
    if(layout.h1!==1)entry.issues.push('Wrong H1 count');
    if(layout.brokenImages.length)entry.issues.push('Unavailable images: '+layout.brokenImages.length);
+   if(slug==='home'){
+    if(await page.locator('.portfolio-card').count()!==2)entry.issues.push('Missing homepage portfolio cards');
+    for(const card of await page.locator('.portfolio-card').all()){
+      const box=await card.boundingBox();if(!box||box.x<0||box.x+box.width>width+2)entry.issues.push('Portfolio card overflows viewport');
+    }
+   }else{
+    if(await page.locator('.demo-brand').getAttribute('href')!=='/')entry.issues.push('Wrong webodai logo target');
+    for(const logo of await page.locator('header a.brand, footer a.brand').all())if(await logo.getAttribute('href')!=='/')entry.issues.push('Wrong demo logo target');
+    if(slug==='hospoda'&&width>=1440){
+     const photo=await page.locator('.hero-photo').evaluate(e=>({src:e.currentSrc,sizes:e.sizes}));
+     if(photo.src.includes('/media/hostinec-720.webp')||photo.src.includes('/media/hostinec-1400.webp'))entry.issues.push('Low resolution pub hero selected');
+    }
+   }
    await page.screenshot({path:'demo-qa/screenshots/'+slug+'-'+width+'.png',fullPage:true,animations:'disabled',timeout:30000});
    const menu=page.locator('.mobile-menu summary');
    if(await menu.isVisible()){
     await menu.click();if(!await menu.evaluate(e=>e.closest('details').open))entry.issues.push('Mobile menu did not open');
     await page.keyboard.press('Escape');if(await menu.evaluate(e=>e.closest('details').open))entry.issues.push('Mobile menu did not close on Escape');
    }
-   if(width===390){
+   if(width===390&&slug!=='home'){
     const select=page.locator('#service-select');const service=page.locator('[data-service]').first();
     if(await select.count()&&await service.count()){
      const value=await service.getAttribute('data-service');await service.click();
