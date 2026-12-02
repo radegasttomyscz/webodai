@@ -4,7 +4,7 @@ Interní dokument. Repo webodai je veřejné: nepřidávat do něj skutečné za
 
 ## 1. Přijetí zakázky
 - Ověřit B2B účel, IČO, kontakt, reálný rozsah a dostupnost kapacity. Základ 2 000 Kč, jednoduchý jednostránkový web; běžné prvky dle nabídky. Složitější funkce, e-shop, rezervační systém a rozsáhlý web mimo základ.
-- Odeslat individuální nabídku podle docs/nabidka-email.md a přiložit znění OP platné ke dni nabídky. Jednorázové doplňky nacenit; logo 400 Kč pouze ve sjednaném rozsahu. Roční péče 599 Kč/rok od druhého roku, samostatně.
+- Odeslat individuální nabídku podle docs/nabidka-email.md a přiložit znění OP platné ke dni nabídky. Jednorázové doplňky: firemní profily a katalogy 400 Kč, QR pro recenze 200 Kč, QR na web 100 Kč, logo 400 Kč, vše ve sjednaném rozsahu; firemní e-mail individuálně nacenit. Roční péče 599 Kč/rok od druhého roku, samostatně.
 - Až po výslovném schválení vystavit zálohu 1 000 Kč (7 dní) a zaslat /podklady/ s číslem zakázky. Nepovažovat poptávku za objednávku.
 - Pokud budeme zpracovatelem, před zpracováním sjednat konkrétní přílohu čl. 28 GDPR (viz docs/klient-gdpr-checklist.md).
 - Evidovat zakázku mimo veřejný GitHub. Po připsání zálohy a kontrole kompletních podkladů potvrdit počátek lhůty a termín prvního návrhu (2 pracovní dny). Neúplné údaje vyžádat jedním souhrnným e-mailem.
