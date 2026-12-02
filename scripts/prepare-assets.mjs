@@ -43,6 +43,13 @@ const photos = {
 };
 const directory = 'dist/media';
 await mkdir(directory, { recursive: true });
+// Approved locally stored hero assets. Preserve full resolution; generate smaller responsive files.
+for (const [name,widths] of [['garden-hero-approved',[720,1100]],['salon-hero-approved',[720]]]) {
+  for (const width of widths) {
+    await sharp(join(directory,name+'.webp')).resize({width,withoutEnlargement:true})
+      .webp({quality:83,alphaQuality:100}).toFile(join(directory,name+'-'+width+'.webp'));
+  }
+}
 // Reuse the already installed, self-hosted variable font for the cleaning demo.
 for (const subset of ['latin', 'latin-ext']) {
   try {

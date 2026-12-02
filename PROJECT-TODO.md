@@ -72,3 +72,5 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 - [ ] Vizuální akceptace šesti ukázek po nasazení; výsledky browser QA v Actions (nepovažovat za hotové, dokud workflow neproběhne).
 
 - [x] 2. 12. 2026: desktopový vzhled zednictví, masáží a hostince uživatel odsouhlasil. Všech šest ukázek: společná výrazná oranžová návratová CTA na homepage (/) v tmavé liště. Zahradnictví: full-bleed hero fotografie s původním krémovým textovým panelem. Psí salon: nový editorial hero s velkou fotografií a serifovým nadpisem bez barevného boxu. Náhledy homepage synchronizovány. Mobilní a produkční vizuální akceptace ještě nezávisle neověřena.
+
+- [x] 2. 12. 2026: po schválení obrazových návrhů implementovány finální hero sekce Kořeny a Chlup & střih. Zahrada: nový samostatný AI ilustrační vizuál 1672 × 941, lokální WebP a varianty 720/1100. Salon: přesná fotografická část schváleného prvního návrhu, lokální WebP 1192 × 766 s průhledným okrajem, nadpis, podtržení, CTA a popis skutečné HTML/CSS, mobilní samostatné rozložení. Synchronizovány náhledy homepage. Ostatní ukázky nedotčeny. Produkční vizuální shodu ještě ověřit.
