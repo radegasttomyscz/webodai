@@ -101,3 +101,7 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 
 - [x] Finální běh 46879059685 dne 2. 12. 2026 13:14 CET: 13/13 serverových mock testů, 11/11 blog testů, 10/10 produkčních HTTP kontrol. Ověřeno aktuální nasazení optimalizovaných obrázků a loga, všech šest ukázek a jejich noindex/návratové odkazy. Produkční blog: 0 vydaných, všech 8 nevydaných URL vrací 404. Samostatný publikační workflow 46879059732 při push úspěšně prošel testy bez publikace. DNSSEC znovu DS=0, DNSKEY=2, A AD=false; otevřeno.
 - [ ] Manuální závěrečná akceptace vlastníkem: viz docs/finalni-akceptace.md. Marketing a evidence zakázek mimo tento technický audit.
+
+## Závěrečná právní revize 2. 12. 2026
+- [x] Provedena rešerše aktuálních OP a zásad, kontrola shody s modelem. Viz docs/pravni-revize-2026-12-02.md; pracovní příloha čl. 28 GDPR docs/priloha-gdpr-zakazky.md. Veřejné OP ani ceny nezměněny.
+- [ ] Před placenou zakázkou rozhodnout o základním exportu zdarma / právně posoudit působnost Data Act a DSA, upravit dle schválení; neúčtovat neověřený paušál. Dokončit DPA, skutečné přenosové záruky a retenci, ověřit identifikaci, DPH, AI tarify a cookie režim před marketingovým trackingem. Vyžádat advokátní posouzení.
