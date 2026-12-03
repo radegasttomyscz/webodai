@@ -71,3 +71,11 @@ test('2027 editorial calendar and imported metadata, FAQ, and source links',()=>
   assert.ok(out.covers[a.slug].includes('width="1200" height="630"'));
  }
 });
+
+test('newly released related article links back from an earlier article without exposing future URLs',()=>{
+ const first=ordered.find(a=>a.imported2027),earlier=first.related[0],time=Date.parse(first.publishAt);
+ const before=buildBlog(data,manifest,time-1,sitemap),after=buildBlog(data,manifest,time,sitemap);
+ const path='blog/'+earlier+'/index.html';
+ assert.ok(!before.files[path].includes('href="/blog/'+first.slug+'/'));
+ assert.ok(after.files[path].includes('href="/blog/'+first.slug+'/'));
+});

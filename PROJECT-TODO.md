@@ -105,3 +105,8 @@ Původní React generátor zůstává archivně ve src, veřejná stránka je st
 ## Závěrečná právní revize 2. 12. 2026
 - [x] Provedena rešerše aktuálních OP a zásad, kontrola shody s modelem. Viz docs/pravni-revize-2026-12-02.md; pracovní příloha čl. 28 GDPR docs/priloha-gdpr-zakazky.md. Veřejné OP ani ceny nezměněny.
 - [ ] Před placenou zakázkou rozhodnout o základním exportu zdarma / právně posoudit působnost Data Act a DSA, upravit dle schválení; neúčtovat neověřený paušál. Dokončit DPA, skutečné přenosové záruky a retenci, ověřit identifikaci, DPH, AI tarify a cookie režim před marketingovým trackingem. Vyžádat advokátní posouzení.
+
+## 3. 12. 2026 – redakční plán 2027
+- [x] Importováno všech 30 dodaných Word článků, přesné URL/H1/title/description a data dle samostatného plánu. 109 FAQ, tabulky, rámečky, skutečné hyperlinky; 8 původních článků zachováno. Vydání každý plánovaný úterek 08:15 Europe/Prague, stávající denní a záložní workflow. Viz docs/blog-publishing.md.
+- [x] První prosincový článek automaticky uvolněn 3. 12. v 10:05 CET (zpoždění plánovače), produkce ověřena. Import 42/42 blog testů, 10/10 produkčních kontrol, všech 37 nevydaných URL 404 v běhu 47115030188. Přidány zpětné související odkazy a test jejich publikace, ověřit nový CI běh.
+- [ ] Před článkem 24 (12. 10. 2027) a 27 (23. 11. 2027) ověřit aktuální ceny; před právními články ověřit platné předpisy. Automatické vydání neprovádí automatickou faktickou revizi.

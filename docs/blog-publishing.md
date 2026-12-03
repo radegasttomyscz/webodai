@@ -58,3 +58,5 @@ Všech 30 dodaných Word dokumentů bylo převedeno do článků v content/blog/
 | 30 | 2027-12-28 | 08:15 | Web pro trenéry, lektory a kurzy: jak naplnit kapacitu v novém roce | /blog/web-pro-trenery-a-lektory/ |
 
 Před vydáním č. 24 (12. 10.) a 27 (23. 11.) ověřit ceny a aktuálnost služeb; automatická publikace neznamená automatickou věcnou revizi. Právní články také průběžně ověřovat. Odkazy v obsahu podle dodaných dokumentů, neodkazují na budoucí články. Související články podle dostupnosti. Stávající denní workflow a záložní běh zachovány.
+
+Zpětné související odkazy se nyní automaticky přidávají ve starších článcích při vydání nového článku, který na ně odkazuje (nejvýše tři související články, žádné budoucí URL). Tím se průběžně provádí doporučené doplňování odkazů, bez přepisování původního textu. Ověření prvního importu: 42/42 testů a ostrý web 1 vydaný, 37 nevydaných URL HTTP 404, běh 47115030188. První prosincový článek byl 3. 12. 2026 automaticky uvolněn v 10:05 CET, plánovač GitHub Actions může mít zpoždění; přesná minuta není garantována.
