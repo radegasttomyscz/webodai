@@ -10,7 +10,7 @@ test('unique valid schedules, headings and sources',()=>{
  assert.equal(new Set(ordered.map(a=>a.slug)).size,ordered.length);
  for(const a of ordered){
    assert.match(a.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);assert.ok(Number.isFinite(Date.parse(a.publishAt)));
-   assert.ok(a.title&&a.desc&&a.seo&&a.blocks.length>0&&a.sources.length);
+   assert.ok(a.title&&a.desc&&a.seo&&a.blocks.length>0&&Array.isArray(a.sources)&&(a.imported2027||a.sources.length));
    for(const b of a.blocks.filter(b=>b.type==='table'))assert.ok(b.rows.every(r=>r.length===b.rows[0].length));
  }
 });
@@ -43,4 +43,31 @@ for(const [i,a] of ordered.entries())test('release boundary: '+a.slug,()=>{
 test('all original nonblog sitemap entries survive',()=>{
  const output=buildBlog(data,manifest,Date.parse('2100-01-01'),sitemap);
  for(const m of sitemap.matchAll(/<loc>(.*?)<\/loc>/g))if(!m[1].includes('/blog/'))assert.ok(output.files['sitemap.xml'].includes(m[1]));
+});
+
+test('2027 editorial calendar and imported metadata, FAQ, and source links',()=>{
+ const next=ordered.filter(a=>a.imported2027);assert.equal(next.length,30);
+ assert.equal(next.reduce((n,a)=>n+a.faq.length,0),109);
+ const dates=['01-05','01-19','02-02','02-09','02-23','03-09','03-23','03-30','04-13','04-27','05-11','05-18','06-01','06-15','06-29','07-06','07-20','08-03','08-17','08-24','09-07','09-21','10-05','10-12','10-26','11-09','11-23','11-30','12-14','12-28'];
+ for(const [i,a] of next.entries()){
+  assert.ok(a.publishAt.startsWith('2027-'+dates[i]+'T08:15:00'));
+  const time=Date.parse(a.publishAt);
+  const local=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(time));
+  assert.match(local,/Tue.*08:15/);
+  const out=buildBlog(data,manifest,time,sitemap),page=out.files['blog/'+a.slug+'/index.html'];
+  assert.match(page,/"@type":"FAQPage"/);assert.match(page,/"@type":"Article"/);
+  assert.ok(page.includes('"datePublished":"'+a.publishAt+'"'));
+  assert.ok(!page.includes('SEO údaje pro publikaci'));
+  const prose=page.split('<div class="prose">')[1].split('<div class="author-note">')[0];
+  const tomys=prose.includes('href="https://www.tomys.cz" target="_blank" rel="noopener"');
+  assert.equal(tomys,[12,14,28].includes(i),a.slug);
+  for(const b of a.blocks.filter(b=>b.type==='rich')){
+   assert.ok(!/<(?:script|iframe|object|embed)\b|\son[a-z]+\s*=/i.test(b.html),a.slug);
+   for(const m of b.html.matchAll(/href="\/blog\/([a-z0-9-]+)\/"/g)){
+    const target=ordered.find(x=>x.slug===m[1]);assert.ok(target&&Date.parse(target.publishAt)<time,a.slug+' -> '+m[1]);
+    assert.ok(page.includes('href="/blog/'+m[1]+'/"'));
+   }
+  }
+  assert.ok(out.covers[a.slug].includes('width="1200" height="630"'));
+ }
 });
